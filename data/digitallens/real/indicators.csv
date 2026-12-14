@@ -1,0 +1,46 @@
+indicator_id,issuer_id,pillar,metric,value,unit,period,evidence_ids,availability
+IND_SU_001,SU.PA,thematicExposure,thematic_revenue_share,83,% of revenue,2025,"[""EV_SU_001""]",available
+IND_SU_002,SU.PA,financialStrength,roic,,%,2025,[],missing
+IND_SU_003,SU.PA,financialStrength,operating_margin,18.7,% of revenue,2025,"[""EV_SU_002""]",available
+IND_SU_004,SU.PA,financialStrength,net_debt_to_ebitda,,x,2025,[],missing
+IND_SU_005,SU.PA,financialStrength,free_cash_flow,4635,EUR million,2025,"[""EV_SU_003""]",available
+IND_SU_006,SU.PA,innovation,rd_to_revenue,5.9,% of revenue,2025,"[""EV_SU_004""]",available
+IND_SU_007,SU.PA,resilience,top_customer_share,<10%,text,2025,"[""EV_SU_005""]",available
+IND_SU_008,SU.PA,resilience,revenue_by_region.western_europe,9316,EUR million,2025,"[""EV_SU_006""]",available
+IND_SU_009,SU.PA,resilience,revenue_by_region.asia_pacific,10497,EUR million,2025,"[""EV_SU_007""]",available
+IND_SU_010,SU.PA,resilience,revenue_by_region.north_america,15438,EUR million,2025,"[""EV_SU_008""]",available
+IND_SU_011,SU.PA,resilience,revenue_by_region.rest_of_world,4901,EUR million,2025,"[""EV_SU_009""]",available
+IND_SU_012,SU.PA,digitalMaturity,ai_mention_count,233,count,2025,"[""EV_SU_010""]",available
+IND_SU_013,SU.PA,digitalMaturity,digital_revenue_share,8,% of revenue,2025,"[""EV_SU_011""]",available
+IND_SU_014,SU.PA,digitalMaturity,ai_mentions_per_10k_words,6.37,"count per 10,000 words",2025,"[""EV_SU_013""]",available
+IND_PRY_001,PRY.MI,thematicExposure,thematic_revenue_share,91.8,%,2025,"[""EV_PRY_001""]",available
+IND_PRY_002,PRY.MI,financialStrength,roic,,%,2025,[],missing
+IND_PRY_003,PRY.MI,financialStrength,operating_margin,12.2,% of revenue,2025,"[""EV_PRY_002""]",available
+IND_PRY_004,PRY.MI,financialStrength,net_debt_to_ebitda,1.61,x,2025,"[""EV_PRY_003""]",available
+IND_PRY_005,PRY.MI,financialStrength,free_cash_flow,773,EUR million,2025,"[""EV_PRY_004""]",available
+IND_PRY_006,PRY.MI,innovation,rd_to_revenue,,% of revenue,2025,[],missing
+IND_PRY_007,PRY.MI,resilience,top_customer_share,,% of revenue,2025,[],missing
+IND_PRY_008,PRY.MI,resilience,revenue_by_region.emea,9376,EUR million,2025,"[""EV_PRY_005""]",available
+IND_PRY_009,PRY.MI,resilience,revenue_by_region.north_america,7812,EUR million,2025,"[""EV_PRY_006""]",available
+IND_PRY_010,PRY.MI,resilience,revenue_by_region.latin_america,1443,EUR million,2025,"[""EV_PRY_007""]",available
+IND_PRY_011,PRY.MI,resilience,revenue_by_region.asia_pacific,1019,EUR million,2025,"[""EV_PRY_008""]",available
+IND_PRY_012,PRY.MI,digitalMaturity,ai_mention_count,71,count,2025,"[""EV_PRY_009""]",available
+IND_PRY_013,PRY.MI,digitalMaturity,digital_revenue_share,,% of revenue,2025,[],missing
+IND_PRY_014,PRY.MI,digitalMaturity,ai_mentions_per_10k_words,2.93,"count per 10,000 words",2025,"[""EV_PRY_011""]",available
+IND_PRY_015,PRY.MI,innovation,patent_count,757,count,2025,"[""EV_PRY_012""]",available
+IND_PWR_001,PWR,thematicExposure,thematic_revenue_share,80.8,% of revenue,2025,"[""EV_PWR_001""]",available
+IND_PWR_002,PWR,financialStrength,operating_margin,5.7,% of revenue,2025,"[""EV_PWR_002""]",available
+IND_PWR_003,PWR,financialStrength,free_cash_flow,1620.8,USD million,2025,"[""EV_PWR_003""]",available
+IND_PWR_004,PWR,financialStrength,net_debt_to_ebitda,2.17,x,2025,"[""EV_PWR_004""]",available
+IND_PWR_005,PWR,financialStrength,roic,,%,2025,[],missing
+IND_PWR_006,PWR,innovation,rd_to_revenue,,% of revenue,2025,"[""EV_PWR_014""]",notApplicable
+IND_PWR_007,PWR,resilience,top_customer_share,8,% of revenue,2025,"[""EV_PWR_005""]",available
+IND_PWR_008,PWR,resilience,revenue_by_region.united_states,26483.0,USD million,2025,"[""EV_PWR_006""]",available
+IND_PWR_009,PWR,resilience,revenue_by_region.canada,1018.8,USD million,2025,"[""EV_PWR_007""]",available
+IND_PWR_010,PWR,resilience,revenue_by_region.australia,779.5,USD million,2025,"[""EV_PWR_008""]",available
+IND_PWR_011,PWR,resilience,revenue_by_region.others,198.5,USD million,2025,"[""EV_PWR_009""]",available
+IND_PWR_012,PWR,resilience,us_revenue_share,93.0,%,2025,"[""EV_PWR_010""]",available
+IND_PWR_013,PWR,digitalMaturity,ai_mention_count,3,count,2025,"[""EV_PWR_011""]",available
+IND_PWR_014,PWR,digitalMaturity,digital_revenue_share,,% of revenue,2025,[],missing
+IND_PWR_015,PWR,digitalMaturity,ai_mentions_per_10k_words,0.37,"count per 10,000 words",2025,"[""EV_PWR_013""]",available
+IND_PWR_016,PWR,innovation,capex_to_revenue,2.14,% of revenue,2025,"[""EV_PWR_015""]",available
