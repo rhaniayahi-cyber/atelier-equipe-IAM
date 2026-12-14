@@ -1,0 +1,457 @@
+{
+  "simulated": true,
+  "companies": [
+    {
+      "issuerId": "DEMO_A",
+      "name": "Entreprise fictive DEMO_A",
+      "ticker": null,
+      "isin": null,
+      "country": "FR",
+      "sector": "Industrie",
+      "currency": "EUR",
+      "description": "Équipements électriques et gestion de l’énergie"
+    }
+  ],
+  "positions": [
+    {
+      "issuerId": "DEMO_A",
+      "pocket": "satellite",
+      "portfolioDate": "2026-06-30",
+      "weightPct": 7,
+      "momentumRank": null,
+      "inPortfolio": true,
+      "eligible": null,
+      "simulated": true
+    }
+  ],
+  "indicators": [
+    {
+      "indicatorId": "DEMO_A_thematicRevenuePct",
+      "issuerId": "DEMO_A",
+      "pillar": "thematicExposure",
+      "metric": "thematicRevenuePct",
+      "value": 92,
+      "unit": "%",
+      "period": "2025",
+      "evidenceIds": [
+        "SRC_DEMO_A_thematicRevenuePct"
+      ],
+      "availability": "available"
+    },
+    {
+      "indicatorId": "DEMO_A_digitalProcessesPct",
+      "issuerId": "DEMO_A",
+      "pillar": "digitalMaturity",
+      "metric": "digitalProcessesPct",
+      "value": 57,
+      "unit": "%",
+      "period": "2025",
+      "evidenceIds": [
+        "SRC_DEMO_A_digitalProcessesPct"
+      ],
+      "availability": "available"
+    },
+    {
+      "indicatorId": "DEMO_A_aiDeployment",
+      "issuerId": "DEMO_A",
+      "pillar": "digitalMaturity",
+      "metric": "aiDeployment",
+      "value": "Pilote sur une ligne",
+      "unit": "text",
+      "period": "2025",
+      "evidenceIds": [
+        "SRC_DEMO_A_aiDeployment"
+      ],
+      "availability": "available"
+    },
+    {
+      "indicatorId": "DEMO_A_researchPct",
+      "issuerId": "DEMO_A",
+      "pillar": "innovation",
+      "metric": "researchPct",
+      "value": 9,
+      "unit": "%",
+      "period": "2025",
+      "evidenceIds": [
+        "SRC_DEMO_A_researchPct"
+      ],
+      "availability": "available"
+    },
+    {
+      "indicatorId": "DEMO_A_operatingMarginPct",
+      "issuerId": "DEMO_A",
+      "pillar": "financialStrength",
+      "metric": "operatingMarginPct",
+      "value": 17,
+      "unit": "%",
+      "period": "2025",
+      "evidenceIds": [
+        "SRC_DEMO_A_operatingMarginPct"
+      ],
+      "availability": "available"
+    },
+    {
+      "indicatorId": "DEMO_A_netDebtToEbitda",
+      "issuerId": "DEMO_A",
+      "pillar": "financialStrength",
+      "metric": "netDebtToEbitda",
+      "value": 1.3,
+      "unit": "×",
+      "period": "2025",
+      "evidenceIds": [
+        "SRC_DEMO_A_netDebtToEbitda"
+      ],
+      "availability": "available"
+    },
+    {
+      "indicatorId": "DEMO_A_commercialSegments",
+      "issuerId": "DEMO_A",
+      "pillar": "resilience",
+      "metric": "commercialSegments",
+      "value": 4,
+      "unit": "segments",
+      "period": "2025",
+      "evidenceIds": [
+        "SRC_DEMO_A_commercialSegments"
+      ],
+      "availability": "available"
+    },
+    {
+      "indicatorId": "DEMO_A_largestClientPct",
+      "issuerId": "DEMO_A",
+      "pillar": "resilience",
+      "metric": "largestClientPct",
+      "value": 27,
+      "unit": "%",
+      "period": "2025",
+      "evidenceIds": [
+        "SRC_DEMO_A_largestClientPct"
+      ],
+      "availability": "available"
+    },
+    {
+      "indicatorId": "DEMO_A_largestSupplierPct",
+      "issuerId": "DEMO_A",
+      "pillar": "resilience",
+      "metric": "largestSupplierPct",
+      "value": 38,
+      "unit": "%",
+      "period": "2025",
+      "evidenceIds": [
+        "SRC_DEMO_A_largestSupplierPct"
+      ],
+      "availability": "available"
+    }
+  ],
+  "evidence": [
+    {
+      "evidenceId": "SRC_DEMO_A_thematicRevenuePct",
+      "issuerId": "DEMO_A",
+      "pillar": "thematicExposure",
+      "indicatorId": "DEMO_A_thematicRevenuePct",
+      "documentName": "Fiche simulée DEMO_A — CA lié au thème",
+      "sourceType": "simulated",
+      "url": null,
+      "page": null,
+      "publishedOn": "2026-05-01",
+      "collectedOn": "2026-06-15",
+      "justification": "CA lié au thème en 2025 — 92 %. Presque toutes les ventes concernent la gestion électrique.",
+      "author": "DEMO_ANALYST"
+    },
+    {
+      "evidenceId": "SRC_DEMO_A_digitalProcessesPct",
+      "issuerId": "DEMO_A",
+      "pillar": "digitalMaturity",
+      "indicatorId": "DEMO_A_digitalProcessesPct",
+      "documentName": "Fiche simulée DEMO_A — Processus numérisés",
+      "sourceType": "simulated",
+      "url": null,
+      "page": null,
+      "publishedOn": "2026-05-01",
+      "collectedOn": "2026-06-15",
+      "justification": "Processus numérisés en 2025 — 57 %. La numérisation progresse, mais l’IA reste en pilote.",
+      "author": "DEMO_ANALYST"
+    },
+    {
+      "evidenceId": "SRC_DEMO_A_aiDeployment",
+      "issuerId": "DEMO_A",
+      "pillar": "digitalMaturity",
+      "indicatorId": "DEMO_A_aiDeployment",
+      "documentName": "Fiche simulée DEMO_A — Déploiement IA",
+      "sourceType": "simulated",
+      "url": null,
+      "page": null,
+      "publishedOn": "2026-05-01",
+      "collectedOn": "2026-06-15",
+      "justification": "Déploiement IA en 2025 — Pilote sur une ligne. La numérisation progresse, mais l’IA reste en pilote.",
+      "author": "DEMO_ANALYST"
+    },
+    {
+      "evidenceId": "SRC_DEMO_A_researchPct",
+      "issuerId": "DEMO_A",
+      "pillar": "innovation",
+      "indicatorId": "DEMO_A_researchPct",
+      "documentName": "Fiche simulée DEMO_A — R&D rapportée au CA",
+      "sourceType": "simulated",
+      "url": null,
+      "page": null,
+      "publishedOn": "2026-05-01",
+      "collectedOn": "2026-06-15",
+      "justification": "R&D rapportée au CA en 2025 — 9 %. Un effort de recherche soutenu accompagne les équipements.",
+      "author": "DEMO_ANALYST"
+    },
+    {
+      "evidenceId": "SRC_DEMO_A_operatingMarginPct",
+      "issuerId": "DEMO_A",
+      "pillar": "financialStrength",
+      "indicatorId": "DEMO_A_operatingMarginPct",
+      "documentName": "Fiche simulée DEMO_A — Marge opérationnelle",
+      "sourceType": "simulated",
+      "url": null,
+      "page": null,
+      "publishedOn": "2026-05-01",
+      "collectedOn": "2026-06-15",
+      "justification": "Marge opérationnelle en 2025 — 17 %. La marge laisse une marge de manœuvre face à une dette modérée.",
+      "author": "DEMO_ANALYST"
+    },
+    {
+      "evidenceId": "SRC_DEMO_A_netDebtToEbitda",
+      "issuerId": "DEMO_A",
+      "pillar": "financialStrength",
+      "indicatorId": "DEMO_A_netDebtToEbitda",
+      "documentName": "Fiche simulée DEMO_A — Dette nette sur EBITDA",
+      "sourceType": "simulated",
+      "url": null,
+      "page": null,
+      "publishedOn": "2026-05-01",
+      "collectedOn": "2026-06-15",
+      "justification": "Dette nette sur EBITDA en 2025 — 1.3 ×. La marge laisse une marge de manœuvre face à une dette modérée.",
+      "author": "DEMO_ANALYST"
+    },
+    {
+      "evidenceId": "SRC_DEMO_A_commercialSegments",
+      "issuerId": "DEMO_A",
+      "pillar": "resilience",
+      "indicatorId": "DEMO_A_commercialSegments",
+      "documentName": "Fiche simulée DEMO_A — Segments commerciaux",
+      "sourceType": "simulated",
+      "url": null,
+      "page": null,
+      "publishedOn": "2026-05-01",
+      "collectedOn": "2026-06-15",
+      "justification": "Segments commerciaux en 2025 — 4 segments. Quatre marchés, mais une dépendance marquée au premier fournisseur.",
+      "author": "DEMO_ANALYST"
+    },
+    {
+      "evidenceId": "SRC_DEMO_A_largestClientPct",
+      "issuerId": "DEMO_A",
+      "pillar": "resilience",
+      "indicatorId": "DEMO_A_largestClientPct",
+      "documentName": "Fiche simulée DEMO_A — Part du CA du premier client",
+      "sourceType": "simulated",
+      "url": null,
+      "page": null,
+      "publishedOn": "2026-05-01",
+      "collectedOn": "2026-06-15",
+      "justification": "Part du CA du premier client en 2025 — 27 %. Quatre marchés, mais une dépendance marquée au premier fournisseur.",
+      "author": "DEMO_ANALYST"
+    },
+    {
+      "evidenceId": "SRC_DEMO_A_largestSupplierPct",
+      "issuerId": "DEMO_A",
+      "pillar": "resilience",
+      "indicatorId": "DEMO_A_largestSupplierPct",
+      "documentName": "Fiche simulée DEMO_A — Part des achats au premier fournisseur",
+      "sourceType": "simulated",
+      "url": null,
+      "page": null,
+      "publishedOn": "2026-05-01",
+      "collectedOn": "2026-06-15",
+      "justification": "Part des achats au premier fournisseur en 2025 — 38 %. Quatre marchés, mais une dépendance marquée au premier fournisseur.",
+      "author": "DEMO_ANALYST"
+    },
+    {
+      "evidenceId": "SRC_DEMO_A_BACKUP",
+      "issuerId": "DEMO_A",
+      "pillar": "resilience",
+      "indicatorId": null,
+      "documentName": "Fiche simulée DEMO_A — Qualification d’un fournisseur de secours",
+      "sourceType": "simulated",
+      "url": null,
+      "page": null,
+      "publishedOn": "2026-07-01",
+      "collectedOn": "2026-07-02",
+      "justification": "Un second fournisseur qualifié peut reprendre les commandes critiques. Ce relais réduit le risque d’interruption malgré la concentration des achats.",
+      "author": "DEMO_REVIEWER"
+    }
+  ],
+  "scores": [
+    {
+      "evaluationId": "EVAL_DEMO_A",
+      "issuerId": "DEMO_A",
+      "evaluatedAt": "2026-06-30T12:00:00Z",
+      "pillars": {
+        "thematicExposure": {
+          "initialStars": 5,
+          "effectiveStars": 5,
+          "weightPct": 35,
+          "contributionPoints": 35,
+          "justification": "Presque toutes les ventes concernent la gestion électrique.",
+          "evidenceIds": [
+            "SRC_DEMO_A_thematicRevenuePct"
+          ],
+          "status": "evaluated",
+          "overrideId": null
+        },
+        "digitalMaturity": {
+          "initialStars": 3,
+          "effectiveStars": 3,
+          "weightPct": 15,
+          "contributionPoints": 9,
+          "justification": "La numérisation progresse, mais l’IA reste en pilote.",
+          "evidenceIds": [
+            "SRC_DEMO_A_digitalProcessesPct",
+            "SRC_DEMO_A_aiDeployment"
+          ],
+          "status": "evaluated",
+          "overrideId": null
+        },
+        "innovation": {
+          "initialStars": 4,
+          "effectiveStars": 4,
+          "weightPct": 15,
+          "contributionPoints": 12,
+          "justification": "Un effort de recherche soutenu accompagne les équipements.",
+          "evidenceIds": [
+            "SRC_DEMO_A_researchPct"
+          ],
+          "status": "evaluated",
+          "overrideId": null
+        },
+        "financialStrength": {
+          "initialStars": 4,
+          "effectiveStars": 4,
+          "weightPct": 15,
+          "contributionPoints": 12,
+          "justification": "La marge laisse une marge de manœuvre face à une dette modérée.",
+          "evidenceIds": [
+            "SRC_DEMO_A_operatingMarginPct",
+            "SRC_DEMO_A_netDebtToEbitda"
+          ],
+          "status": "evaluated",
+          "overrideId": null
+        },
+        "resilience": {
+          "initialStars": 3,
+          "effectiveStars": 3,
+          "weightPct": 20,
+          "contributionPoints": 12,
+          "justification": "Quatre marchés, mais une dépendance marquée au premier fournisseur.",
+          "evidenceIds": [
+            "SRC_DEMO_A_commercialSegments",
+            "SRC_DEMO_A_largestClientPct",
+            "SRC_DEMO_A_largestSupplierPct"
+          ],
+          "status": "evaluated",
+          "overrideId": null
+        }
+      },
+      "globalScore": 80,
+      "coveragePct": 100,
+      "status": "evaluated"
+    },
+    {
+      "evaluationId": "EVAL_DEMO_A_REVISED",
+      "issuerId": "DEMO_A",
+      "evaluatedAt": "2026-07-02T10:00:00Z",
+      "pillars": {
+        "thematicExposure": {
+          "initialStars": 5,
+          "effectiveStars": 5,
+          "weightPct": 35,
+          "contributionPoints": 35,
+          "justification": "Presque toutes les ventes concernent la gestion électrique.",
+          "evidenceIds": [
+            "SRC_DEMO_A_thematicRevenuePct"
+          ],
+          "status": "evaluated",
+          "overrideId": null
+        },
+        "digitalMaturity": {
+          "initialStars": 3,
+          "effectiveStars": 3,
+          "weightPct": 15,
+          "contributionPoints": 9,
+          "justification": "La numérisation progresse, mais l’IA reste en pilote.",
+          "evidenceIds": [
+            "SRC_DEMO_A_digitalProcessesPct",
+            "SRC_DEMO_A_aiDeployment"
+          ],
+          "status": "evaluated",
+          "overrideId": null
+        },
+        "innovation": {
+          "initialStars": 4,
+          "effectiveStars": 4,
+          "weightPct": 15,
+          "contributionPoints": 12,
+          "justification": "Un effort de recherche soutenu accompagne les équipements.",
+          "evidenceIds": [
+            "SRC_DEMO_A_researchPct"
+          ],
+          "status": "evaluated",
+          "overrideId": null
+        },
+        "financialStrength": {
+          "initialStars": 4,
+          "effectiveStars": 4,
+          "weightPct": 15,
+          "contributionPoints": 12,
+          "justification": "La marge laisse une marge de manœuvre face à une dette modérée.",
+          "evidenceIds": [
+            "SRC_DEMO_A_operatingMarginPct",
+            "SRC_DEMO_A_netDebtToEbitda"
+          ],
+          "status": "evaluated",
+          "overrideId": null
+        },
+        "resilience": {
+          "initialStars": 3,
+          "effectiveStars": 4,
+          "weightPct": 20,
+          "contributionPoints": 16,
+          "justification": "Un second fournisseur qualifié peut reprendre les commandes critiques. Ce relais réduit le risque d’interruption malgré la concentration des achats.",
+          "evidenceIds": [
+            "SRC_DEMO_A_commercialSegments",
+            "SRC_DEMO_A_largestClientPct",
+            "SRC_DEMO_A_largestSupplierPct",
+            "SRC_DEMO_A_BACKUP"
+          ],
+          "status": "evaluated",
+          "overrideId": "REV_DEMO_A"
+        }
+      },
+      "globalScore": 84,
+      "coveragePct": 100,
+      "status": "evaluated"
+    }
+  ],
+  "overrides": [
+    {
+      "overrideId": "REV_DEMO_A",
+      "issuerId": "DEMO_A",
+      "pillar": "resilience",
+      "previousEvaluationId": "EVAL_DEMO_A",
+      "newEvaluationId": "EVAL_DEMO_A_REVISED",
+      "previousStars": 3,
+      "newStars": 4,
+      "justification": "Un second fournisseur qualifié peut reprendre les commandes critiques. Ce relais réduit le risque d’interruption malgré la concentration des achats.",
+      "newEvidenceId": "SRC_DEMO_A_BACKUP",
+      "author": "DEMO_REVIEWER",
+      "createdAt": "2026-07-02T10:00:00Z",
+      "previousGlobalScore": 80,
+      "newGlobalScore": 84
+    }
+  ],
+  "scenarios": []
+}
