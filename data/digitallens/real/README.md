@@ -108,4 +108,4 @@ These observations have an empty `value` and `availability` = `missing`, because
 | PWR | IND_PWR_005 | roic | Not in the 10-K. |
 | PWR | IND_PWR_014 | digital_revenue_share | No share published. The “Technology, Manufacturing and Communications” customer category (13%) is a “directional” estimate, not digital revenue. |
 
-`IND_PWR_006` (`rd_to_revenue`) is `notApplicable`, not missing: see the innovation pillar. The importer’s missing values report counts it together with the missing values.
+`IND_PWR_006` (`rd_to_revenue`) is `notApplicable`, not missing: see the innovation pillar. The importer’s missing values report lists it separately, as “non applicable”.

@@ -167,13 +167,16 @@ def load_real(folder=REAL):
 
 
 def missing_report(snapshot):
-    """Observations sans valeur, par entreprise et par pilier, y compris les piliers sans observation."""
-    counts = defaultdict(lambda: {"total": 0, "missing": []})
+    """Observations sans valeur, par entreprise et par pilier, y compris les piliers sans observation.
+
+    Les observations notApplicable sont listées à part : elles ne sont pas des manques.
+    """
+    counts = defaultdict(lambda: {"total": 0, "missing": [], "notApplicable": []})
     for item in snapshot["indicators"]:
         cell = counts[(item["issuerId"], item["pillar"])]
         cell["total"] += 1
         if item["availability"] != "available":
-            cell["missing"].append(item["metric"])
+            cell[item["availability"]].append(item["metric"])
     lines = []
     for company in snapshot["companies"]:
         issuer = company["issuerId"]
@@ -185,7 +188,10 @@ def missing_report(snapshot):
                 continue
             missing = cell["missing"]
             detail = ", ".join(missing) if missing else "—"
-            lines.append(f"  {pillar:<18} {len(missing)} manquante(s) sur {cell['total']} : {detail}")
+            line = f"  {pillar:<18} {len(missing)} manquante(s) sur {cell['total']} : {detail}"
+            if cell["notApplicable"]:
+                line += f" | {len(cell['notApplicable'])} non applicable(s) : {', '.join(cell['notApplicable'])}"
+            lines.append(line)
     return "\n".join(lines)
 
 
