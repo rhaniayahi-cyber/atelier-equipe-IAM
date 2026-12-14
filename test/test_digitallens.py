@@ -9,12 +9,19 @@ class DigitalLensTests(unittest.TestCase):
     def test_shipped_files_cover_starting_issuers(self):
         result = validate_digitallens()
         for filename in TABLES:
-            ids = [row["issuer_id"] for row in result["tables"][filename]]
-            self.assertEqual(ids, ["SU.PA", "PRY.MI"])
+            ids = {row["issuer_id"] for row in result["tables"][filename]}
+            self.assertEqual(ids, {"SU.PA", "PRY.MI"})
         kinds = {item["issue"] for item in result["issues"]}
         self.assertNotIn("duplicate", kinds)
         self.assertNotIn("unknown_issuer", kinds)
         self.assertFalse([i for i in result["issues"] if i["file"] == "companies.csv"])
+
+    def test_keeps_bounded_value_as_text(self):
+        result = validate_digitallens()
+        row = next(r for r in result["tables"]["indicators.csv"] if r["indicator"] == "top_customer_share")
+        self.assertEqual((row["value"], row["unit"], row["source"]), ("<10%", "upper bound", "URD 2025 p.505"))
+        line = result["tables"]["indicators.csv"].index(row) + 2
+        self.assertFalse([i for i in result["issues"] if i["file"] == "indicators.csv" and i["line"] == line])
 
     def test_flags_duplicates_missing_and_unknown(self):
         with tempfile.TemporaryDirectory() as tmp:

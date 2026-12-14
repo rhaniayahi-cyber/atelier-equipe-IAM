@@ -4,7 +4,7 @@ DATA_DIR = ROOT / "data" / "digitallens"
 TABLES = {
     "companies.csv": ("issuer_id", "name", "isin", "sector", "country"),
     "indicators.csv": ("issuer_id", "indicator", "value", "unit", "period", "source"),
-    "evidence.csv": ("issuer_id", "indicator", "excerpt", "source_url", "published_at"),
+    "evidence.csv": ("issuer_id", "indicator", "excerpt", "page", "source_url", "published_at"),
 }
 MISSING = "missing"
 
