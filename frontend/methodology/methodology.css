@@ -1,0 +1,6 @@
+/* Methodology page (tasks A1, C1, C3).
+   Every rule starts with [data-page="methodology"] so it never applies to another page. */
+
+[data-page="methodology"] .weights { display: grid; gap: 4px; max-width: 360px; margin-top: 16px; }
+[data-page="methodology"] .weights div { display: flex; justify-content: space-between; gap: 16px; padding: 5px 0; border-top: 1px solid var(--rule); }
+[data-page="methodology"] .weights dt { color: var(--muted); }
