@@ -167,17 +167,25 @@ Le principe : **chaque membre travaille dans son propre dossier**. Les fichiers 
 1. A1 crée une route vide et une fonction d'affichage provisoire pour chaque domaine, par exemple `renderMethodology(content)` dans `frontend/methodology/methodology.ts`.
 2. Chaque membre remplace ensuite le **contenu** de sa fonction dans son dossier, sans toucher au routeur.
 3. Chaque domaine a sa feuille de style, importée par son propre module TypeScript (`import "./methodology.css"`). Vite l'inclut automatiquement. `style.css` reste réservé aux couleurs, typographies et composants communs.
+4. Vite réunit toutes les feuilles en un seul fichier. Le routeur écrit donc le nom de la page sur la zone principale (`<main data-page="methodology">`), et **chaque règle d'une feuille de domaine commence par `[data-page="…"]`** pour ne s'appliquer qu'à ses pages. `test/routes.mjs` le vérifie.
+5. Les liens vers une fiche ou une comparaison se construisent avec `companyHref(id)` et `compareHref(a, b)` de `frontend/routes.ts`, jamais à la main.
 
-Routes proposées (à confirmer en A1) :
+Routes (fixées en A1) :
 
 | Route | Page | Responsable |
 |---|---|---|
-| `#dashboard` | Tableau de bord DigitalLens | Rhania |
-| `#research` | Recherche et filtres | Lena |
+| `#dashboard` (et adresse vide) | Tableau de bord DigitalLens, page d'accueil | Rhania |
+| `#companies` | Companies : recherche et filtres DigitalLens | Lena |
 | `#company/DEMO_A` | Fiche entreprise | Clara |
+| `#compare` | Choix de deux entreprises à comparer | Clara |
 | `#compare/DEMO_A/DEMO_B` | Comparaison | Clara |
 | `#methodology` | Méthodologie et sensibilité | Émilie |
 | `#investment` | Page du kit, conservée | Rhania |
+| `#research` | Page Research du kit, conservée | Lena |
+| `#research/ID` | Fiche émetteur du kit, conservée | Clara |
+| toute autre adresse | Page « Page not found » | Rhania |
+
+Langue de l'interface : anglais, comme les pages du kit.
 
 ---
 
@@ -212,7 +220,8 @@ Routes proposées (à confirmer en A1) :
 |---|---|---|---|---|---|---|
 | `frontend/index.html` | Squelette HTML et menu | Rhania | Toutes | Toutes | Existant | 🔴 |
 | `frontend/main.ts` | Démarrage et chargement initial | Rhania | Toutes | Toutes | Existant | 🔴 |
-| `frontend/router.ts` | Choix de la page selon l'adresse | Rhania | Toutes | Toutes | Existant | 🔴 |
+| `frontend/router.ts` | Appelle la page de chaque domaine, titre de l'onglet et lien actif | Rhania | Toutes | Toutes | Existant | 🔴 |
+| `frontend/routes.ts` | Liste des adresses (`parseRoute`, `companyHref`, `compareHref`), sans DOM ni CSS | Rhania | Toutes | Toutes | Créé en A1 | 🔴 |
 | `frontend/style.css` | Identité visuelle commune | Rhania | Toutes | Toutes | Existant | 🔴 |
 | `frontend/view.ts`, `frontend/format.ts` | Utilitaires d'affichage et de format (`escape`, `quantity`…) | Rhania | Toutes | Toutes | Existant | 🟠 |
 | `frontend/types.ts` | Types du kit (Workshop) | Rhania | Toutes | Toutes | Existant | 🟢 |
@@ -220,30 +229,31 @@ Routes proposées (à confirmer en A1) :
 | `frontend/shared/types.ts` | Types DigitalLens (TypeScript) | Rhania | Toutes | Toutes | Existant | 🔴 |
 | `frontend/shared/api.ts` | Fonctions communes d'accès | Rhania | Toutes | Toutes | Existant | 🔴 |
 | `frontend/shared/validate.ts` | Contrôles des données reçues | Rhania | Toutes | Toutes | Existant | 🟠 |
-| `frontend/shared/ui.ts` | Petits composants partagés (bandeau « Simulation », message d'erreur) | Rhania | Toutes | Toutes | À créer (A1) | 🟠 |
+| `frontend/shared/ui.ts` | Petits composants partagés (bandeau « Simulation », message d'erreur) | Rhania | Toutes | Toutes | Créé en A1 | 🟠 |
 
 ### 4.3 Frontend par domaine
 
 | Chemin | Rôle | Responsable | Consultation | Coordination TL | Statut | Risque |
 |---|---|---|---|---|---|---|
 | `frontend/dashboard/investment.ts` | Page Investment du kit | Rhania | Toutes | — | Existant | 🟢 |
-| `frontend/dashboard/dashboard.ts` | Tableau de bord DigitalLens | Rhania | Toutes | — | À créer (A2) | 🟢 |
+| `frontend/dashboard/dashboard.ts` | Tableau de bord DigitalLens | Rhania | Toutes | — | Créé en A1 (vide), contenu en A2 | 🟢 |
 | `frontend/dashboard/metrics.ts` | Calculs du tableau de bord (poches, couverture, alertes) | Rhania | Toutes | — | À créer (A2) | 🟢 |
-| `frontend/dashboard/dashboard.css` | Styles du tableau de bord | Rhania | Toutes | — | À créer (A1) | 🟢 |
-| `frontend/research/research.ts` | Page Research | Lena | Toutes | — | Existant | 🟢 |
+| `frontend/dashboard/dashboard.css` | Styles du tableau de bord | Rhania | Toutes | — | Créé en A1 | 🟢 |
+| `frontend/research/research.ts` | Page Research du kit | Lena | Toutes | — | Existant | 🟢 |
+| `frontend/research/companies.ts` | Page Companies (Research DigitalLens) | Lena | Toutes | — | Créé en A1 (vide), contenu en B3 | 🟢 |
 | `frontend/research/filters.ts` | Recherche et filtres | Lena | Toutes | — | À créer (B3) | 🟢 |
-| `frontend/research/research.css` | Styles de Research | Lena | Toutes | — | À créer (A1) | 🟢 |
+| `frontend/research/research.css` | Styles de la page Companies | Lena | Toutes | — | Créé en A1 | 🟢 |
 | `frontend/analysis/issuer.ts` | Fiche émetteur du kit | Clara | Toutes | Lena (lien depuis Research) | Existant | 🟠 |
-| `frontend/analysis/company.ts` | Fiche entreprise DigitalLens | Clara | Toutes | — | À créer (D1) | 🟢 |
+| `frontend/analysis/company.ts` | Fiche entreprise DigitalLens | Clara | Toutes | — | Créé en A1 (vide), contenu en D1 | 🟢 |
 | `frontend/analysis/stars.ts` | Affichage des étoiles, **réutilisé par Rhania et Lena** | Clara | Toutes | Rhania, Lena (signature de la fonction) | À créer (D1) | 🟠 |
 | `frontend/analysis/evidence.ts` | Consultation des preuves | Clara | Toutes | — | À créer (D1) | 🟢 |
 | `frontend/analysis/radar.ts` | Radar à cinq branches (SVG, sans dépendance) | Clara | Toutes | — | À créer (D2) | 🟢 |
-| `frontend/analysis/compare.ts` | Comparaison de deux entreprises | Clara | Toutes | — | À créer (D2) | 🟢 |
+| `frontend/analysis/compare.ts` | Choix et comparaison de deux entreprises | Clara | Toutes | — | Créé en A1 (choix et page vide), contenu en D2 | 🟢 |
 | `frontend/analysis/override.ts` | Formulaire Expert Override et historique | Clara | Toutes | — | À créer (D3) | 🟢 |
-| `frontend/analysis/analysis.css` | Styles de l'analyse | Clara | Toutes | — | À créer (A1) | 🟢 |
-| `frontend/methodology/methodology.ts` | Page Méthodologie | Émilie | Toutes | — | À créer (A1 vide, C3) | 🟢 |
+| `frontend/analysis/analysis.css` | Styles de la fiche et de la comparaison | Clara | Toutes | — | Créé en A1 | 🟢 |
+| `frontend/methodology/methodology.ts` | Page Méthodologie | Émilie | Toutes | — | Créé en A1 (vide), contenu en C3 | 🟢 |
 | `frontend/methodology/sensitivity.ts` | Curseurs de pondérations simulées | Émilie | Toutes | — | À créer (C3) | 🟢 |
-| `frontend/methodology/methodology.css` | Styles de la méthodologie | Émilie | Toutes | — | À créer (A1) | 🟢 |
+| `frontend/methodology/methodology.css` | Styles de la méthodologie | Émilie | Toutes | — | Créé en A1 | 🟢 |
 
 ### 4.4 Backend Python
 
@@ -275,6 +285,7 @@ Routes proposées (à confirmer en A1) :
 | `docs/methodology.md` | Barèmes, indicateurs et justification des poids | Émilie | Toutes | Lena | À créer (C1) | 🟢 |
 | `test/test_workshop.py` | Tests du kit | Rhania | Toutes | Ne pas modifier | Existant | 🟢 |
 | `test/test_contract.py`, `test_demo.py`, `test_access.py`, `data-access.mjs` | Tests du socle commun | Rhania | Toutes | Toutes | Existant | 🟠 |
+| `test/test_routes.py` + `test/routes.mjs` | Tests des adresses, du menu et de la portée des CSS de domaine | Rhania | Toutes | Toutes | Créé en A1 | 🟠 |
 | `test/test_dashboard.py` + `test/dashboard.mjs` | Tests des calculs du tableau de bord | Rhania | Toutes | — | À créer (A2) | 🟢 |
 | `test/test_import.py` | Tests de l'import | Lena | Toutes | — | À créer (B2) | 🟢 |
 | `test/test_scoring.py` | Tests du scoring et de la sensibilité | Émilie | Toutes | — | À créer (C2) | 🟢 |
@@ -553,14 +564,14 @@ Planning indicatif sur quatre semaines après la fusion du socle commun, avant l
 - **Responsable** : Rhania · **Branche** : `feature/dashboard`
 - **Description** : Toutes les membres ont besoin d'une page accessible par le menu pour travailler sans toucher au routeur. Résultat attendu : un menu Dashboard, Research, Méthodologie, une route de fiche et de comparaison, chacune avec une page vide « en construction » et sa feuille de style.
 - **Checklist**
-  - [ ] Routes `#dashboard`, `#research`, `#company/ID`, `#compare/ID/ID`, `#methodology`
+  - [ ] Routes `#dashboard`, `#companies`, `#company/ID`, `#compare`, `#compare/ID/ID`, `#methodology`, avec `#investment` et `#research` du kit conservées
   - [ ] Une fonction d'affichage provisoire par domaine dans le dossier de chacune
   - [ ] Fichiers `dashboard.css`, `research.css`, `analysis.css`, `methodology.css`
   - [ ] Couleurs et typographie communes dans `style.css`
   - [ ] Bandeau « Simulation » et message d'erreur avec bouton « Réessayer » dans `shared/ui.ts`
   - [ ] Investment et Research du kit toujours accessibles
 - **Dépendances** : socle commun fusionné.
-- **Fichiers** : `frontend/index.html`, `main.ts`, `router.ts`, `style.css`, `shared/ui.ts`, nouveaux modules vides et CSS par domaine.
+- **Fichiers** : `frontend/index.html`, `main.ts`, `router.ts`, `routes.ts`, `style.css`, `shared/ui.ts`, nouveaux modules vides et CSS par domaine, `test/test_routes.py`, `test/routes.mjs`, `.gitignore`.
 - **Critères d'acceptation** : chaque route s'affiche, le titre de l'onglet change, le menu indique la page courante, `npm test` et `npm run build` réussissent, chaque membre a confirmé sa page.
 
 ### A2 — Dashboard et indicateurs du portefeuille
@@ -631,7 +642,7 @@ Planning indicatif sur quatre semaines après la fusion du socle commun, avant l
   - [ ] Lien vers la fiche entreprise de Clara
   - [ ] Mention « Simulation » si nécessaire
 - **Dépendances** : A1 · D1 (lien et étoiles, provisoirement en texte).
-- **Fichiers** : `frontend/research/research.ts`, `filters.ts`, `research.css`.
+- **Fichiers** : `frontend/research/companies.ts`, `filters.ts`, `research.css`.
 - **Critères d'acceptation** : les filtres donnent les bons résultats sur le jeu fictif, la recherche ne tient pas compte des majuscules, une liste vide affiche « aucun résultat ».
 
 ### C1 — Barèmes et méthodologie des cinq piliers
