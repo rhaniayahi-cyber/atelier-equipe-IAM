@@ -82,7 +82,7 @@ La dette et la marge ne sont pas réutilisées ici : elles sont déjà comptées
 
 | # | Question | « Oui » si… |
 |---|---|---|
-| 1 | Effort de R&D | R&D ÷ CA ≥ moyenne des entreprises comparées (même poche) |
+| 1 | Effort de R&D | R&D ÷ CA ≥ 4 % |
 | 2 | Nouveaux produits | Au moins un lancement sur les deux derniers exercices |
 | 3 | Ventes des nouveautés | Une part ou un montant de ventes de nouveaux produits est publié |
 | 4 | Brevets ou partenariats | Au moins un élément documenté |
