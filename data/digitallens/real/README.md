@@ -5,8 +5,8 @@ Three UTF-8 CSV tables in the format of the [data contract](../../../docs/data-c
 | File | Entity | Content |
 | --- | --- | --- |
 | [companies.csv](companies.csv) | Company | SU.PA, PRY.MI and PWR |
-| [indicators.csv](indicators.csv) | Indicator | 43 observations for fiscal year 2025 |
-| [evidence.csv](evidence.csv) | Evidence | 37 evidence records: one per available observation, plus one qualitative digitalMaturity record per issuer |
+| [indicators.csv](indicators.csv) | Indicator | 45 observations for fiscal year 2025 |
+| [evidence.csv](evidence.csv) | Evidence | 40 evidence records: one per available observation, one for the not-applicable observation, plus one qualitative digitalMaturity record per issuer |
 
 This data is real and sourced. Do not mix it with the [fictional demo](../demo/README.md): a mixed set would have to be flagged as simulated.
 
@@ -16,6 +16,7 @@ This data is real and sourced. Do not mix it with the [fictional demo](../demo/R
 - `evidence_ids` is a JSON array in the cell. Each evidence record refers to the same issuer, the same pillar and its observation (`indicator_id`).
 - `period` is `2025` for the fiscal year ended 31 December 2025.
 - Missing value: `value` empty, `availability` = `missing`, `evidence_ids` = `[]`. Never 0.
+- Not applicable: `value` empty, `availability` = `notApplicable`, with an evidence record that explains why the metric does not apply.
 - `value` is a number with a decimal point and no thousands separator. The only exception is `<10%` (an upper bound), with `unit` = `text`.
 - Amounts stay in the document's currency, in millions (`EUR million`, `USD million`), with no currency conversion.
 - `justification` starts with the value type, then gives the quote and the page, or the section for the 10-K:
@@ -51,6 +52,15 @@ This data is real and sourced. Do not mix it with the [fictional demo](../demo/R
   - PWR: AI as a driver of data center demand (Item 1). The 10-K does not describe any internal use of AI.
 
 The counting script is kept outside the repository, in `data/local/tools/count_ai.py`.
+
+## innovation pillar
+
+- `rd_to_revenue` (% of revenue):
+  - SU.PA: 5.9%, computed by the issuer (p. 23).
+  - PRY.MI: missing. The report gives no R&D figure at group level that could be divided by group revenue. See the missing values table.
+  - PWR: `notApplicable`. The 10-K has no R&D line: the Consolidated Statements of Operations go from cost of services to SG&A and amortization, and the filing contains no “research and development”, “R&D” or “research”, nor any XBRL ResearchAndDevelopment element. Evidence `EV_PWR_014` records this, with the `[reported]` prefix because it describes what the document reports.
+- `patent_count` (unit `count`, `[reported]`), PRY.MI only: 757 granted patents at the end of 2025, from the entity-specific KPI table (p. 242). The same table gives 5,488 patents and patent applications; that figure is quoted in the evidence but not used as the value.
+- `capex_to_revenue` (% of revenue, `[calculated]`), PWR only, as a replacement for `rd_to_revenue`: capital expenditures 609,154 / revenues 28,479,697 (USD thousand) × 100 = 2.1389, rounded to 2.14. Gross capital expenditures from the cash flow statement; proceeds from asset sales are not deducted. This measures investment intensity, not innovation spending, and is not comparable with the `rd_to_revenue` of SU.PA.
 
 ## Source register
 
@@ -92,9 +102,10 @@ These observations have an empty `value` and `availability` = `missing`, because
 | SU.PA | IND_SU_002 | roic | Not in the URD. |
 | SU.PA | IND_SU_004 | net_debt_to_ebitda | Neither the ratio nor EBITDA is in the URD. Net debt alone (€13,721 million, p. 23) is not enough. |
 | PRY.MI | IND_PRY_002 | roic | Only the 2024 ROCE (16%) and a 2028 target (p. 12). |
-| PRY.MI | IND_PRY_006 | rd_to_revenue | No ratio. P. 418 gives €59 million for IT and R&D combined, as a share of capital expenditure. |
+| PRY.MI | IND_PRY_006 | rd_to_revenue | No group-level R&D figure. Not used, because each has a different scope: €35,955 thousand of R&D costs for the parent company Prysmian S.p.A. only (p. 519); €37.2 million of R&D within the EU taxonomy OpEx (p. 61); €59 million of capital expenditure for IT and R&D combined (p. 418). |
 | PRY.MI | IND_PRY_007 | top_customer_share | Not mentioned, not even as an upper bound. |
 | PRY.MI | IND_PRY_013 | digital_revenue_share | No software or digital share. The Digital Solutions segment sells telecom cables and equipment. |
 | PWR | IND_PWR_005 | roic | Not in the 10-K. |
-| PWR | IND_PWR_006 | rd_to_revenue | Not in the 10-K. |
 | PWR | IND_PWR_014 | digital_revenue_share | No share published. The “Technology, Manufacturing and Communications” customer category (13%) is a “directional” estimate, not digital revenue. |
+
+`IND_PWR_006` (`rd_to_revenue`) is `notApplicable`, not missing: see the innovation pillar. The importer’s missing values report counts it together with the missing values.
