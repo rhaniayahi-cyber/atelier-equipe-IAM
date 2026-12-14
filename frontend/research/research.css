@@ -1,0 +1,6 @@
+/* Companies page, the DigitalLens research (tasks A1, B3).
+   Every rule starts with [data-page="companies"] so it never applies to another page,
+   including the kit Research page. */
+
+[data-page="companies"] .company-list { display: grid; gap: 6px; margin: 16px 0 0; padding: 0; list-style: none; }
+[data-page="companies"] .company-list .ticker { display: inline; margin-left: 6px; }

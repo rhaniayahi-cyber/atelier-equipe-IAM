@@ -1,0 +1,1413 @@
+{
+  "simulated": true,
+  "companies": [
+    {
+      "issuerId": "DEMO_A",
+      "name": "Entreprise fictive DEMO_A",
+      "ticker": null,
+      "isin": null,
+      "country": "FR",
+      "sector": "Industrie",
+      "currency": "EUR",
+      "description": "Équipements électriques et gestion de l’énergie"
+    },
+    {
+      "issuerId": "DEMO_B",
+      "name": "Entreprise fictive DEMO_B",
+      "ticker": null,
+      "isin": null,
+      "country": "DE",
+      "sector": "Infrastructures",
+      "currency": "EUR",
+      "description": "Réseaux et infrastructures électriques"
+    },
+    {
+      "issuerId": "DEMO_C",
+      "name": "Entreprise fictive DEMO_C",
+      "ticker": null,
+      "isin": null,
+      "country": "NL",
+      "sector": "Technologie",
+      "currency": "EUR",
+      "description": "Équipements technologiques et infrastructures numériques"
+    },
+    {
+      "issuerId": "DEMO_D",
+      "name": "Entreprise fictive DEMO_D",
+      "ticker": null,
+      "isin": null,
+      "country": "BE",
+      "sector": "Construction",
+      "currency": "EUR",
+      "description": "Construction d’infrastructures électriques"
+    }
+  ],
+  "positions": [
+    {
+      "issuerId": "DEMO_A",
+      "pocket": "satellite",
+      "portfolioDate": "2026-06-30",
+      "weightPct": 7,
+      "momentumRank": null,
+      "inPortfolio": true,
+      "eligible": null,
+      "simulated": true
+    },
+    {
+      "issuerId": "DEMO_B",
+      "pocket": "satellite",
+      "portfolioDate": "2026-06-30",
+      "weightPct": 6,
+      "momentumRank": null,
+      "inPortfolio": true,
+      "eligible": null,
+      "simulated": true
+    },
+    {
+      "issuerId": "DEMO_C",
+      "pocket": "core",
+      "portfolioDate": "2026-06-30",
+      "weightPct": 9,
+      "momentumRank": null,
+      "inPortfolio": true,
+      "eligible": null,
+      "simulated": true
+    },
+    {
+      "issuerId": "DEMO_D",
+      "pocket": "satellite",
+      "portfolioDate": "2026-06-30",
+      "weightPct": 4,
+      "momentumRank": null,
+      "inPortfolio": true,
+      "eligible": null,
+      "simulated": true
+    }
+  ],
+  "indicators": [
+    {
+      "indicatorId": "DEMO_A_thematicRevenuePct",
+      "issuerId": "DEMO_A",
+      "pillar": "thematicExposure",
+      "metric": "thematicRevenuePct",
+      "value": 92,
+      "unit": "%",
+      "period": "2025",
+      "evidenceIds": [
+        "SRC_DEMO_A_thematicRevenuePct"
+      ],
+      "availability": "available"
+    },
+    {
+      "indicatorId": "DEMO_A_digitalProcessesPct",
+      "issuerId": "DEMO_A",
+      "pillar": "digitalMaturity",
+      "metric": "digitalProcessesPct",
+      "value": 57,
+      "unit": "%",
+      "period": "2025",
+      "evidenceIds": [
+        "SRC_DEMO_A_digitalProcessesPct"
+      ],
+      "availability": "available"
+    },
+    {
+      "indicatorId": "DEMO_A_aiDeployment",
+      "issuerId": "DEMO_A",
+      "pillar": "digitalMaturity",
+      "metric": "aiDeployment",
+      "value": "Pilote sur une ligne",
+      "unit": "text",
+      "period": "2025",
+      "evidenceIds": [
+        "SRC_DEMO_A_aiDeployment"
+      ],
+      "availability": "available"
+    },
+    {
+      "indicatorId": "DEMO_A_researchPct",
+      "issuerId": "DEMO_A",
+      "pillar": "innovation",
+      "metric": "researchPct",
+      "value": 9,
+      "unit": "%",
+      "period": "2025",
+      "evidenceIds": [
+        "SRC_DEMO_A_researchPct"
+      ],
+      "availability": "available"
+    },
+    {
+      "indicatorId": "DEMO_A_operatingMarginPct",
+      "issuerId": "DEMO_A",
+      "pillar": "financialStrength",
+      "metric": "operatingMarginPct",
+      "value": 17,
+      "unit": "%",
+      "period": "2025",
+      "evidenceIds": [
+        "SRC_DEMO_A_operatingMarginPct"
+      ],
+      "availability": "available"
+    },
+    {
+      "indicatorId": "DEMO_A_netDebtToEbitda",
+      "issuerId": "DEMO_A",
+      "pillar": "financialStrength",
+      "metric": "netDebtToEbitda",
+      "value": 1.3,
+      "unit": "×",
+      "period": "2025",
+      "evidenceIds": [
+        "SRC_DEMO_A_netDebtToEbitda"
+      ],
+      "availability": "available"
+    },
+    {
+      "indicatorId": "DEMO_A_commercialSegments",
+      "issuerId": "DEMO_A",
+      "pillar": "resilience",
+      "metric": "commercialSegments",
+      "value": 4,
+      "unit": "segments",
+      "period": "2025",
+      "evidenceIds": [
+        "SRC_DEMO_A_commercialSegments"
+      ],
+      "availability": "available"
+    },
+    {
+      "indicatorId": "DEMO_A_largestClientPct",
+      "issuerId": "DEMO_A",
+      "pillar": "resilience",
+      "metric": "largestClientPct",
+      "value": 27,
+      "unit": "%",
+      "period": "2025",
+      "evidenceIds": [
+        "SRC_DEMO_A_largestClientPct"
+      ],
+      "availability": "available"
+    },
+    {
+      "indicatorId": "DEMO_A_largestSupplierPct",
+      "issuerId": "DEMO_A",
+      "pillar": "resilience",
+      "metric": "largestSupplierPct",
+      "value": 38,
+      "unit": "%",
+      "period": "2025",
+      "evidenceIds": [
+        "SRC_DEMO_A_largestSupplierPct"
+      ],
+      "availability": "available"
+    },
+    {
+      "indicatorId": "DEMO_B_thematicRevenuePct",
+      "issuerId": "DEMO_B",
+      "pillar": "thematicExposure",
+      "metric": "thematicRevenuePct",
+      "value": 76,
+      "unit": "%",
+      "period": "2025",
+      "evidenceIds": [
+        "SRC_DEMO_B_thematicRevenuePct"
+      ],
+      "availability": "available"
+    },
+    {
+      "indicatorId": "DEMO_B_digitalProcessesPct",
+      "issuerId": "DEMO_B",
+      "pillar": "digitalMaturity",
+      "metric": "digitalProcessesPct",
+      "value": 82,
+      "unit": "%",
+      "period": "2025",
+      "evidenceIds": [
+        "SRC_DEMO_B_digitalProcessesPct"
+      ],
+      "availability": "available"
+    },
+    {
+      "indicatorId": "DEMO_B_aiDeployment",
+      "issuerId": "DEMO_B",
+      "pillar": "digitalMaturity",
+      "metric": "aiDeployment",
+      "value": "Maintenance prédictive sur trois sites",
+      "unit": "text",
+      "period": "2025",
+      "evidenceIds": [
+        "SRC_DEMO_B_aiDeployment"
+      ],
+      "availability": "available"
+    },
+    {
+      "indicatorId": "DEMO_B_researchPct",
+      "issuerId": "DEMO_B",
+      "pillar": "innovation",
+      "metric": "researchPct",
+      "value": 5,
+      "unit": "%",
+      "period": "2025",
+      "evidenceIds": [
+        "SRC_DEMO_B_researchPct"
+      ],
+      "availability": "available"
+    },
+    {
+      "indicatorId": "DEMO_B_operatingMarginPct",
+      "issuerId": "DEMO_B",
+      "pillar": "financialStrength",
+      "metric": "operatingMarginPct",
+      "value": 26,
+      "unit": "%",
+      "period": "2025",
+      "evidenceIds": [
+        "SRC_DEMO_B_operatingMarginPct"
+      ],
+      "availability": "available"
+    },
+    {
+      "indicatorId": "DEMO_B_netDebtToEbitda",
+      "issuerId": "DEMO_B",
+      "pillar": "financialStrength",
+      "metric": "netDebtToEbitda",
+      "value": 0.4,
+      "unit": "×",
+      "period": "2025",
+      "evidenceIds": [
+        "SRC_DEMO_B_netDebtToEbitda"
+      ],
+      "availability": "available"
+    },
+    {
+      "indicatorId": "DEMO_B_commercialSegments",
+      "issuerId": "DEMO_B",
+      "pillar": "resilience",
+      "metric": "commercialSegments",
+      "value": 6,
+      "unit": "segments",
+      "period": "2025",
+      "evidenceIds": [
+        "SRC_DEMO_B_commercialSegments"
+      ],
+      "availability": "available"
+    },
+    {
+      "indicatorId": "DEMO_B_largestClientPct",
+      "issuerId": "DEMO_B",
+      "pillar": "resilience",
+      "metric": "largestClientPct",
+      "value": 12,
+      "unit": "%",
+      "period": "2025",
+      "evidenceIds": [
+        "SRC_DEMO_B_largestClientPct"
+      ],
+      "availability": "available"
+    },
+    {
+      "indicatorId": "DEMO_B_largestSupplierPct",
+      "issuerId": "DEMO_B",
+      "pillar": "resilience",
+      "metric": "largestSupplierPct",
+      "value": 17,
+      "unit": "%",
+      "period": "2025",
+      "evidenceIds": [
+        "SRC_DEMO_B_largestSupplierPct"
+      ],
+      "availability": "available"
+    },
+    {
+      "indicatorId": "DEMO_C_thematicRevenuePct",
+      "issuerId": "DEMO_C",
+      "pillar": "thematicExposure",
+      "metric": "thematicRevenuePct",
+      "value": 51,
+      "unit": "%",
+      "period": "2025",
+      "evidenceIds": [
+        "SRC_DEMO_C_thematicRevenuePct"
+      ],
+      "availability": "available"
+    },
+    {
+      "indicatorId": "DEMO_C_digitalProcessesPct",
+      "issuerId": "DEMO_C",
+      "pillar": "digitalMaturity",
+      "metric": "digitalProcessesPct",
+      "value": 98,
+      "unit": "%",
+      "period": "2025",
+      "evidenceIds": [
+        "SRC_DEMO_C_digitalProcessesPct"
+      ],
+      "availability": "available"
+    },
+    {
+      "indicatorId": "DEMO_C_aiDeployment",
+      "issuerId": "DEMO_C",
+      "pillar": "digitalMaturity",
+      "metric": "aiDeployment",
+      "value": "Optimisation automatisée sur tous les sites",
+      "unit": "text",
+      "period": "2025",
+      "evidenceIds": [
+        "SRC_DEMO_C_aiDeployment"
+      ],
+      "availability": "available"
+    },
+    {
+      "indicatorId": "DEMO_C_researchPct",
+      "issuerId": "DEMO_C",
+      "pillar": "innovation",
+      "metric": "researchPct",
+      "value": 11,
+      "unit": "%",
+      "period": "2025",
+      "evidenceIds": [
+        "SRC_DEMO_C_researchPct"
+      ],
+      "availability": "available"
+    },
+    {
+      "indicatorId": "DEMO_C_operatingMarginPct",
+      "issuerId": "DEMO_C",
+      "pillar": "financialStrength",
+      "metric": "operatingMarginPct",
+      "value": 10,
+      "unit": "%",
+      "period": "2025",
+      "evidenceIds": [
+        "SRC_DEMO_C_operatingMarginPct"
+      ],
+      "availability": "available"
+    },
+    {
+      "indicatorId": "DEMO_C_netDebtToEbitda",
+      "issuerId": "DEMO_C",
+      "pillar": "financialStrength",
+      "metric": "netDebtToEbitda",
+      "value": 2.6,
+      "unit": "×",
+      "period": "2025",
+      "evidenceIds": [
+        "SRC_DEMO_C_netDebtToEbitda"
+      ],
+      "availability": "available"
+    },
+    {
+      "indicatorId": "DEMO_C_commercialSegments",
+      "issuerId": "DEMO_C",
+      "pillar": "resilience",
+      "metric": "commercialSegments",
+      "value": 7,
+      "unit": "segments",
+      "period": "2025",
+      "evidenceIds": [
+        "SRC_DEMO_C_commercialSegments"
+      ],
+      "availability": "available"
+    },
+    {
+      "indicatorId": "DEMO_C_largestClientPct",
+      "issuerId": "DEMO_C",
+      "pillar": "resilience",
+      "metric": "largestClientPct",
+      "value": 14,
+      "unit": "%",
+      "period": "2025",
+      "evidenceIds": [
+        "SRC_DEMO_C_largestClientPct"
+      ],
+      "availability": "available"
+    },
+    {
+      "indicatorId": "DEMO_C_largestSupplierPct",
+      "issuerId": "DEMO_C",
+      "pillar": "resilience",
+      "metric": "largestSupplierPct",
+      "value": 19,
+      "unit": "%",
+      "period": "2025",
+      "evidenceIds": [
+        "SRC_DEMO_C_largestSupplierPct"
+      ],
+      "availability": "available"
+    },
+    {
+      "indicatorId": "DEMO_D_thematicRevenuePct",
+      "issuerId": "DEMO_D",
+      "pillar": "thematicExposure",
+      "metric": "thematicRevenuePct",
+      "value": 96,
+      "unit": "%",
+      "period": "2025",
+      "evidenceIds": [
+        "SRC_DEMO_D_thematicRevenuePct"
+      ],
+      "availability": "available"
+    },
+    {
+      "indicatorId": "DEMO_D_digitalProcessesPct",
+      "issuerId": "DEMO_D",
+      "pillar": "digitalMaturity",
+      "metric": "digitalProcessesPct",
+      "value": 53,
+      "unit": "%",
+      "period": "2025",
+      "evidenceIds": [
+        "SRC_DEMO_D_digitalProcessesPct"
+      ],
+      "availability": "available"
+    },
+    {
+      "indicatorId": "DEMO_D_aiDeployment",
+      "issuerId": "DEMO_D",
+      "pillar": "digitalMaturity",
+      "metric": "aiDeployment",
+      "value": "Pilote de planification de chantier",
+      "unit": "text",
+      "period": "2025",
+      "evidenceIds": [
+        "SRC_DEMO_D_aiDeployment"
+      ],
+      "availability": "available"
+    },
+    {
+      "indicatorId": "DEMO_D_researchPct",
+      "issuerId": "DEMO_D",
+      "pillar": "innovation",
+      "metric": "researchPct",
+      "value": 8,
+      "unit": "%",
+      "period": "2025",
+      "evidenceIds": [
+        "SRC_DEMO_D_researchPct"
+      ],
+      "availability": "available"
+    },
+    {
+      "indicatorId": "DEMO_D_operatingMarginPct",
+      "issuerId": "DEMO_D",
+      "pillar": "financialStrength",
+      "metric": "operatingMarginPct",
+      "value": 13,
+      "unit": "%",
+      "period": "2025",
+      "evidenceIds": [
+        "SRC_DEMO_D_operatingMarginPct"
+      ],
+      "availability": "available"
+    },
+    {
+      "indicatorId": "DEMO_D_netDebtToEbitda",
+      "issuerId": "DEMO_D",
+      "pillar": "financialStrength",
+      "metric": "netDebtToEbitda",
+      "value": null,
+      "unit": "×",
+      "period": "2025",
+      "evidenceIds": [],
+      "availability": "missing"
+    },
+    {
+      "indicatorId": "DEMO_D_commercialSegments",
+      "issuerId": "DEMO_D",
+      "pillar": "resilience",
+      "metric": "commercialSegments",
+      "value": 3,
+      "unit": "segments",
+      "period": "2025",
+      "evidenceIds": [
+        "SRC_DEMO_D_commercialSegments"
+      ],
+      "availability": "available"
+    },
+    {
+      "indicatorId": "DEMO_D_largestClientPct",
+      "issuerId": "DEMO_D",
+      "pillar": "resilience",
+      "metric": "largestClientPct",
+      "value": 32,
+      "unit": "%",
+      "period": "2025",
+      "evidenceIds": [
+        "SRC_DEMO_D_largestClientPct"
+      ],
+      "availability": "available"
+    },
+    {
+      "indicatorId": "DEMO_D_largestSupplierPct",
+      "issuerId": "DEMO_D",
+      "pillar": "resilience",
+      "metric": "largestSupplierPct",
+      "value": 28,
+      "unit": "%",
+      "period": "2025",
+      "evidenceIds": [
+        "SRC_DEMO_D_largestSupplierPct"
+      ],
+      "availability": "available"
+    }
+  ],
+  "evidence": [
+    {
+      "evidenceId": "SRC_DEMO_A_thematicRevenuePct",
+      "issuerId": "DEMO_A",
+      "pillar": "thematicExposure",
+      "indicatorId": "DEMO_A_thematicRevenuePct",
+      "documentName": "Fiche simulée DEMO_A — CA lié au thème",
+      "sourceType": "simulated",
+      "url": null,
+      "page": null,
+      "publishedOn": "2026-05-01",
+      "collectedOn": "2026-06-15",
+      "justification": "CA lié au thème en 2025 — 92 %. Presque toutes les ventes concernent la gestion électrique.",
+      "author": "DEMO_ANALYST"
+    },
+    {
+      "evidenceId": "SRC_DEMO_A_digitalProcessesPct",
+      "issuerId": "DEMO_A",
+      "pillar": "digitalMaturity",
+      "indicatorId": "DEMO_A_digitalProcessesPct",
+      "documentName": "Fiche simulée DEMO_A — Processus numérisés",
+      "sourceType": "simulated",
+      "url": null,
+      "page": null,
+      "publishedOn": "2026-05-01",
+      "collectedOn": "2026-06-15",
+      "justification": "Processus numérisés en 2025 — 57 %. La numérisation progresse, mais l’IA reste en pilote.",
+      "author": "DEMO_ANALYST"
+    },
+    {
+      "evidenceId": "SRC_DEMO_A_aiDeployment",
+      "issuerId": "DEMO_A",
+      "pillar": "digitalMaturity",
+      "indicatorId": "DEMO_A_aiDeployment",
+      "documentName": "Fiche simulée DEMO_A — Déploiement IA",
+      "sourceType": "simulated",
+      "url": null,
+      "page": null,
+      "publishedOn": "2026-05-01",
+      "collectedOn": "2026-06-15",
+      "justification": "Déploiement IA en 2025 — Pilote sur une ligne. La numérisation progresse, mais l’IA reste en pilote.",
+      "author": "DEMO_ANALYST"
+    },
+    {
+      "evidenceId": "SRC_DEMO_A_researchPct",
+      "issuerId": "DEMO_A",
+      "pillar": "innovation",
+      "indicatorId": "DEMO_A_researchPct",
+      "documentName": "Fiche simulée DEMO_A — R&D rapportée au CA",
+      "sourceType": "simulated",
+      "url": null,
+      "page": null,
+      "publishedOn": "2026-05-01",
+      "collectedOn": "2026-06-15",
+      "justification": "R&D rapportée au CA en 2025 — 9 %. Un effort de recherche soutenu accompagne les équipements.",
+      "author": "DEMO_ANALYST"
+    },
+    {
+      "evidenceId": "SRC_DEMO_A_operatingMarginPct",
+      "issuerId": "DEMO_A",
+      "pillar": "financialStrength",
+      "indicatorId": "DEMO_A_operatingMarginPct",
+      "documentName": "Fiche simulée DEMO_A — Marge opérationnelle",
+      "sourceType": "simulated",
+      "url": null,
+      "page": null,
+      "publishedOn": "2026-05-01",
+      "collectedOn": "2026-06-15",
+      "justification": "Marge opérationnelle en 2025 — 17 %. La marge laisse une marge de manœuvre face à une dette modérée.",
+      "author": "DEMO_ANALYST"
+    },
+    {
+      "evidenceId": "SRC_DEMO_A_netDebtToEbitda",
+      "issuerId": "DEMO_A",
+      "pillar": "financialStrength",
+      "indicatorId": "DEMO_A_netDebtToEbitda",
+      "documentName": "Fiche simulée DEMO_A — Dette nette sur EBITDA",
+      "sourceType": "simulated",
+      "url": null,
+      "page": null,
+      "publishedOn": "2026-05-01",
+      "collectedOn": "2026-06-15",
+      "justification": "Dette nette sur EBITDA en 2025 — 1.3 ×. La marge laisse une marge de manœuvre face à une dette modérée.",
+      "author": "DEMO_ANALYST"
+    },
+    {
+      "evidenceId": "SRC_DEMO_A_commercialSegments",
+      "issuerId": "DEMO_A",
+      "pillar": "resilience",
+      "indicatorId": "DEMO_A_commercialSegments",
+      "documentName": "Fiche simulée DEMO_A — Segments commerciaux",
+      "sourceType": "simulated",
+      "url": null,
+      "page": null,
+      "publishedOn": "2026-05-01",
+      "collectedOn": "2026-06-15",
+      "justification": "Segments commerciaux en 2025 — 4 segments. Quatre marchés, mais une dépendance marquée au premier fournisseur.",
+      "author": "DEMO_ANALYST"
+    },
+    {
+      "evidenceId": "SRC_DEMO_A_largestClientPct",
+      "issuerId": "DEMO_A",
+      "pillar": "resilience",
+      "indicatorId": "DEMO_A_largestClientPct",
+      "documentName": "Fiche simulée DEMO_A — Part du CA du premier client",
+      "sourceType": "simulated",
+      "url": null,
+      "page": null,
+      "publishedOn": "2026-05-01",
+      "collectedOn": "2026-06-15",
+      "justification": "Part du CA du premier client en 2025 — 27 %. Quatre marchés, mais une dépendance marquée au premier fournisseur.",
+      "author": "DEMO_ANALYST"
+    },
+    {
+      "evidenceId": "SRC_DEMO_A_largestSupplierPct",
+      "issuerId": "DEMO_A",
+      "pillar": "resilience",
+      "indicatorId": "DEMO_A_largestSupplierPct",
+      "documentName": "Fiche simulée DEMO_A — Part des achats au premier fournisseur",
+      "sourceType": "simulated",
+      "url": null,
+      "page": null,
+      "publishedOn": "2026-05-01",
+      "collectedOn": "2026-06-15",
+      "justification": "Part des achats au premier fournisseur en 2025 — 38 %. Quatre marchés, mais une dépendance marquée au premier fournisseur.",
+      "author": "DEMO_ANALYST"
+    },
+    {
+      "evidenceId": "SRC_DEMO_B_thematicRevenuePct",
+      "issuerId": "DEMO_B",
+      "pillar": "thematicExposure",
+      "indicatorId": "DEMO_B_thematicRevenuePct",
+      "documentName": "Fiche simulée DEMO_B — CA lié au thème",
+      "sourceType": "simulated",
+      "url": null,
+      "page": null,
+      "publishedOn": "2026-05-01",
+      "collectedOn": "2026-06-15",
+      "justification": "CA lié au thème en 2025 — 76 %. Les réseaux électriques dominent le chiffre d’affaires.",
+      "author": "DEMO_ANALYST"
+    },
+    {
+      "evidenceId": "SRC_DEMO_B_digitalProcessesPct",
+      "issuerId": "DEMO_B",
+      "pillar": "digitalMaturity",
+      "indicatorId": "DEMO_B_digitalProcessesPct",
+      "documentName": "Fiche simulée DEMO_B — Processus numérisés",
+      "sourceType": "simulated",
+      "url": null,
+      "page": null,
+      "publishedOn": "2026-05-01",
+      "collectedOn": "2026-06-15",
+      "justification": "Processus numérisés en 2025 — 82 %. La maintenance assistée par IA est déjà opérationnelle.",
+      "author": "DEMO_ANALYST"
+    },
+    {
+      "evidenceId": "SRC_DEMO_B_aiDeployment",
+      "issuerId": "DEMO_B",
+      "pillar": "digitalMaturity",
+      "indicatorId": "DEMO_B_aiDeployment",
+      "documentName": "Fiche simulée DEMO_B — Déploiement IA",
+      "sourceType": "simulated",
+      "url": null,
+      "page": null,
+      "publishedOn": "2026-05-01",
+      "collectedOn": "2026-06-15",
+      "justification": "Déploiement IA en 2025 — Maintenance prédictive sur trois sites. La maintenance assistée par IA est déjà opérationnelle.",
+      "author": "DEMO_ANALYST"
+    },
+    {
+      "evidenceId": "SRC_DEMO_B_researchPct",
+      "issuerId": "DEMO_B",
+      "pillar": "innovation",
+      "indicatorId": "DEMO_B_researchPct",
+      "documentName": "Fiche simulée DEMO_B — R&D rapportée au CA",
+      "sourceType": "simulated",
+      "url": null,
+      "page": null,
+      "publishedOn": "2026-05-01",
+      "collectedOn": "2026-06-15",
+      "justification": "R&D rapportée au CA en 2025 — 5 %. Le budget de recherche reste intermédiaire.",
+      "author": "DEMO_ANALYST"
+    },
+    {
+      "evidenceId": "SRC_DEMO_B_operatingMarginPct",
+      "issuerId": "DEMO_B",
+      "pillar": "financialStrength",
+      "indicatorId": "DEMO_B_operatingMarginPct",
+      "documentName": "Fiche simulée DEMO_B — Marge opérationnelle",
+      "sourceType": "simulated",
+      "url": null,
+      "page": null,
+      "publishedOn": "2026-05-01",
+      "collectedOn": "2026-06-15",
+      "justification": "Marge opérationnelle en 2025 — 26 %. La rentabilité élevée se combine à un faible endettement.",
+      "author": "DEMO_ANALYST"
+    },
+    {
+      "evidenceId": "SRC_DEMO_B_netDebtToEbitda",
+      "issuerId": "DEMO_B",
+      "pillar": "financialStrength",
+      "indicatorId": "DEMO_B_netDebtToEbitda",
+      "documentName": "Fiche simulée DEMO_B — Dette nette sur EBITDA",
+      "sourceType": "simulated",
+      "url": null,
+      "page": null,
+      "publishedOn": "2026-05-01",
+      "collectedOn": "2026-06-15",
+      "justification": "Dette nette sur EBITDA en 2025 — 0.4 ×. La rentabilité élevée se combine à un faible endettement.",
+      "author": "DEMO_ANALYST"
+    },
+    {
+      "evidenceId": "SRC_DEMO_B_commercialSegments",
+      "issuerId": "DEMO_B",
+      "pillar": "resilience",
+      "indicatorId": "DEMO_B_commercialSegments",
+      "documentName": "Fiche simulée DEMO_B — Segments commerciaux",
+      "sourceType": "simulated",
+      "url": null,
+      "page": null,
+      "publishedOn": "2026-05-01",
+      "collectedOn": "2026-06-15",
+      "justification": "Segments commerciaux en 2025 — 6 segments. Six marchés et une concentration limitée des achats et des ventes.",
+      "author": "DEMO_ANALYST"
+    },
+    {
+      "evidenceId": "SRC_DEMO_B_largestClientPct",
+      "issuerId": "DEMO_B",
+      "pillar": "resilience",
+      "indicatorId": "DEMO_B_largestClientPct",
+      "documentName": "Fiche simulée DEMO_B — Part du CA du premier client",
+      "sourceType": "simulated",
+      "url": null,
+      "page": null,
+      "publishedOn": "2026-05-01",
+      "collectedOn": "2026-06-15",
+      "justification": "Part du CA du premier client en 2025 — 12 %. Six marchés et une concentration limitée des achats et des ventes.",
+      "author": "DEMO_ANALYST"
+    },
+    {
+      "evidenceId": "SRC_DEMO_B_largestSupplierPct",
+      "issuerId": "DEMO_B",
+      "pillar": "resilience",
+      "indicatorId": "DEMO_B_largestSupplierPct",
+      "documentName": "Fiche simulée DEMO_B — Part des achats au premier fournisseur",
+      "sourceType": "simulated",
+      "url": null,
+      "page": null,
+      "publishedOn": "2026-05-01",
+      "collectedOn": "2026-06-15",
+      "justification": "Part des achats au premier fournisseur en 2025 — 17 %. Six marchés et une concentration limitée des achats et des ventes.",
+      "author": "DEMO_ANALYST"
+    },
+    {
+      "evidenceId": "SRC_DEMO_C_thematicRevenuePct",
+      "issuerId": "DEMO_C",
+      "pillar": "thematicExposure",
+      "indicatorId": "DEMO_C_thematicRevenuePct",
+      "documentName": "Fiche simulée DEMO_C — CA lié au thème",
+      "sourceType": "simulated",
+      "url": null,
+      "page": null,
+      "publishedOn": "2026-05-01",
+      "collectedOn": "2026-06-15",
+      "justification": "CA lié au thème en 2025 — 51 %. Environ la moitié des ventes répond au thème.",
+      "author": "DEMO_ANALYST"
+    },
+    {
+      "evidenceId": "SRC_DEMO_C_digitalProcessesPct",
+      "issuerId": "DEMO_C",
+      "pillar": "digitalMaturity",
+      "indicatorId": "DEMO_C_digitalProcessesPct",
+      "documentName": "Fiche simulée DEMO_C — Processus numérisés",
+      "sourceType": "simulated",
+      "url": null,
+      "page": null,
+      "publishedOn": "2026-05-01",
+      "collectedOn": "2026-06-15",
+      "justification": "Processus numérisés en 2025 — 98 %. L’IA couvre tous les sites et les processus sont presque entièrement numérisés.",
+      "author": "DEMO_ANALYST"
+    },
+    {
+      "evidenceId": "SRC_DEMO_C_aiDeployment",
+      "issuerId": "DEMO_C",
+      "pillar": "digitalMaturity",
+      "indicatorId": "DEMO_C_aiDeployment",
+      "documentName": "Fiche simulée DEMO_C — Déploiement IA",
+      "sourceType": "simulated",
+      "url": null,
+      "page": null,
+      "publishedOn": "2026-05-01",
+      "collectedOn": "2026-06-15",
+      "justification": "Déploiement IA en 2025 — Optimisation automatisée sur tous les sites. L’IA couvre tous les sites et les processus sont presque entièrement numérisés.",
+      "author": "DEMO_ANALYST"
+    },
+    {
+      "evidenceId": "SRC_DEMO_C_researchPct",
+      "issuerId": "DEMO_C",
+      "pillar": "innovation",
+      "indicatorId": "DEMO_C_researchPct",
+      "documentName": "Fiche simulée DEMO_C — R&D rapportée au CA",
+      "sourceType": "simulated",
+      "url": null,
+      "page": null,
+      "publishedOn": "2026-05-01",
+      "collectedOn": "2026-06-15",
+      "justification": "R&D rapportée au CA en 2025 — 11 %. La recherche absorbe plus du dixième des ventes.",
+      "author": "DEMO_ANALYST"
+    },
+    {
+      "evidenceId": "SRC_DEMO_C_operatingMarginPct",
+      "issuerId": "DEMO_C",
+      "pillar": "financialStrength",
+      "indicatorId": "DEMO_C_operatingMarginPct",
+      "documentName": "Fiche simulée DEMO_C — Marge opérationnelle",
+      "sourceType": "simulated",
+      "url": null,
+      "page": null,
+      "publishedOn": "2026-05-01",
+      "collectedOn": "2026-06-15",
+      "justification": "Marge opérationnelle en 2025 — 10 %. La dette réduit la flexibilité malgré une marge positive.",
+      "author": "DEMO_ANALYST"
+    },
+    {
+      "evidenceId": "SRC_DEMO_C_netDebtToEbitda",
+      "issuerId": "DEMO_C",
+      "pillar": "financialStrength",
+      "indicatorId": "DEMO_C_netDebtToEbitda",
+      "documentName": "Fiche simulée DEMO_C — Dette nette sur EBITDA",
+      "sourceType": "simulated",
+      "url": null,
+      "page": null,
+      "publishedOn": "2026-05-01",
+      "collectedOn": "2026-06-15",
+      "justification": "Dette nette sur EBITDA en 2025 — 2.6 ×. La dette réduit la flexibilité malgré une marge positive.",
+      "author": "DEMO_ANALYST"
+    },
+    {
+      "evidenceId": "SRC_DEMO_C_commercialSegments",
+      "issuerId": "DEMO_C",
+      "pillar": "resilience",
+      "indicatorId": "DEMO_C_commercialSegments",
+      "documentName": "Fiche simulée DEMO_C — Segments commerciaux",
+      "sourceType": "simulated",
+      "url": null,
+      "page": null,
+      "publishedOn": "2026-05-01",
+      "collectedOn": "2026-06-15",
+      "justification": "Segments commerciaux en 2025 — 7 segments. Les ventes se répartissent sur sept segments sans client dominant.",
+      "author": "DEMO_ANALYST"
+    },
+    {
+      "evidenceId": "SRC_DEMO_C_largestClientPct",
+      "issuerId": "DEMO_C",
+      "pillar": "resilience",
+      "indicatorId": "DEMO_C_largestClientPct",
+      "documentName": "Fiche simulée DEMO_C — Part du CA du premier client",
+      "sourceType": "simulated",
+      "url": null,
+      "page": null,
+      "publishedOn": "2026-05-01",
+      "collectedOn": "2026-06-15",
+      "justification": "Part du CA du premier client en 2025 — 14 %. Les ventes se répartissent sur sept segments sans client dominant.",
+      "author": "DEMO_ANALYST"
+    },
+    {
+      "evidenceId": "SRC_DEMO_C_largestSupplierPct",
+      "issuerId": "DEMO_C",
+      "pillar": "resilience",
+      "indicatorId": "DEMO_C_largestSupplierPct",
+      "documentName": "Fiche simulée DEMO_C — Part des achats au premier fournisseur",
+      "sourceType": "simulated",
+      "url": null,
+      "page": null,
+      "publishedOn": "2026-05-01",
+      "collectedOn": "2026-06-15",
+      "justification": "Part des achats au premier fournisseur en 2025 — 19 %. Les ventes se répartissent sur sept segments sans client dominant.",
+      "author": "DEMO_ANALYST"
+    },
+    {
+      "evidenceId": "SRC_DEMO_D_thematicRevenuePct",
+      "issuerId": "DEMO_D",
+      "pillar": "thematicExposure",
+      "indicatorId": "DEMO_D_thematicRevenuePct",
+      "documentName": "Fiche simulée DEMO_D — CA lié au thème",
+      "sourceType": "simulated",
+      "url": null,
+      "page": null,
+      "publishedOn": "2026-05-01",
+      "collectedOn": "2026-06-15",
+      "justification": "CA lié au thème en 2025 — 96 %. Les ouvrages électriques concentrent presque toutes les ventes.",
+      "author": "DEMO_ANALYST"
+    },
+    {
+      "evidenceId": "SRC_DEMO_D_digitalProcessesPct",
+      "issuerId": "DEMO_D",
+      "pillar": "digitalMaturity",
+      "indicatorId": "DEMO_D_digitalProcessesPct",
+      "documentName": "Fiche simulée DEMO_D — Processus numérisés",
+      "sourceType": "simulated",
+      "url": null,
+      "page": null,
+      "publishedOn": "2026-05-01",
+      "collectedOn": "2026-06-15",
+      "justification": "Processus numérisés en 2025 — 53 %. La planification par IA reste expérimentale.",
+      "author": "DEMO_ANALYST"
+    },
+    {
+      "evidenceId": "SRC_DEMO_D_aiDeployment",
+      "issuerId": "DEMO_D",
+      "pillar": "digitalMaturity",
+      "indicatorId": "DEMO_D_aiDeployment",
+      "documentName": "Fiche simulée DEMO_D — Déploiement IA",
+      "sourceType": "simulated",
+      "url": null,
+      "page": null,
+      "publishedOn": "2026-05-01",
+      "collectedOn": "2026-06-15",
+      "justification": "Déploiement IA en 2025 — Pilote de planification de chantier. La planification par IA reste expérimentale.",
+      "author": "DEMO_ANALYST"
+    },
+    {
+      "evidenceId": "SRC_DEMO_D_researchPct",
+      "issuerId": "DEMO_D",
+      "pillar": "innovation",
+      "indicatorId": "DEMO_D_researchPct",
+      "documentName": "Fiche simulée DEMO_D — R&D rapportée au CA",
+      "sourceType": "simulated",
+      "url": null,
+      "page": null,
+      "publishedOn": "2026-05-01",
+      "collectedOn": "2026-06-15",
+      "justification": "R&D rapportée au CA en 2025 — 8 %. La recherche bénéficie de moyens soutenus.",
+      "author": "DEMO_ANALYST"
+    },
+    {
+      "evidenceId": "SRC_DEMO_D_operatingMarginPct",
+      "issuerId": "DEMO_D",
+      "pillar": "financialStrength",
+      "indicatorId": "DEMO_D_operatingMarginPct",
+      "documentName": "Fiche simulée DEMO_D — Marge opérationnelle",
+      "sourceType": "simulated",
+      "url": null,
+      "page": null,
+      "publishedOn": "2026-05-01",
+      "collectedOn": "2026-06-15",
+      "justification": "Marge opérationnelle en 2025 — 13 %. La marge est documentée, mais la preuve obligatoire sur la dette manque.",
+      "author": "DEMO_ANALYST"
+    },
+    {
+      "evidenceId": "SRC_DEMO_D_commercialSegments",
+      "issuerId": "DEMO_D",
+      "pillar": "resilience",
+      "indicatorId": "DEMO_D_commercialSegments",
+      "documentName": "Fiche simulée DEMO_D — Segments commerciaux",
+      "sourceType": "simulated",
+      "url": null,
+      "page": null,
+      "publishedOn": "2026-05-01",
+      "collectedOn": "2026-06-15",
+      "justification": "Segments commerciaux en 2025 — 3 segments. Le premier client représente près du tiers des ventes.",
+      "author": "DEMO_ANALYST"
+    },
+    {
+      "evidenceId": "SRC_DEMO_D_largestClientPct",
+      "issuerId": "DEMO_D",
+      "pillar": "resilience",
+      "indicatorId": "DEMO_D_largestClientPct",
+      "documentName": "Fiche simulée DEMO_D — Part du CA du premier client",
+      "sourceType": "simulated",
+      "url": null,
+      "page": null,
+      "publishedOn": "2026-05-01",
+      "collectedOn": "2026-06-15",
+      "justification": "Part du CA du premier client en 2025 — 32 %. Le premier client représente près du tiers des ventes.",
+      "author": "DEMO_ANALYST"
+    },
+    {
+      "evidenceId": "SRC_DEMO_D_largestSupplierPct",
+      "issuerId": "DEMO_D",
+      "pillar": "resilience",
+      "indicatorId": "DEMO_D_largestSupplierPct",
+      "documentName": "Fiche simulée DEMO_D — Part des achats au premier fournisseur",
+      "sourceType": "simulated",
+      "url": null,
+      "page": null,
+      "publishedOn": "2026-05-01",
+      "collectedOn": "2026-06-15",
+      "justification": "Part des achats au premier fournisseur en 2025 — 28 %. Le premier client représente près du tiers des ventes.",
+      "author": "DEMO_ANALYST"
+    }
+  ],
+  "scores": [
+    {
+      "evaluationId": "EVAL_DEMO_A",
+      "issuerId": "DEMO_A",
+      "evaluatedAt": "2026-06-30T12:00:00Z",
+      "pillars": {
+        "thematicExposure": {
+          "initialStars": 5,
+          "effectiveStars": 5,
+          "weightPct": 35,
+          "contributionPoints": 35,
+          "justification": "Presque toutes les ventes concernent la gestion électrique.",
+          "evidenceIds": [
+            "SRC_DEMO_A_thematicRevenuePct"
+          ],
+          "status": "evaluated",
+          "overrideId": null
+        },
+        "digitalMaturity": {
+          "initialStars": 3,
+          "effectiveStars": 3,
+          "weightPct": 15,
+          "contributionPoints": 9,
+          "justification": "La numérisation progresse, mais l’IA reste en pilote.",
+          "evidenceIds": [
+            "SRC_DEMO_A_digitalProcessesPct",
+            "SRC_DEMO_A_aiDeployment"
+          ],
+          "status": "evaluated",
+          "overrideId": null
+        },
+        "innovation": {
+          "initialStars": 4,
+          "effectiveStars": 4,
+          "weightPct": 15,
+          "contributionPoints": 12,
+          "justification": "Un effort de recherche soutenu accompagne les équipements.",
+          "evidenceIds": [
+            "SRC_DEMO_A_researchPct"
+          ],
+          "status": "evaluated",
+          "overrideId": null
+        },
+        "financialStrength": {
+          "initialStars": 4,
+          "effectiveStars": 4,
+          "weightPct": 15,
+          "contributionPoints": 12,
+          "justification": "La marge laisse une marge de manœuvre face à une dette modérée.",
+          "evidenceIds": [
+            "SRC_DEMO_A_operatingMarginPct",
+            "SRC_DEMO_A_netDebtToEbitda"
+          ],
+          "status": "evaluated",
+          "overrideId": null
+        },
+        "resilience": {
+          "initialStars": 3,
+          "effectiveStars": 3,
+          "weightPct": 20,
+          "contributionPoints": 12,
+          "justification": "Quatre marchés, mais une dépendance marquée au premier fournisseur.",
+          "evidenceIds": [
+            "SRC_DEMO_A_commercialSegments",
+            "SRC_DEMO_A_largestClientPct",
+            "SRC_DEMO_A_largestSupplierPct"
+          ],
+          "status": "evaluated",
+          "overrideId": null
+        }
+      },
+      "globalScore": 80,
+      "coveragePct": 100,
+      "status": "evaluated"
+    },
+    {
+      "evaluationId": "EVAL_DEMO_B",
+      "issuerId": "DEMO_B",
+      "evaluatedAt": "2026-06-30T12:00:00Z",
+      "pillars": {
+        "thematicExposure": {
+          "initialStars": 4,
+          "effectiveStars": 4,
+          "weightPct": 35,
+          "contributionPoints": 28,
+          "justification": "Les réseaux électriques dominent le chiffre d’affaires.",
+          "evidenceIds": [
+            "SRC_DEMO_B_thematicRevenuePct"
+          ],
+          "status": "evaluated",
+          "overrideId": null
+        },
+        "digitalMaturity": {
+          "initialStars": 4,
+          "effectiveStars": 4,
+          "weightPct": 15,
+          "contributionPoints": 12,
+          "justification": "La maintenance assistée par IA est déjà opérationnelle.",
+          "evidenceIds": [
+            "SRC_DEMO_B_digitalProcessesPct",
+            "SRC_DEMO_B_aiDeployment"
+          ],
+          "status": "evaluated",
+          "overrideId": null
+        },
+        "innovation": {
+          "initialStars": 3,
+          "effectiveStars": 3,
+          "weightPct": 15,
+          "contributionPoints": 9,
+          "justification": "Le budget de recherche reste intermédiaire.",
+          "evidenceIds": [
+            "SRC_DEMO_B_researchPct"
+          ],
+          "status": "evaluated",
+          "overrideId": null
+        },
+        "financialStrength": {
+          "initialStars": 5,
+          "effectiveStars": 5,
+          "weightPct": 15,
+          "contributionPoints": 15,
+          "justification": "La rentabilité élevée se combine à un faible endettement.",
+          "evidenceIds": [
+            "SRC_DEMO_B_operatingMarginPct",
+            "SRC_DEMO_B_netDebtToEbitda"
+          ],
+          "status": "evaluated",
+          "overrideId": null
+        },
+        "resilience": {
+          "initialStars": 4,
+          "effectiveStars": 4,
+          "weightPct": 20,
+          "contributionPoints": 16,
+          "justification": "Six marchés et une concentration limitée des achats et des ventes.",
+          "evidenceIds": [
+            "SRC_DEMO_B_commercialSegments",
+            "SRC_DEMO_B_largestClientPct",
+            "SRC_DEMO_B_largestSupplierPct"
+          ],
+          "status": "evaluated",
+          "overrideId": null
+        }
+      },
+      "globalScore": 80,
+      "coveragePct": 100,
+      "status": "evaluated"
+    },
+    {
+      "evaluationId": "EVAL_DEMO_C",
+      "issuerId": "DEMO_C",
+      "evaluatedAt": "2026-06-30T12:00:00Z",
+      "pillars": {
+        "thematicExposure": {
+          "initialStars": 3,
+          "effectiveStars": 3,
+          "weightPct": 35,
+          "contributionPoints": 21,
+          "justification": "Environ la moitié des ventes répond au thème.",
+          "evidenceIds": [
+            "SRC_DEMO_C_thematicRevenuePct"
+          ],
+          "status": "evaluated",
+          "overrideId": null
+        },
+        "digitalMaturity": {
+          "initialStars": 5,
+          "effectiveStars": 5,
+          "weightPct": 15,
+          "contributionPoints": 15,
+          "justification": "L’IA couvre tous les sites et les processus sont presque entièrement numérisés.",
+          "evidenceIds": [
+            "SRC_DEMO_C_digitalProcessesPct",
+            "SRC_DEMO_C_aiDeployment"
+          ],
+          "status": "evaluated",
+          "overrideId": null
+        },
+        "innovation": {
+          "initialStars": 4,
+          "effectiveStars": 4,
+          "weightPct": 15,
+          "contributionPoints": 12,
+          "justification": "La recherche absorbe plus du dixième des ventes.",
+          "evidenceIds": [
+            "SRC_DEMO_C_researchPct"
+          ],
+          "status": "evaluated",
+          "overrideId": null
+        },
+        "financialStrength": {
+          "initialStars": 3,
+          "effectiveStars": 3,
+          "weightPct": 15,
+          "contributionPoints": 9,
+          "justification": "La dette réduit la flexibilité malgré une marge positive.",
+          "evidenceIds": [
+            "SRC_DEMO_C_operatingMarginPct",
+            "SRC_DEMO_C_netDebtToEbitda"
+          ],
+          "status": "evaluated",
+          "overrideId": null
+        },
+        "resilience": {
+          "initialStars": 4,
+          "effectiveStars": 4,
+          "weightPct": 20,
+          "contributionPoints": 16,
+          "justification": "Les ventes se répartissent sur sept segments sans client dominant.",
+          "evidenceIds": [
+            "SRC_DEMO_C_commercialSegments",
+            "SRC_DEMO_C_largestClientPct",
+            "SRC_DEMO_C_largestSupplierPct"
+          ],
+          "status": "evaluated",
+          "overrideId": null
+        }
+      },
+      "globalScore": 73,
+      "coveragePct": 100,
+      "status": "evaluated"
+    },
+    {
+      "evaluationId": "EVAL_DEMO_D",
+      "issuerId": "DEMO_D",
+      "evaluatedAt": "2026-06-30T12:00:00Z",
+      "pillars": {
+        "thematicExposure": {
+          "initialStars": 5,
+          "effectiveStars": 5,
+          "weightPct": 35,
+          "contributionPoints": 35,
+          "justification": "Les ouvrages électriques concentrent presque toutes les ventes.",
+          "evidenceIds": [
+            "SRC_DEMO_D_thematicRevenuePct"
+          ],
+          "status": "evaluated",
+          "overrideId": null
+        },
+        "digitalMaturity": {
+          "initialStars": 3,
+          "effectiveStars": 3,
+          "weightPct": 15,
+          "contributionPoints": 9,
+          "justification": "La planification par IA reste expérimentale.",
+          "evidenceIds": [
+            "SRC_DEMO_D_digitalProcessesPct",
+            "SRC_DEMO_D_aiDeployment"
+          ],
+          "status": "evaluated",
+          "overrideId": null
+        },
+        "innovation": {
+          "initialStars": 4,
+          "effectiveStars": 4,
+          "weightPct": 15,
+          "contributionPoints": 12,
+          "justification": "La recherche bénéficie de moyens soutenus.",
+          "evidenceIds": [
+            "SRC_DEMO_D_researchPct"
+          ],
+          "status": "evaluated",
+          "overrideId": null
+        },
+        "financialStrength": {
+          "initialStars": null,
+          "effectiveStars": null,
+          "weightPct": 15,
+          "contributionPoints": null,
+          "justification": "La marge est documentée, mais la preuve obligatoire sur la dette manque.",
+          "evidenceIds": [
+            "SRC_DEMO_D_operatingMarginPct"
+          ],
+          "status": "missingEvidence",
+          "overrideId": null
+        },
+        "resilience": {
+          "initialStars": 3,
+          "effectiveStars": 3,
+          "weightPct": 20,
+          "contributionPoints": 12,
+          "justification": "Le premier client représente près du tiers des ventes.",
+          "evidenceIds": [
+            "SRC_DEMO_D_commercialSegments",
+            "SRC_DEMO_D_largestClientPct",
+            "SRC_DEMO_D_largestSupplierPct"
+          ],
+          "status": "evaluated",
+          "overrideId": null
+        }
+      },
+      "globalScore": null,
+      "coveragePct": 88.89,
+      "status": "missingEvidence"
+    }
+  ],
+  "overrides": [],
+  "scenarios": [
+    {
+      "scenarioId": "THEME",
+      "name": "Thématique",
+      "weightsPct": {
+        "thematicExposure": 40,
+        "digitalMaturity": 15,
+        "innovation": 15,
+        "financialStrength": 15,
+        "resilience": 15
+      },
+      "results": [
+        {
+          "evaluationId": "EVAL_DEMO_A",
+          "simulatedScore": 82,
+          "deltaPoints": 2
+        },
+        {
+          "evaluationId": "EVAL_DEMO_B",
+          "simulatedScore": 80,
+          "deltaPoints": 0
+        },
+        {
+          "evaluationId": "EVAL_DEMO_C",
+          "simulatedScore": 72,
+          "deltaPoints": -1
+        },
+        {
+          "evaluationId": "EVAL_DEMO_D",
+          "simulatedScore": null,
+          "deltaPoints": null
+        }
+      ]
+    },
+    {
+      "scenarioId": "DEF",
+      "name": "Défensif",
+      "weightsPct": {
+        "thematicExposure": 30,
+        "digitalMaturity": 15,
+        "innovation": 15,
+        "financialStrength": 15,
+        "resilience": 25
+      },
+      "results": [
+        {
+          "evaluationId": "EVAL_DEMO_A",
+          "simulatedScore": 78,
+          "deltaPoints": -2
+        },
+        {
+          "evaluationId": "EVAL_DEMO_B",
+          "simulatedScore": 80,
+          "deltaPoints": 0
+        },
+        {
+          "evaluationId": "EVAL_DEMO_C",
+          "simulatedScore": 74,
+          "deltaPoints": 1
+        },
+        {
+          "evaluationId": "EVAL_DEMO_D",
+          "simulatedScore": null,
+          "deltaPoints": null
+        }
+      ]
+    }
+  ]
+}

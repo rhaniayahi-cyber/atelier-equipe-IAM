@@ -1,0 +1,8 @@
+/* Company sheet and comparison pages (tasks A1, D1, D2, D3).
+   Every rule starts with [data-page="company"] or [data-page="compare"]
+   so it never applies to another page, including the kit issuer sheet. */
+
+[data-page="compare"] .compare-form { display: flex; flex-wrap: wrap; align-items: end; gap: 12px; margin-bottom: 16px; }
+[data-page="compare"] .compare-form label { display: grid; gap: 4px; color: var(--muted); font-size: 12px; }
+[data-page="compare"] .compare-message { flex-basis: 100%; color: var(--down); }
+[data-page="compare"] .compare-message:empty { display: none; }

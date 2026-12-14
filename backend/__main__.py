@@ -1,5 +1,6 @@
 import argparse
 
+from .digitallens import export_demo
 from .server import ROUTE, create_api_server
 from .workshop import export_snapshot, load_workshop
 
@@ -11,6 +12,7 @@ def main():
     args = parser.parse_args()
     snapshot = load_workshop()
     if args.export:
+        export_demo()
         export_snapshot(snapshot)
         return
     with create_api_server(snapshot, args.port) as api:

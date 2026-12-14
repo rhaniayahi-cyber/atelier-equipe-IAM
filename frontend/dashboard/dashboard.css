@@ -1,0 +1,4 @@
+/* Dashboard page (tasks A1, A2).
+   Every rule starts with [data-page="dashboard"] so it never applies to another page. */
+
+[data-page="dashboard"] .construction { border-color: var(--accent); }

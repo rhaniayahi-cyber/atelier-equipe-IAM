@@ -7,3 +7,6 @@ data/local/
 __pycache__/
 *.pyc
 .impeccable/
+
+# Local draft of a pull request description (docs/team-workflow.md, section 10.10)
+pr.md
