@@ -13,32 +13,38 @@ const lens = await loadDigitalLens("portfolio")
 assert.equal(lens.simulated, false)
 assert.equal(lens.getPositions().length, 179)
 assert.equal(lens.getCompanies().length, 178)
-// Every company is pending until the scoring engine exists: score null, never 0.
 // Ids are stable by ISIN: universe ticker (SU.PA), else the ISIN itself (Xiaomi). Never a backtest id.
 assert.ok(lens.getCompanies().every(c => !/^(IXN|GRID|STA)-/.test(c.issuerId)))
 assert.equal(lens.getCompany("KYG9830T1067").name, "XIAOMI CORPORATION")
 // Trap: Quanta Computer (Taiwan) keeps its ISIN, only Quanta Services is PWR.
 assert.equal(lens.getCompany("TW0002382009").name, "QUANTA COMPUTER INC.")
 assert.deepEqual(lens.getPositions().filter(p => p.issuerId === "PWR").map(p => p.pocket), ["satellite"])
-for (const id of ["KYG9830T1067", "SU.PA"]) {
-  assert.equal(lens.getCurrentScore(id).status, "pending")
-  assert.equal(lens.getCurrentScore(id).globalScore, null)
-}
+// Scores of the DigitalLens engine (backend/scoring.py). A suspended score stays null, never 0.
+assert.deepEqual(["SU.PA", "PRY.MI", "PWR", "TW0002382009"].map(id => [lens.getCurrentScore(id).status, lens.getCurrentScore(id).globalScore]),
+  [["evaluated", 96], ["missingEvidence", null], ["missingEvidence", null], ["evaluated", 65]])
+assert.equal(lens.getCurrentScore("KYG9830T1067").status, "evaluated")
 // Simulated data badge: on the 175 simulated companies, never on the 3 real ones.
 assert.equal(lens.hasSimulatedData("KYG9830T1067"), true)
 for (const id of ["SU.PA", "PRY.MI", "PWR"]) assert.equal(lens.hasSimulatedData(id), false)
 assert.equal(lens.getCompanies().filter(c => lens.hasSimulatedData(c.issuerId)).length, 175)
 
-// Dashboard: 179 positions, 178 companies, 0 evaluated, 178 pending.
+// Dashboard: 179 positions, 178 companies, 176 evaluated, 2 suspended.
 const rows = buildPositionRows(lens)
 const summary = summarize(rows)
 assert.equal(summary.positions, 179)
 assert.equal(summary.companies, 178)
-assert.deepEqual([summary.evaluated, summary.pending, summary.notEvaluated, summary.suspended], [0, 178, 0, 0])
+assert.deepEqual([summary.evaluated, summary.pending, summary.notEvaluated, summary.suspended], [176, 0, 0, 2])
+// Coverage including simulated: every position except Prysmian (0.1935 %) and Quanta Services (0.2083 %).
+assert.ok(Math.abs(summary.evaluatedWeightPct - 99.5985) < 1e-9)
+// Real evidence only: Schneider alone (0.2056 %); the 2 other real companies are suspended.
+assert.ok(Math.abs(summary.realEvidenceWeightPct - 0.2056) < 1e-9)
+assert.deepEqual([summary.evaluatedReal, summary.evaluatedSimulated, summary.suspended], [1, 175, 2])
 // 176 positions carry the badge: 175 companies, STMicroelectronics twice (Core and Satellite).
 assert.equal(rows.filter(row => row.simulatedData).length, 176)
 assert.ok(rows.filter(row => ["SU.PA", "PRY.MI", "PWR"].includes(row.id)).every(row => !row.simulatedData))
-assert.equal(summary.averageScore, null)
+assert.equal(summary.averageScore, 66.875) // mean of the 176 evaluated scores
+assert.deepEqual(rows.filter(row => row.id === "SU.PA").map(row => [row.score, row.profile]), [[96, "Very favourable"]])
+assert.ok(rows.filter(row => row.status === "suspended").every(row => row.score === null && row.profile === null))
 assert.ok(Math.abs(summary.totalWeightPct - 100.0003) < 1e-9)
 assert.ok(isFullPortfolio(summary.totalWeightPct))
 assert.ok(!isFullPortfolio(26))
@@ -47,7 +53,12 @@ const breakdown = pocketBreakdown(rows)
 assert.deepEqual(breakdown.pockets.map(p => [p.pocket, p.positions, Number(p.weightPct.toFixed(4))]),
   [["core", 78, 45.9923], ["satellite", 100, 47.1671], ["startup", 1, 6.8409]])
 assert.equal(breakdown.unassignedPct, 0)
-assert.deepEqual(buildAlerts(rows), []) // no stars yet, no suspended score
+// Alerts: the 2 suspended scores first (largest weight first), then the 36 companies with low exposure.
+const alerts = buildAlerts(byWeight(rows))
+assert.deepEqual(alerts.slice(0, 2).map(a => [a.kind, a.id]), [["missingEvidence", "PWR"], ["missingEvidence", "PRY.MI"]])
+assert.equal(alerts.filter(a => a.kind === "lowExposure").length, 36)
+assert.ok(alerts.some(a => a.kind === "lowExposure" && a.id === "TW0002382009")) // 2 stars
+assert.equal(new Set(alerts.map(a => a.kind + a.id)).size, alerts.length)
 
 // Table order: largest weight first (Astera Labs, the only Startup position).
 assert.equal(byWeight(rows)[0].id, "US04626A1034")
@@ -59,7 +70,7 @@ for (const corrupt of [
   d => d.simulated = true,
   d => d.positions.push(d.positions[0]),
   d => d.positions[0].weightPct = 0,
-  d => d.scores[0].globalScore = 0,
+  d => d.scores.find(s => s.status === "missingEvidence").globalScore = 0,
   // Mixed set: a simulated evidence record that does not say so is refused (contract rule 9).
   d => d.evidence.find(e => e.sourceType === "simulated").justification = "Looks like a real disclosure",
   d => d.evidence.find(e => e.sourceType === "simulated").sourceType = "annualReport",
@@ -72,4 +83,4 @@ for (const corrupt of [
 }
 globalThis.fetch = http
 
-console.log("portfolio: 179 positions, 178 companies pending, 175 with simulated data")
+console.log("portfolio: 179 positions, 176 companies evaluated, 2 suspended, 175 with simulated data")

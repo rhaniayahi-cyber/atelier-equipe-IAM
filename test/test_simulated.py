@@ -63,7 +63,9 @@ class SimulatedCompaniesTests(unittest.TestCase):
 
     def test_three_real_companies_unchanged(self):
         for key, ident in (("companies", "issuerId"), ("indicators", "indicatorId"), ("evidence", "evidenceId")):
-            in_snapshot = {item[ident]: item for item in self.data[key] if item["issuerId"] in RATED}
+            # The engine adds its own universe.csv proof (EV_UNIVERSE_…): checked in test_portfolio.py.
+            in_snapshot = {item[ident]: item for item in self.data[key] if item["issuerId"] in RATED
+                           and not item.get("evidenceId", "").startswith("EV_UNIVERSE_")}
             self.assertEqual(in_snapshot, {item[ident]: item for item in self.real[key]}, key)
         self.assertFalse(any(e["sourceType"] == "simulated" for e in self.data["evidence"] if e["issuerId"] in RATED))
 
@@ -82,9 +84,12 @@ class SimulatedCompaniesTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "non signalée"):
             merge_simulated(self.real, unflagged)
 
-    def test_all_pending_scores_null(self):
-        self.assertEqual(len(self.data["scores"]), 178)
-        self.assertTrue(all(s["status"] == "pending" and s["globalScore"] is None for s in self.data["scores"]))
+    def test_simulated_companies_scored_by_the_engine(self):
+        scores = {s["issuerId"]: s for s in self.data["scores"]}
+        self.assertEqual(len(scores), 178)
+        simulated = {c["issuerId"] for c in self.simulated["companies"]}
+        self.assertTrue(all(scores[i]["status"] == "evaluated" and scores[i]["globalScore"] is not None
+                            for i in simulated))
 
     def test_files_unchanged_and_backtest_never_fed(self):
         # Building the portfolio only reads: the backtest, the real data and the simulated data are unchanged.

@@ -30,9 +30,15 @@ function keyFigures(summary: Summary, asOf: string) {
       ${metric("Positions", quantity(summary.positions), `Portfolio date ${asOf}`)}
       ${metric("Portfolio weight shown", quantity(summary.totalWeightPct, "%"),
         isFullPortfolio(summary.totalWeightPct) ? "Whole portfolio, as provided" : "Sample of the total portfolio, not rescaled")}
-      ${metric("Companies evaluated", `${quantity(summary.evaluated)} of ${quantity(summary.companies)}`,
-        `${summary.pending} pending · ${summary.notEvaluated} without evaluation`)}
-      ${metric("Suspended scores", quantity(summary.suspended), "Missing evidence")}
+      ${metric("Companies evaluated", `${quantity(summary.evaluated)} of ${quantity(summary.companies)}`, [
+        `${summary.evaluatedReal} real`, `${summary.evaluatedSimulated} simulated`, `${summary.suspended} suspended`,
+        ...(summary.pending ? [`${summary.pending} pending`] : []),
+        ...(summary.notEvaluated ? [`${summary.notEvaluated} without evaluation`] : []),
+      ].join(" · "))}
+      ${metric("Fund covered", `<span class="metric-pair">
+        <span>${quantity(summary.realEvidenceWeightPct, "%")}<small>Real evidence</small></span>
+        <span>${quantity(summary.evaluatedWeightPct, "%")}<small>Including simulated</small></span></span>`,
+        "Weight of the positions with an evaluated score")}
       ${metric("Average score", quantity(summary.averageScore), "Out of 100 · evaluated companies only")}
     </dl>`
 }
@@ -125,7 +131,8 @@ function alertsPanel(alerts: Alert[]) {
   return `
     <section class="panel dashboard-section" aria-labelledby="alerts-title">
       <h2 id="alerts-title">Alerts <span class="alert-count">${alerts.length}</span></h2>
-      ${alerts.length ? `<ul class="alerts">${items}</ul>` : '<p class="muted">No alert.</p>'}
+      ${alerts.length ? `<div class="alerts-scroll" tabindex="0" role="region" aria-labelledby="alerts-title">
+        <ul class="alerts">${items}</ul></div>` : '<p class="muted">No alert.</p>'}
     </section>`
 }
 
@@ -141,11 +148,12 @@ export async function renderDashboard(content: HTMLElement) {
     ${positionsTable()}
     <div class="dashboard-grid">
       ${pocketsPanel(pocketBreakdown(rows), asOf)}
-      ${alertsPanel(buildAlerts(rows))}
+      ${alertsPanel(buildAlerts(byWeight(rows)))}
     </div>
     <p class="dashboard-source">Source: ${lens.simulated ? "api/digitallens.json (fictional demo)"
       : "api/digitallens-portfolio.json (positions of the backtest at 30 Nov 2026, read only)"} · weights and coverage in % ·
-      scores out of 100, read as provided (not recalculated on this page).</p>`
+      scores out of 100 from the DigitalLens scoring engine, read as provided (not recalculated on this page)${lens.simulated ? ""
+      : " · scores of companies marked “Simulated data” rest on simulated evidence and only illustrate the method"}.</p>`
   const table = content.querySelector<HTMLElement>("[aria-labelledby='positions-title']")!
   const sorted = byWeight(rows)
   connectTable(table, () => sorted, positionRow, 8)

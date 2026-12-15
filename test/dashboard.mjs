@@ -70,6 +70,21 @@ const atThree = { ...rows[1], id: "THREE", name: "Three", exposureStars: 3 }
 const unknown = { ...rows[2], id: "UNKNOWN", name: "Unknown", weightPct: null, pocket: null, status: "pending", score: null }
 assert.deepEqual(buildAlerts([lowExposure, atThree]), [{ kind: "lowExposure", id: "LOW", name: "Low" }])
 assert.deepEqual(summarize([unknown]), {
-  positions: 1, companies: 1, totalWeightPct: 0, evaluated: 0, suspended: 0, pending: 1, notEvaluated: 0, averageScore: null,
+  positions: 1, companies: 1, totalWeightPct: 0, evaluatedWeightPct: 0, realEvidenceWeightPct: 0, evaluated: 0,
+  evaluatedReal: 0, evaluatedSimulated: 0, suspended: 0, pending: 1, notEvaluated: 0, averageScore: null,
 })
+// Real and simulated are counted apart: a score resting on simulated evidence never counts as real.
+const real = { ...rows[0], id: "REAL", weightPct: 2, status: "evaluated", simulatedData: false }
+const drawn = { ...rows[0], id: "DRAWN", weightPct: 3, status: "evaluated", simulatedData: true }
+const split = summarize([real, drawn, { ...real, pocket: "satellite", weightPct: 1 }])
+assert.deepEqual([split.evaluatedReal, split.evaluatedSimulated, split.realEvidenceWeightPct, split.evaluatedWeightPct], [1, 1, 3, 6])
+// Real coverage: weight of the evaluated positions only (a suspended or pending score does not cover the fund).
+assert.equal(summary.evaluatedWeightPct, rows.filter(row => row.status === "evaluated").reduce((t, row) => t + row.weightPct, 0))
+assert.ok(summary.evaluatedWeightPct < summary.totalWeightPct)
+
+// One alert per company and kind, even with two positions (two pockets); missing evidence comes first.
+const twoPockets = [{ ...lowExposure, pocket: "core" }, { ...lowExposure, pocket: "satellite" }]
+const suspendedLow = { ...rows[3], id: "SUSP", name: "Susp", status: "suspended", exposureStars: 1 }
+assert.deepEqual(buildAlerts([...twoPockets, suspendedLow]).map(a => [a.kind, a.id]),
+  [["missingEvidence", "SUSP"], ["lowExposure", "LOW"], ["lowExposure", "SUSP"]])
 assert.equal(pocketBreakdown([unknown, rows[0]]).sampleTotalPct, 7)

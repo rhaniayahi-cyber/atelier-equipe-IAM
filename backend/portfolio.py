@@ -37,7 +37,6 @@ UNIVERSE = DATA_DIR / "universe.csv"
 POCKETS = {"Core": "core", "Satellite": "satellite", "Startup": "startup"}
 ISIN = re.compile(r"[A-Z]{2}[A-Z0-9]{9}[0-9]")
 EXCEPTION = ("manual", "ISIN not in universe")
-PENDING = "Awaiting the DigitalLens scoring engine (task C2)."
 
 
 def read_csv(path):
@@ -107,32 +106,27 @@ def merge_simulated(real, simulated):
     return {key: real[key] + simulated[key] for key in ("companies", "indicators", "evidence")}
 
 
-def pending_scores(data, weights):
-    """Une évaluation « pending » par entreprise documentée : preuves présentes, score null en attente du moteur."""
-    scores = []
-    for item in data["companies"]:
-        issuer = item["issuerId"]
-        evidence = [e for e in data["evidence"] if e["issuerId"] == issuer]
-        collected = max(e["collectedOn"] for e in evidence)
-        scores.append({
-            "evaluationId": f"{issuer}-pending",
-            "issuerId": issuer,
-            "evaluatedAt": f"{collected}T00:00:00Z",
-            "pillars": {pillar: {
-                "initialStars": None, "effectiveStars": None, "weightPct": weight, "contributionPoints": None,
-                "justification": PENDING,
-                "evidenceIds": [e["evidenceId"] for e in evidence if e["pillar"] == pillar],
-                "status": "pending", "overrideId": None,
-            } for pillar, weight in weights.items()},
-            "globalScore": None,
-            "coveragePct": None,
-            "status": "pending",
-        })
-    return scores
+def score_documented(documented):
+    """Évaluations du moteur (backend/scoring.py, inchangé) pour les entreprises documentées, réelles et simulées.
+
+    Les entreprises sans aucune donnée n'ont pas d'évaluation : le site les affiche « Not evaluated ».
+    Date d'évaluation : la dernière collecte, pour que le build reste reproductible (jamais l'heure courante).
+    Le moteur ajoute une preuve Finance tirée de universe.csv (sourceType « marketData ») : c'est une valeur
+    de jeu de données, signalée comme telle (règle 9 du contrat), sans changer son identifiant.
+    """
+    from .scoring import score_snapshot  # import tardif : scoring importe digitallens, qui importe ce module
+
+    collected = max(item["collectedOn"] for item in documented["evidence"])
+    scored = score_snapshot({**documented, "scores": []}, evaluated_at=f"{collected}T00:00:00Z")
+    added = scored["evidence"][len(documented["evidence"]):]
+    check(all(item["sourceType"] == "marketData" for item in added), "Preuve inattendue ajoutée par le moteur")
+    added = [{**item, "sourceType": DATASET_SOURCE, "justification": f"{TAGS['dataset']} {item['justification']}"}
+             for item in added]
+    return documented["evidence"] + added, scored["scores"]
 
 
 def build_portfolio():
-    """DigitalLensSnapshot réel : 179 positions, 3 entreprises notées en attente, scores null pour les autres."""
+    """DigitalLensSnapshot réel : 179 positions, 178 entreprises, évaluations du moteur de scoring."""
     from .digitallens import load_public  # import tardif : digitallens importe ce module
 
     positions = read_csv(POSITIONS)
@@ -159,13 +153,12 @@ def build_portfolio():
     unknown = {item["issuerId"] for item in documented["companies"]} - set(companies)
     check(not unknown, f"Données pour une entreprise hors portefeuille : {sorted(unknown)[:3]}")
 
-    # C2 : remplacer cette ligne par les scores du moteur de Clara (backend/scoring.py).
-    scores = pending_scores(documented, load_public("pillar-weights.json"))
+    evidence, scores = score_documented(documented)
 
     # Jeu mixte (règle 9 du contrat) : simulated = false au niveau global, car les positions sont réelles ;
     # chaque preuve indique son origine par sourceType (document réel, « dataset » ou « simulated »).
     snapshot = {"simulated": False, "companies": list(companies.values()), "positions": rows,
-                "indicators": documented["indicators"], "evidence": documented["evidence"],
+                "indicators": documented["indicators"], "evidence": evidence,
                 "scores": scores, "overrides": [], "scenarios": []}
     validate_portfolio(snapshot)
     return snapshot
