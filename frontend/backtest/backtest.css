@@ -26,3 +26,111 @@
   font-weight: 650;
 }
 [data-page="backtest"] .backtest-source { margin-top: 6px; color: var(--muted); font-size: 12px; }
+
+/* ---------- Charts (SVG drawn by charts.ts) ----------
+   Series colours, validated with the dataviz palette check (adjacent pairs, light surface):
+   fund = secondary blue, fund without hedge = orange, MSCI World = benchmark grey (kept grey on purpose:
+   the benchmark stays in the background), Nasdaq-100 = violet. Pockets use one blue ramp, dark to light. */
+[data-page="backtest"] {
+  --bt-fund: var(--violet);
+  --bt-unhedged: #e76624;
+  --bt-msci: var(--comparison);
+  --bt-nasdaq: #6a4ce2;
+  --bt-core: #0e3d7e;
+  --bt-satellite: #2f6bd8;
+  --bt-startup: #84b9f3;
+  --bt-band: #e9edf3;
+  --bt-grid: #edf0f5;
+  --bt-axis: #c3cad6;
+}
+[data-page="backtest"] .mark-fund { --c: var(--bt-fund); }
+[data-page="backtest"] .mark-fund_unhedged { --c: var(--bt-unhedged); }
+[data-page="backtest"] .mark-msci_world { --c: var(--bt-msci); }
+[data-page="backtest"] .mark-nasdaq100_eur { --c: var(--bt-nasdaq); }
+[data-page="backtest"] .mark-core { --c: var(--bt-core); --ink: #fff; }
+[data-page="backtest"] .mark-satellite { --c: var(--bt-satellite); --ink: #fff; }
+[data-page="backtest"] .mark-startup { --c: var(--bt-startup); --ink: #0b0b0b; }
+
+[data-page="backtest"] .backtest-section { margin-bottom: 24px; }
+[data-page="backtest"] .backtest-heading { padding-bottom: 10px; }
+[data-page="backtest"] .backtest-subtitle { display: flex; flex-wrap: wrap; align-items: baseline; gap: 3px 12px; margin-bottom: 12px; }
+[data-page="backtest"] .backtest-metrics { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-bottom: 0; }
+[data-page="backtest"] .backtest-metrics .metric:nth-child(n + 4) { border-top: 1px solid var(--rule); }
+[data-page="backtest"] .backtest-metrics .metric:nth-child(4) { border-left: 0; }
+[data-page="backtest"] .backtest-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 24px; align-items: start; }
+[data-page="backtest"] .backtest-grid .backtest-section { margin-bottom: 0; }
+
+[data-page="backtest"] .chart { position: relative; min-width: 0; overflow: hidden; }
+[data-page="backtest"] .chart-svg { display: block; max-width: 100%; height: auto; font: 11px var(--sans); }
+[data-page="backtest"] .chart-grid { stroke: var(--bt-grid); stroke-width: 1; }
+[data-page="backtest"] .chart-baseline, [data-page="backtest"] .chart-axis { stroke: var(--bt-axis); stroke-width: 1; }
+[data-page="backtest"] .chart-tick { fill: var(--muted); font-variant-numeric: tabular-nums; }
+[data-page="backtest"] .chart-label { fill: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; }
+[data-page="backtest"] .chart-note { fill: var(--muted); }
+[data-page="backtest"] .chart-group { fill: var(--text); font-size: 12px; font-weight: 600; }
+[data-page="backtest"] .chart-reference { stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 6 4; }
+[data-page="backtest"] .chart-band { fill: var(--bt-band); }
+[data-page="backtest"] .chart-line { fill: none; stroke: var(--c); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+[data-page="backtest"] .chart-wash { fill: var(--c); fill-opacity: .1; stroke: none; }
+[data-page="backtest"] .chart-dot { fill: var(--c); stroke: var(--surface); stroke-width: 2; }
+[data-page="backtest"] .chart-bar, [data-page="backtest"] .chart-segment { fill: var(--c); }
+[data-page="backtest"] .chart-inside { fill: var(--ink); font-size: 12px; font-weight: 650; }
+[data-page="backtest"] .chart-cursor { stroke: var(--bt-axis); stroke-width: 1; }
+[data-page="backtest"] .chart-hit { fill: transparent; }
+[data-page="backtest"] .chart-note-text { margin-top: 8px; color: var(--muted); font-size: 12px; }
+
+/* Legend: a coloured key beside text in text colours (never coloured text). */
+[data-page="backtest"] .chart-legend { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 0 0 12px; padding: 0; list-style: none; color: var(--muted); font-size: 12px; }
+[data-page="backtest"] .chart-legend li { display: inline-flex; align-items: center; gap: 6px; }
+[data-page="backtest"] .key { display: inline-block; flex: none; width: 14px; height: 3px; border-radius: 2px; background: var(--c); }
+[data-page="backtest"] .pocket-list .key { width: 10px; height: 10px; border-radius: 3px; }
+[data-page="backtest"] .key-band { height: 10px; border-radius: 2px; background: var(--bt-band); }
+
+/* Tooltip of the line charts (crosshair). */
+[data-page="backtest"] .chart-tooltip {
+  position: absolute;
+  z-index: 1;
+  min-width: 190px;
+  padding: 10px 12px;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-small);
+  background: var(--surface);
+  box-shadow: var(--lift);
+  font-size: 12px;
+  pointer-events: none;
+}
+[data-page="backtest"] .chart-tooltip p:first-child { margin-bottom: 6px; font-weight: 650; }
+[data-page="backtest"] .chart-tooltip ul { display: grid; gap: 3px; margin: 0; padding: 0; list-style: none; }
+[data-page="backtest"] .chart-tooltip li { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 6px; color: var(--muted); }
+[data-page="backtest"] .chart-tooltip b { color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; }
+[data-page="backtest"] .chart-tooltip p + p, [data-page="backtest"] .chart-tooltip ul + p { margin-top: 6px; }
+
+/* Table view under each chart. */
+[data-page="backtest"] .chart-table { margin-top: 12px; font-size: 12px; }
+[data-page="backtest"] .chart-table summary { width: fit-content; color: var(--accent); cursor: pointer; }
+[data-page="backtest"] .chart-table .table-scroll { max-height: 320px; margin-top: 8px; overflow: auto; }
+[data-page="backtest"] .chart-table th, [data-page="backtest"] .chart-table td { padding: 5px 10px; }
+
+/* Pockets and top 10. */
+[data-page="backtest"] .pocket-list { display: grid; gap: 8px; margin: 14px 0 0; padding: 0; list-style: none; font-size: 13px; }
+[data-page="backtest"] .pocket-list li { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 2px 8px; }
+[data-page="backtest"] .pocket-list .muted { grid-column: 2 / -1; font-size: 12px; }
+[data-page="backtest"] .top-table { font-size: 13px; }
+[data-page="backtest"] .top-table th, [data-page="backtest"] .top-table td { padding: 8px 8px; }
+[data-page="backtest"] .top-table tbody th { font-weight: 550; }
+[data-page="backtest"] .top-table td:last-child { color: var(--text); }
+[data-page="backtest"] .weight { display: inline-flex; align-items: center; gap: 8px; }
+[data-page="backtest"] .weight-track { fill: var(--bt-grid); }
+[data-page="backtest"] .weight-fill { fill: var(--bt-fund); }
+
+@media (max-width: 880px) {
+  [data-page="backtest"] .backtest-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 640px) {
+  [data-page="backtest"] .backtest-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  [data-page="backtest"] .backtest-metrics .metric:nth-child(n) { border-left: 1px solid var(--rule); }
+  [data-page="backtest"] .backtest-metrics .metric:nth-child(odd) { border-left: 0; }
+  [data-page="backtest"] .backtest-metrics .metric:nth-child(n + 3) { border-top: 1px solid var(--rule); }
+  [data-page="backtest"] .top-table td:nth-child(4), [data-page="backtest"] .top-table th:nth-child(4) { display: none; }
+  [data-page="backtest"] .weight-bar { display: none; }
+}
