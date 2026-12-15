@@ -20,11 +20,11 @@ Fichiers
 | hedge_monthly.csv | Montant couvert par les futures Nasdaq-100, en part de l'actif (0 = pas de couverture) | month, hedge_notional_pct_nav |
 | pocket_weights_2026-11.csv | Poids des poches Core, Satellite, Startup au 30/11/2026 | pocket, weight |
 | country_weights_2026-11.csv | Poids par pays au 30/11/2026 (code pays de la société) | country, weight |
-| positions_2026-11.csv | Les 179 lignes au 30/11/2026, triées par poids | id, company, pocket, country, weight |
+| positions_2026-11.csv | Les 179 lignes au 30/11/2026, triées par poids | id, isin, company, pocket, country, weight |
 | stress_tests.csv | Pertes sur trois épisodes passés | episode, fund, fund_unhedged, msci_world, nasdaq100_eur |
 | stress_hypothetical.csv | Choc hypothétique de -40 % sur le Nasdaq-100, expositions du 30/11/2026 | scenario, fund, fund_unhedged |
 
 Remarques
 - Sharpe calculé avec le taux sans risque €STR (EONIA avant 2019).
 - Les poids par poche ne sont disponibles qu'au 30/11/2026 ; les cibles sont 45/45/10, la poche Startup a été vide de 2019 à 2022.
-- Les identifiants (id) sont internes au projet : IXN = univers Core, GRID = Satellite, STA = Startup.
+- Les identifiants (id) sont internes au projet et liés à l'ETF source : IXN = Core, GRID = Satellite, STA = Startup. Une société présente dans deux ETF a deux id (par exemple Arista : STA-001 et IXN-022) ; si elle change de poche, son id change. Pour relier les sociétés entre fichiers, utiliser l'ISIN (colonne isin, tel que publié par l'ETF source ; renseigné pour les 179 lignes).

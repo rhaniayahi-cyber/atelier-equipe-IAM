@@ -1,18 +1,25 @@
 """Snapshot du vrai portefeuille IAM pour DigitalLens (mode « Portfolio »).
 
 Sources, toutes lues sans jamais être modifiées :
-- data/backtest/positions_2026-11.csv : les 179 positions du backtest au 30/11/2026 (poids en décimales) ;
-- data/digitallens/portfolio/issuer-map.csv : table de correspondance relue, backtest_id → issuer_id ;
-- data/research/universe.csv : nom, ISIN, secteur, pays et devise des entreprises de l'univers du kit ;
-- data/digitallens/real/ (backend/importer.py) : observations et preuves réelles des 3 entreprises notées.
+- data/backtest/positions_2026-11.csv : les 179 positions du backtest au 30/11/2026 (poids en décimales, ISIN) ;
+- data/research/universe.csv : ticker, nom, ISIN, secteur, pays et devise des entreprises de l'univers du kit ;
+- data/digitallens/portfolio/issuer-map.csv : les 2 exceptions relues dont l'ISIN n'est pas dans l'univers ;
+- data/digitallens/real/ (backend/importer.py) : observations et preuves réelles des 3 entreprises notées ;
+- data/digitallens/simulated/ : données simulées (autorisées par l'enseignant) pour les autres entreprises.
+  Les données réelles sont prioritaires et ne sont jamais remplacées par une donnée simulée.
+
+Identifiant d'une entreprise, à partir de l'ISIN de la ligne du backtest (les id du backtest changent avec
+la poche et ne servent plus de clé) : 1. le ticker de universe.csv si l'ISIN y figure ; 2. sinon une exception
+de issuer-map.csv ; 3. sinon l'ISIN lui-même.
 
 Sens unique : DigitalLens lit les positions du backtest, aucun score ne remonte vers le backtest.
 """
 import csv
+import re
 from decimal import Decimal
 
 from . import backtest
-from .contracts import DigitalLensSnapshot
+from .contracts import DATASET_SOURCE, SIMULATED_SOURCE, DigitalLensSnapshot, evidence_origin
 from .digitallens import check, validate_type
 from .importer import load_real
 from .workshop import DATA_DIR, ROOT
@@ -20,9 +27,16 @@ from .workshop import DATA_DIR, ROOT
 POSITIONS = backtest.FILES["backtest/positions_2026-11.csv"]
 PORTFOLIO_DATE = "2026-11-30"  # data/backtest/LISEZMOI.md : positions au 30/11/2026
 MAP = ROOT / "data/digitallens/portfolio/issuer-map.csv"
+SIMULATED = ROOT / "data/digitallens/simulated"
+# Seules origines admises pour une entreprise sans collecte réelle : la simulation, et les colonnes
+# de universe.csv reprises telles quelles (marge, dette nette / EBITDA).
+SIMULATED_SOURCES = {SIMULATED_SOURCE, DATASET_SOURCE}
+# Marque attendue au début de la justification, selon l'origine (règle 9 du contrat).
+TAGS = {"simulated": "[simulated]", "dataset": "[reported]"}
 UNIVERSE = DATA_DIR / "universe.csv"
 POCKETS = {"Core": "core", "Satellite": "satellite", "Startup": "startup"}
-MATCHES = {"exact", "manual"}
+ISIN = re.compile(r"[A-Z]{2}[A-Z0-9]{9}[0-9]")
+EXCEPTION = ("manual", "ISIN not in universe")
 PENDING = "Awaiting the DigitalLens scoring engine (task C2)."
 
 
@@ -31,20 +45,37 @@ def read_csv(path):
         return list(csv.DictReader(file, strict=True))
 
 
-def read_map(positions, universe, rated):
-    """backtest_id → issuer_id, après contrôle de chaque ligne de la table."""
-    names = {row["id"]: row["company"] for row in positions}
-    mapping = {}
+def read_exceptions(positions, universe, rated):
+    """ISIN → issuer_id pour les lignes dont l'ISIN n'est pas dans universe.csv, après contrôle de chaque ligne."""
+    lines = {row["isin"]: row for row in positions}
+    known = {row["isin"] for row in universe.values()}
+    exceptions = {}
     for line, row in enumerate(read_csv(MAP), start=2):
         where = f"issuer-map.csv:{line}"
-        source, target = row["backtest_id"], row["issuer_id"]
-        check(source in names, f"{where} : {source} absent des positions du backtest")
-        check(source not in mapping, f"{where} : {source} relié deux fois")
-        check(row["backtest_name"] == names[source], f"{where} : nom du backtest différent pour {source}")
+        isin, target = row["isin"], row["issuer_id"]
+        check(isin in lines, f"{where} : ISIN {isin} absent des positions du backtest")
+        check(isin not in exceptions, f"{where} : ISIN {isin} relié deux fois")
+        check(isin not in known, f"{where} : ISIN {isin} présent dans universe.csv, l'exception est inutile")
+        source = lines[isin]
+        check((row["backtest_id"], row["backtest_name"]) == (source["id"], source["company"]),
+              f"{where} : ligne du backtest différente pour {isin}")
         check(target in universe or target in rated, f"{where} : {target} absent de universe.csv et de companies.csv")
-        check(row["match"] in MATCHES and row["checked_by"].strip(), f"{where} : match ou checked_by invalide")
-        mapping[source] = target
-    return mapping
+        check(row["issuer_name"] == (rated.get(target) or universe[target])["name"], f"{where} : nom différent pour {target}")
+        check((row["match"], row["reason"]) == EXCEPTION and row["checked_by"].strip(),
+              f"{where} : match, reason ou checked_by invalide")
+        exceptions[isin] = target
+    return exceptions
+
+
+def issuer_ids(positions, universe, exceptions):
+    """ISIN → identifiant DigitalLens : ticker de l'univers, sinon exception relue, sinon l'ISIN lui-même."""
+    tickers = {row["isin"]: ticker for ticker, row in universe.items() if row["isin"]}
+    ids = {}
+    for row in positions:
+        isin = row["isin"]
+        check(bool(ISIN.fullmatch(isin)), f"positions : ISIN invalide pour {row['id']}")
+        ids[isin] = tickers.get(isin) or exceptions.get(isin) or isin
+    return ids
 
 
 def company(issuer, row, universe, rated):
@@ -56,16 +87,32 @@ def company(issuer, row, universe, rated):
         return {"issuerId": issuer, "name": source["name"], "ticker": issuer, "isin": source["isin"] or None,
                 "country": source["country"] or None, "sector": source["sector"] or None,
                 "currency": source["currency"] or None, "description": None}
-    return {"issuerId": issuer, "name": row["company"], "ticker": None, "isin": None,
+    return {"issuerId": issuer, "name": row["company"], "ticker": None, "isin": row["isin"],
             "country": row["country"] or None, "sector": None, "currency": None, "description": None}
 
 
-def pending_scores(real, weights):
-    """Une évaluation « pending » par entreprise notée : preuves collectées, score null en attente du moteur."""
+def merge_simulated(real, simulated):
+    """Ajoute les données simulées des entreprises sans collecte réelle. Le réel n'est jamais remplacé."""
+    rated = {item["issuerId"] for item in real["companies"]}
+    overlap = {item["issuerId"] for item in simulated["companies"]} & rated
+    check(not overlap, f"Données simulées pour une entreprise réelle : {sorted(overlap)}")
+    for item in simulated["evidence"]:
+        check(item["sourceType"] in SIMULATED_SOURCES, f"Preuve simulée d'origine inattendue : {item['evidenceId']}")
+        check(item["sourceType"] != SIMULATED_SOURCE or item["justification"].startswith(TAGS["simulated"]),
+              f"Preuve simulée non signalée : {item['evidenceId']}")
+    for key, field in (("indicators", "indicatorId"), ("evidence", "evidenceId")):
+        ids = {item[field] for item in real[key]}
+        clash = [item[field] for item in simulated[key] if item[field] in ids]
+        check(not clash, f"Identifiant simulé déjà utilisé par une donnée réelle : {clash[:3]}")
+    return {key: real[key] + simulated[key] for key in ("companies", "indicators", "evidence")}
+
+
+def pending_scores(data, weights):
+    """Une évaluation « pending » par entreprise documentée : preuves présentes, score null en attente du moteur."""
     scores = []
-    for item in real["companies"]:
+    for item in data["companies"]:
         issuer = item["issuerId"]
-        evidence = [e for e in real["evidence"] if e["issuerId"] == issuer]
+        evidence = [e for e in data["evidence"] if e["issuerId"] == issuer]
         collected = max(e["collectedOn"] for e in evidence)
         scores.append({
             "evaluationId": f"{issuer}-pending",
@@ -92,11 +139,12 @@ def build_portfolio():
     universe = {row["issuer_id"]: row for row in read_csv(UNIVERSE)}
     real = load_real()
     rated = {item["issuerId"]: item for item in real["companies"]}
-    mapping = read_map(positions, universe, rated)
+    documented = merge_simulated(real, load_real(SIMULATED))
+    ids = issuer_ids(positions, universe, read_exceptions(positions, universe, rated))
 
     companies, rows, keys = {}, [], set()
     for row in positions:
-        issuer = mapping.get(row["id"], row["id"])
+        issuer = ids[row["isin"]]
         check(row["pocket"] in POCKETS, f"positions : poche inconnue {row['pocket']} pour {row['id']}")
         weight = Decimal(row["weight"]) * 100
         check(weight > 0, f"positions : poids nul ou négatif pour {row['id']}")
@@ -108,12 +156,16 @@ def build_portfolio():
                      "weightPct": float(weight), "momentumRank": None, "inPortfolio": True,
                      "eligible": None, "simulated": False})
     check(set(rated) <= set(companies), "Une entreprise notée n'est pas dans le portefeuille")
+    unknown = {item["issuerId"] for item in documented["companies"]} - set(companies)
+    check(not unknown, f"Données pour une entreprise hors portefeuille : {sorted(unknown)[:3]}")
 
     # C2 : remplacer cette ligne par les scores du moteur de Clara (backend/scoring.py).
-    scores = pending_scores(real, load_public("pillar-weights.json"))
+    scores = pending_scores(documented, load_public("pillar-weights.json"))
 
+    # Jeu mixte (règle 9 du contrat) : simulated = false au niveau global, car les positions sont réelles ;
+    # chaque preuve indique son origine par sourceType (document réel, « dataset » ou « simulated »).
     snapshot = {"simulated": False, "companies": list(companies.values()), "positions": rows,
-                "indicators": real["indicators"], "evidence": real["evidence"],
+                "indicators": documented["indicators"], "evidence": documented["evidence"],
                 "scores": scores, "overrides": [], "scenarios": []}
     validate_portfolio(snapshot)
     return snapshot
@@ -130,6 +182,14 @@ def validate_portfolio(data):
     check(len(keys) == len(data["positions"]), "Position en double pour une même entreprise, date et poche")
     check(all(p["issuerId"] in issuers and p["pocket"] and p["weightPct"] and p["weightPct"] > 0
               for p in data["positions"]), "Position sans entreprise, sans poche ou sans poids")
+    for item in data["evidence"]:
+        # Chaque preuve indique son origine par sa marque ; « [simulated] » est réservée aux preuves simulées
+        # (« [reported] » sert aussi aux valeurs publiées des documents réels).
+        origin = evidence_origin(item)
+        tag = TAGS.get(origin)
+        check(bool(item["sourceType"].strip()) and (tag is None or item["justification"].startswith(tag))
+              and (origin == "simulated") == item["justification"].startswith(TAGS["simulated"]),
+              f"Origine de la preuve incohérente : {item['evidenceId']}")
     for score in data["scores"]:
         check(score["issuerId"] in issuers, f"Évaluation sans entreprise : {score['evaluationId']}")
         check((score["status"] == "evaluated") == (score["globalScore"] is not None),

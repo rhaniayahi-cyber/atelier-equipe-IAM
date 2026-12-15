@@ -18,11 +18,13 @@ assert.deepEqual(nav[0], ["month", "fund", "fund_unhedged", "msci_world"])
 assert.deepEqual(nav[1], ["2014-12", "100.000000", "100.000000", "100.000000"])
 assert.deepEqual(nav.at(-1), ["2026-11", "564.077400", "627.897000", "374.363400"])
 
-// Quoted company names keep their comma.
+// Quoted company names keep their comma. Each line carries the ISIN of the company (179 distinct).
 const positions = await loadBacktestFile("positions_2026-11.csv")
 assert.equal(positions.length, 180)
-assert.ok(positions.every(row => row.length === 5))
-assert.deepEqual(positions[1].slice(0, 2), ["STA-010", "Astera Labs, Inc."])
+assert.ok(positions.every(row => row.length === 6))
+assert.deepEqual(positions[0], ["id", "isin", "company", "pocket", "country", "weight"])
+assert.deepEqual(positions[1].slice(0, 3), ["STA-010", "US04626A1034", "Astera Labs, Inc."])
+assert.equal(new Set(positions.slice(1).map(row => row[1])).size, 179)
 
 // Each call gets its own copy: changing one result never changes the next.
 nav.length = 0

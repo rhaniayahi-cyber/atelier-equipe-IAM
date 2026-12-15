@@ -231,6 +231,21 @@ p { overflow-wrap: anywhere; }
   line-height: 1.5;
 }
 
+/* "Simulated data": company whose evidence is simulated (frontend/shared/ui.ts). Soft orange pill, 6.2:1. */
+.data-badge {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: #fff3e0;
+  color: #8a4b00;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  vertical-align: 1px;
+}
+.data-badge:first-child { margin-left: 0; }
+
 /* Cards: white, rounded, fine border, very light shadow; they lift slightly on hover. */
 .metrics, .panel, .table-scroll {
   background: var(--surface);

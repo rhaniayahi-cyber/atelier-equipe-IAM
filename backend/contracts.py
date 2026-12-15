@@ -12,6 +12,11 @@ Availability = Literal["available", "missing", "notApplicable"]
 
 EvaluationStatus = Literal["evaluated", "missingEvidence", "pending"]
 
+# Origine d'une preuve, lue dans son sourceType (règle 9 de docs/data-contract.md).
+EvidenceOrigin = Literal["real", "dataset", "simulated"]
+SIMULATED_SOURCE = "simulated"  # valeur tirée pour la démonstration, justification « [simulated] »
+DATASET_SOURCE = "dataset"  # valeur reprise d'un jeu de données, justification « [reported] »
+
 
 class Company(TypedDict):
     issuerId: str
@@ -49,6 +54,7 @@ class Indicator(TypedDict):
 
 
 class Evidence(TypedDict):
+    """sourceType porte l'origine : « simulated », « dataset », sinon un document réel (annualReport…)."""
     evidenceId: str
     issuerId: str
     pillar: Pillar
@@ -130,6 +136,7 @@ class SensitivityScenario(TypedDict):
 
 
 class DigitalLensSnapshot(TypedDict):
+    """simulated = false est admis pour un jeu mixte si chaque preuve indique son origine (règle 9)."""
     simulated: bool
     companies: list[Company]
     positions: list[PortfolioPosition]
@@ -138,3 +145,10 @@ class DigitalLensSnapshot(TypedDict):
     scores: list[CompanyScore]
     overrides: list[ExpertOverride]
     scenarios: list[SensitivityScenario]
+
+
+def evidence_origin(evidence: Evidence) -> EvidenceOrigin:
+    """Origine d'une preuve : simulée, valeur d'un jeu de données, ou document réel de l'entreprise."""
+    if evidence["sourceType"] == SIMULATED_SOURCE:
+        return "simulated"
+    return "dataset" if evidence["sourceType"] == DATASET_SOURCE else "real"

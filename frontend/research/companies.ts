@@ -2,7 +2,7 @@ import "./research.css"
 import { escape, quantity } from "../format.ts"
 import { companyHref } from "../routes.ts"
 import { loadDigitalLens } from "../shared/api.ts"
-import { heading, pillarLabels, simulationBanner } from "../shared/ui.ts"
+import { heading, pillarLabels, simulatedDataBadge, simulationBanner } from "../shared/ui.ts"
 import {
   AVAILABILITIES, buildRows, filterRows, NO_FILTER, PILLARS, POCKETS, STATUSES,
   type CompanyRow, type DataAvailability, type Filters, type RowStatus,
@@ -35,12 +35,13 @@ function scoreCell(row: CompanyRow) {
   return `<span class="status">${escape(statusLabels[row.status].toLowerCase())}</span>`
 }
 
-function rowHtml(row: CompanyRow) {
+function rowHtml(row: CompanyRow, simulatedData: boolean) {
   const gaps = row.missingPillars.map((pillar) => pillarLabels[pillar]).join(", ")
   const details = [row.ticker, row.activity].filter((text) => text).map((text) => escape(text!)).join(" · ")
   return `
     <tr>
       <th scope="row"><a class="issuer-link" href="${companyHref(row.id)}">${escape(row.name)}</a>
+        ${simulatedData ? simulatedDataBadge() : ""}
         ${details ? `<small class="ticker">${details}</small>` : ""}</th>
       <td>${row.pocket ? escape(capitalize(row.pocket)) : "—"}</td>
       <td class="number">${quantity(row.weightPct, "%")}</td>
@@ -97,7 +98,7 @@ export async function renderCompanies(content: HTMLElement) {
     }
     const shown = filterRows(rows, filters)
     body.innerHTML = shown.length
-      ? shown.map(rowHtml).join("")
+      ? shown.map((row) => rowHtml(row, lens.hasSimulatedData(row.id))).join("")
       : '<tr><td class="empty" colspan="6">No results</td></tr>'
     count.textContent = filters.pillar === "all"
       ? `${shown.length} of ${rows.length} companies`

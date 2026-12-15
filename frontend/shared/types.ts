@@ -45,6 +45,10 @@ export type Indicator = {
   availability: Availability
 }
 
+// Origin of an evidence record, read from its sourceType (rule 9 of docs/data-contract.md):
+// "simulated" is simulated, "dataset" a value taken from a data set, any other value a real document.
+export type EvidenceOrigin = "real" | "dataset" | "simulated"
+
 export type Evidence = {
   evidenceId: string
   issuerId: string
@@ -114,6 +118,7 @@ export type SensitivityScenario = {
   results: SensitivityResult[]
 }
 
+// simulated: false is allowed for a mixed set when every evidence record states its origin (rule 9).
 export type DigitalLensSnapshot = {
   simulated: boolean
   companies: Company[]

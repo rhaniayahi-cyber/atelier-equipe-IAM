@@ -1,5 +1,5 @@
 import type { DigitalLensSnapshot, PillarWeights } from "./types.ts"
-import { validateDemo, validatePortfolio, validateWeights } from "./validate.ts"
+import { originOf, validateDemo, validatePortfolio, validateWeights } from "./validate.ts"
 
 // portfolio: the real IAM portfolio (default on the site). demo: the 4 fictional companies. override: demo revision.
 type Source = "portfolio" | "demo" | "override"
@@ -75,6 +75,9 @@ export async function loadDigitalLens(source: Source = getMode()) {
     getPositions: () => data.positions,
     getIndicators: (id: string) => data.indicators.filter(i => i.issuerId === id),
     getEvidence: (id: string) => data.evidence.filter(e => e.issuerId === id),
+    // True when at least one evidence record of the company is simulated (sourceType "simulated"):
+    // the page then shows the "Simulated data" badge. Real collected data never carry it.
+    hasSimulatedData: (id: string) => data.evidence.some(e => e.issuerId === id && originOf(e) === "simulated"),
     getCurrentScore: (id: string) => history(id)[0] ?? null,
     getScoreHistory: history,
     getScenarios: () => data.scenarios,
