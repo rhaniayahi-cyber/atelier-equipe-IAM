@@ -25,6 +25,7 @@ class Company(TypedDict):
 
 
 class PortfolioPosition(TypedDict):
+    """Unique par (issuerId, portfolioDate, pocket) : une entreprise peut figurer dans deux poches."""
     issuerId: str
     pocket: Optional[Pocket]
     portfolioDate: str

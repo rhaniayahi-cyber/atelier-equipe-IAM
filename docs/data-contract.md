@@ -60,7 +60,7 @@ Identité stable de l’entreprise, indépendante des positions.
 
 ## PortfolioPosition
 
-Situation d’une entreprise à une date donnée.
+Situation d’une entreprise dans une poche à une date donnée. Une même entreprise peut être détenue dans deux poches, avec une position pour chacune (par exemple STMicroelectronics, en Core et en Satellite dans le portefeuille IAM au 30/11/2026).
 
 | Champ | Type | Sens et unité |
 |---|---|---|
@@ -195,7 +195,7 @@ Enveloppe commune des échanges DigitalLens.
 
 ## Règles à vérifier à l’import et à l’évaluation
 
-1. Chaque issuerId renvoie à une entreprise. Une position est unique par couple (issuerId, portfolioDate). Une position détenue a une poche et un poids strictement positif. Hors portefeuille, un poids nul confirmé vaut 0. Un export partiel ne doit pas être renormalisé. L’admissibilité est distincte de la présence.
+1. Chaque issuerId renvoie à une entreprise. Une position est unique par triplet (issuerId, portfolioDate, pocket). Une position détenue a une poche et un poids strictement positif. Hors portefeuille, un poids nul confirmé vaut 0. Un export partiel ne doit pas être renormalisé. L’admissibilité est distincte de la présence.
 2. Une observation available a une valeur renseignée. Pour missing ou notApplicable, value vaut null. Une preuve liée à une observation doit référencer la même entreprise et le même pilier. Maintenir les liens indicatorId et evidenceIds cohérents. La collecte ne précède pas une publication connue.
 3. Lire les poids officiels dans config/pillar-weights.json. Chaque poids est compris entre 0 et 100, leur somme décimale vaut exactement 100. Conserver une copie des poids appliqués dans les évaluations passées. Les poids d’un scénario satisfont aux mêmes contraintes sans modifier cette configuration.
 4. Pour un pilier evaluated, les étoiles effectives sont entières de 1 à 5. Sans révision elles égalent les étoiles initiales. Sa contribution en points vaut weightPct × effectiveStars / 5. Le score global est la somme des contributions. Aucun arrondi intermédiaire.

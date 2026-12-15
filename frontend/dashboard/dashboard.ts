@@ -3,8 +3,9 @@ import { date, escape, quantity } from "../format.ts"
 import { companyHref } from "../routes.ts"
 import { loadDigitalLens } from "../shared/api.ts"
 import { heading, simulationBanner } from "../shared/ui.ts"
+import { connectTable } from "../view.ts"
 import {
-  buildAlerts, buildPositionRows, pocketBreakdown, summarize,
+  buildAlerts, buildPositionRows, byWeight, isFullPortfolio, pocketBreakdown, summarize,
   type Alert, type Breakdown, type PocketShare, type PositionRow, type PositionStatus, type Summary,
 } from "./metrics.ts"
 
@@ -27,8 +28,9 @@ function keyFigures(summary: Summary, asOf: string) {
   return `
     <dl class="metrics dashboard-metrics" aria-label="Key figures">
       ${metric("Positions", quantity(summary.positions), `Portfolio date ${asOf}`)}
-      ${metric("Portfolio weight shown", quantity(summary.totalWeightPct, "%"), "Sample of the total portfolio, not rescaled")}
-      ${metric("Companies evaluated", `${quantity(summary.evaluated)} of ${quantity(summary.positions)}`,
+      ${metric("Portfolio weight shown", quantity(summary.totalWeightPct, "%"),
+        isFullPortfolio(summary.totalWeightPct) ? "Whole portfolio, as provided" : "Sample of the total portfolio, not rescaled")}
+      ${metric("Companies evaluated", `${quantity(summary.evaluated)} of ${quantity(summary.companies)}`,
         `${summary.pending} pending · ${summary.notEvaluated} without evaluation`)}
       ${metric("Suspended scores", quantity(summary.suspended), "Missing evidence")}
       ${metric("Average score", quantity(summary.averageScore), "Out of 100 · evaluated companies only")}
@@ -57,7 +59,8 @@ function positionRow(row: PositionRow) {
     </tr>`
 }
 
-function positionsTable(rows: PositionRow[]) {
+// Rows are filled by connectTable (kit pagination, 12 per page), largest weights first.
+function positionsTable() {
   return `
     <section class="dashboard-section" aria-labelledby="positions-title">
       <h2 id="positions-title">Positions</h2>
@@ -66,9 +69,10 @@ function positionsTable(rows: PositionRow[]) {
           <thead><tr><th scope="col">Company</th><th scope="col">Pocket</th><th class="number" scope="col">Weight</th>
             <th class="number" scope="col">Momentum rank</th><th class="number" scope="col">Score</th><th scope="col">Profile</th>
             <th scope="col">Status</th><th class="number" scope="col">Coverage</th></tr></thead>
-          <tbody>${rows.length ? rows.map(positionRow).join("") : '<tr><td class="empty" colspan="8">No positions</td></tr>'}</tbody>
+          <tbody></tbody>
         </table>
       </div>
+      <div class="pagination"></div>
     </section>`
 }
 
@@ -89,16 +93,19 @@ function pocketItem(share: PocketShare) {
     </li>`
 }
 
-function pocketsPanel(breakdown: Breakdown) {
+function pocketsPanel(breakdown: Breakdown, asOf: string) {
   const outside = 100 - breakdown.sampleTotalPct
+  const note = isFullPortfolio(breakdown.sampleTotalPct)
+    ? `<strong>Whole portfolio at ${escape(asOf)}.</strong> The weights add up to ${quantity(breakdown.sampleTotalPct, "%")} (rounded) and are shown as provided, never rescaled.`
+    : `<strong>Sample only.</strong> These positions add up to ${quantity(breakdown.sampleTotalPct, "%")} of the total portfolio.
+        Weights are shown in % of the total portfolio and are <strong>not rescaled to 100%</strong>${outside > 0 ? `; the other ${quantity(outside, "%")} is not in this data set` : ""}.`
   return `
     <section class="panel dashboard-section" aria-labelledby="pockets-title">
       <h2 id="pockets-title">Allocation by pocket</h2>
-      <p class="sample-note"><strong>Sample only.</strong> These positions add up to ${quantity(breakdown.sampleTotalPct, "%")} of the total portfolio.
-        Weights are shown in % of the total portfolio and are <strong>not rescaled to 100%</strong>${outside > 0 ? `; the other ${quantity(outside, "%")} is not in this data set` : ""}.</p>
+      <p class="sample-note">${note}</p>
       <ul class="pockets">${breakdown.pockets.map(pocketItem).join("")}</ul>
       ${breakdown.unassignedPct > 0 ? `<p class="pocket-detail">Positions without a pocket: ${quantity(breakdown.unassignedPct, "%")}</p>` : ""}
-      <p class="pocket-legend"><span class="legend-bar" aria-hidden="true"></span> sample weight <i class="legend-target" aria-hidden="true"></i> target</p>
+      <p class="pocket-legend"><span class="legend-bar" aria-hidden="true"></span> weight <i class="legend-target" aria-hidden="true"></i> target</p>
     </section>`
 }
 
@@ -130,10 +137,15 @@ export async function renderDashboard(content: HTMLElement) {
     ${heading("Dashboard", "Portfolio view of the electrification fund through the DigitalLens pillars.")}
     ${simulationBanner(lens.simulated)}
     ${keyFigures(summary, asOf)}
-    ${positionsTable(rows)}
+    ${positionsTable()}
     <div class="dashboard-grid">
-      ${pocketsPanel(pocketBreakdown(rows))}
+      ${pocketsPanel(pocketBreakdown(rows), asOf)}
       ${alertsPanel(buildAlerts(rows))}
     </div>
-    <p class="dashboard-source">Source: api/digitallens.json · weights and coverage in % · scores out of 100, read as provided (not recalculated on this page).</p>`
+    <p class="dashboard-source">Source: ${lens.simulated ? "api/digitallens.json (fictional demo)"
+      : "api/digitallens-portfolio.json (positions of the backtest at 30 Nov 2026, read only)"} · weights and coverage in % ·
+      scores out of 100, read as provided (not recalculated on this page).</p>`
+  const table = content.querySelector<HTMLElement>("[aria-labelledby='positions-title']")!
+  const sorted = byWeight(rows)
+  connectTable(table, () => sorted, positionRow, 8)
 }

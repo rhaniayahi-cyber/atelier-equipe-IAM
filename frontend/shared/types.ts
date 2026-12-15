@@ -21,6 +21,7 @@ export type Company = {
   description: string | null
 }
 
+// Unique per (issuerId, portfolioDate, pocket): one company can be held in two pockets.
 export type PortfolioPosition = {
   issuerId: string
   pocket: Pocket | null

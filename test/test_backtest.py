@@ -62,10 +62,14 @@ class BacktestTests(unittest.TestCase):
                 self.assertEqual((Path(tmp) / name).read_bytes(), path.read_bytes())
 
     def test_backtest_stays_separate_from_digitallens(self):
-        # Read-only rule: only the server, the export and the Backtest page use these files.
+        # Read-only rule: only the server, the export, the real portfolio (which reads the positions)
+        # and the Backtest page use these files. No DigitalLens module writes them.
         backend = {p.name for p in (ROOT / "backend").glob("*.py")
-                   if re.search(r"\bbacktest\b", p.read_text(encoding="utf-8")) and p.name != "backtest.py"}
-        self.assertEqual(backend, {"server.py", "__main__.py"})
+                   if re.search(r"from \.backtest import|from \. import backtest|import backend\.backtest|data/backtest",
+                                p.read_text(encoding="utf-8")) and p.name != "backtest.py"}
+        self.assertEqual(backend, {"server.py", "__main__.py", "portfolio.py"})
+        portfolio = (ROOT / "backend" / "portfolio.py").read_text(encoding="utf-8")
+        self.assertNotRegex(portfolio, r"write_|\.write\(|open\([^)]*[\"'][wa]")
         frontend = {p.relative_to(ROOT / "frontend").as_posix() for p in (ROOT / "frontend").rglob("*.ts")
                     if "loadBacktestFile" in p.read_text(encoding="utf-8")}
         self.assertEqual(frontend, {"shared/api.ts", "backtest/backtest.ts"})
