@@ -52,11 +52,18 @@ async function draw(view: HTMLElement, route: Route): Promise<string | void> {
 
 let current = 0
 
+// Browser tab and top bar of the application frame (frontend/index.html).
+function showTitle(title: string) {
+  document.title = `DigitalLens · IAM · ${title}`
+  const bar = document.querySelector("#page-title")
+  if (bar) bar.textContent = title
+}
+
 export async function renderRoute(content: HTMLElement) {
   const route = parseRoute(location.hash)
   const visit = ++current
   const entry = menuEntry(route)
-  document.title = `DigitalLens · ${pageTitle(route)}`
+  showTitle(pageTitle(route))
   document.querySelectorAll<HTMLElement>("nav [data-view]").forEach((item) => {
     if (item.dataset.view === entry) item.setAttribute("aria-current", "page")
     else item.removeAttribute("aria-current")
@@ -72,7 +79,7 @@ export async function renderRoute(content: HTMLElement) {
   try {
     const title = await draw(view, route)
     if (visit !== current) return // a newer navigation has started
-    if (title) document.title = `DigitalLens · ${title}`
+    if (title) showTitle(title)
     content.dataset.page = route.page
     content.replaceChildren(view)
     orientBars(view)
