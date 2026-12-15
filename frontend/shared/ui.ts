@@ -1,6 +1,7 @@
 // Small shared building blocks for the DigitalLens pages. Changes are coordinated by the Tech Lead.
 import { escape } from "../format.ts"
-import type { Pillar } from "./types.ts"
+import type { Evidence, EvidenceOrigin, Pillar } from "./types.ts"
+import { originOf } from "./validate.ts"
 
 export const pillars: Pillar[] = ["thematicExposure", "digitalMaturity", "innovation", "financialStrength", "resilience"]
 
@@ -35,3 +36,15 @@ export function renderError(content: HTMLElement, error: unknown, retry: () => v
   content.querySelector("p")!.textContent = error instanceof Error ? error.message : String(error)
   content.querySelector("button")!.addEventListener("click", retry)
 }
+
+// Badge for a company whose evidence is simulated (lens.hasSimulatedData(id)). Never on real collected data.
+export const simulatedDataBadge = () =>
+  '<span class="data-badge" title="Values drawn for demonstration, not taken from a company disclosure">Simulated data</span>'
+
+// Origin of one evidence record, to print next to it: simulated values are always named as such.
+const originLabels: Record<EvidenceOrigin, string> = {
+  simulated: "Simulated — not a real company disclosure",
+  dataset: "Dataset value (data/research/universe.csv)",
+  real: "Company document",
+}
+export const evidenceOrigin = (evidence: Evidence) => originLabels[originOf(evidence)]

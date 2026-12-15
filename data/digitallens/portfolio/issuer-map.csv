@@ -1,23 +1,3 @@
-backtest_id,backtest_name,issuer_id,issuer_name,match,checked_by
-GRID-248,EDP SA,EDP.LS,"EDP - Energias de Portugal, S.A.",manual,pending-review
-GRID-322,QUANTA SERVICES INC,PWR,"Quanta Services, Inc.",manual,pending-review
-GRID-343,STMICROELECTRONICS NV,STMPA.PA,STMicroelectronics N.V.,manual,pending-review
-IXN-173,STMicroelectronics N.V.,STMPA.PA,STMicroelectronics N.V.,manual,pending-review
-GRID-331,SCHNEIDER ELECTRIC SE,SU.PA,Schneider Electric S.E.,manual,pending-review
-GRID-350,TERNA - RETE ELETTRICA NAZIONALE SPA,TRN.MI,Terna - Rete Elettrica Nazionale Società per Azioni,manual,pending-review
-IXN-025,ASM International N.V.,ASM.AS,ASM International N.V.,exact,auto: name and country
-IXN-026,ASML Holding N.V.,ASML.AS,ASML Holding N.V.,exact,auto: name and country
-IXN-030,BE Semiconductor Industries N.V.,BESI.AS,BE Semiconductor Industries N.V.,exact,auto: name and country
-GRID-250,ELIA GROUP SA/NV,ELI.BR,Elia Group SA/NV,exact,auto: name and country
-GRID-252,ENEL SPA,ENEL.MI,Enel S.p.A.,exact,auto: name and country
-GRID-257,ENGIE SA,ENGI.PA,Engie S.A.,exact,auto: name and country
-GRID-246,E.ON SE,EOAN.DE,E.on Se,exact,auto: name and country
-GRID-281,IBERDROLA SA,IBE.MC,"Iberdrola, S.A.",exact,auto: name and country
-IXN-094,Infineon Technologies AG,IFX.DE,Infineon Technologies AG,exact,auto: name and country
-GRID-291,LEGRAND SA,LR.PA,Legrand S.A.,exact,auto: name and country
-IXN-132,Nokia Oyj,NOKIA.HE,Nokia Oyj,exact,auto: name and country
-GRID-319,PRYSMIAN SPA,PRY.MI,Prysmian S.p.A.,exact,auto: name and country
-GRID-324,REDEIA CORPORACION SA,RED.MC,"Redeia Corporación, S.A.",exact,auto: name and country
-GRID-330,SAP SE,SAP.DE,SAP SE,exact,auto: name and country
-GRID-333,SIEMENS AG,SIE.DE,Siemens AG,exact,auto: name and country
-GRID-358,VERBUND AG,VER.VI,Verbund AG,exact,auto: name and country
+backtest_id,isin,backtest_name,issuer_id,issuer_name,match,reason,checked_by
+GRID-322,US74762E1029,QUANTA SERVICES INC,PWR,"Quanta Services, Inc.",manual,ISIN not in universe,pending-review
+GRID-343,US8610121027,STMICROELECTRONICS NV,STMPA.PA,STMicroelectronics N.V.,manual,ISIN not in universe,pending-review

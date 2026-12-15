@@ -35,6 +35,8 @@ export type PositionRow = {
   status: PositionStatus
   coveragePct: number | null
   exposureStars: Stars | null
+  // At least one evidence record of the company is simulated: shown with a "Simulated data" badge.
+  simulatedData: boolean
 }
 
 export type Summary = {
@@ -74,6 +76,7 @@ export type PortfolioSource = {
   getCompany(id: string): Company | null
   getPositions(): PortfolioPosition[]
   getCurrentScore(id: string): CompanyScore | null
+  hasSimulatedData?(id: string): boolean
 }
 
 const positionStatus = (status: EvaluationStatus | null): PositionStatus =>
@@ -103,6 +106,7 @@ export function buildPositionRows(source: PortfolioSource): PositionRow[] {
       status: positionStatus(score?.status ?? null),
       coveragePct: score?.coveragePct ?? null,
       exposureStars: score?.pillars.thematicExposure.effectiveStars ?? null,
+      simulatedData: source.hasSimulatedData?.(position.issuerId) ?? false,
     }
   })
 }

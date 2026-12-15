@@ -67,7 +67,7 @@ class BacktestTests(unittest.TestCase):
         backend = {p.name for p in (ROOT / "backend").glob("*.py")
                    if re.search(r"from \.backtest import|from \. import backtest|import backend\.backtest|data/backtest",
                                 p.read_text(encoding="utf-8")) and p.name != "backtest.py"}
-        self.assertEqual(backend, {"server.py", "__main__.py", "portfolio.py"})
+        self.assertEqual(backend, {"server.py", "__main__.py", "portfolio.py", "simulate_companies.py"})
         portfolio = (ROOT / "backend" / "portfolio.py").read_text(encoding="utf-8")
         self.assertNotRegex(portfolio, r"write_|\.write\(|open\([^)]*[\"'][wa]")
         frontend = {p.relative_to(ROOT / "frontend").as_posix() for p in (ROOT / "frontend").rglob("*.ts")

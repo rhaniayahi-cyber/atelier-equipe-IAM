@@ -30,7 +30,7 @@ Toutes les clés sont obligatoires. Le signe `?` dans les tableaux autorise **nu
 - Types en PascalCase, clés JSON et TypedDict en camelCase. En Python, les variables internes peuvent rester en snake_case. Les CSV utilisent snake_case. Par exemple `issuer_id` devient `issuerId`, `weight_pct` devient `weightPct`. Le champ Issuer.id du kit correspond à issuerId via une table de correspondance stable si le ticker change.
 - Identifiants textuels non vides, sensibles à la casse, uniques par type et jamais réattribués. Les dates civiles suivent YYYY-MM-DD, les instants UTC YYYY-MM-DDTHH:mm:ssZ. Pour period, utiliser YYYY, YYYY-Q1 à YYYY-Q4 ou une date civile.
 - Nombres finis. Les pourcentages utilisent l’échelle 0–100 pour les poids et la couverture. Une croissance peut être négative. Une différence de scores s’exprime en points. Les montants utilisent leur propre devise ISO 4217 en majuscules, sans conversion implicite vers la devise de cotation.
-- Conserver les données indisponibles à null, jamais à zéro. Un zéro constaté est valide. Pour simulated, true désigne une simulation et false une donnée réelle attestée. Un ensemble mixte doit être signalé comme simulé. Séparer les lots si les observations réelles doivent être distinguées des fictives.
+- Conserver les données indisponibles à null, jamais à zéro. Un zéro constaté est valide. Pour simulated, true désigne une simulation et false une donnée réelle attestée. Un ensemble mixte, réel et simulé, peut garder simulated = false au niveau global à condition que chaque preuve indique son origine (règle 9).
 - Conserver les sources privées et les secrets hors du frontend et des exports publics. Afficher la provenance et les unités.
 
 ## Vocabulaires fermés
@@ -38,6 +38,7 @@ Toutes les clés sont obligatoires. Le signe `?` dans les tableaux autorise **nu
 - **Pillar** — `thematicExposure`, `digitalMaturity`, `innovation`, `financialStrength`, `resilience`
 - **Pocket** — `core`, `satellite`, `startup`
 - **Stars** — `1`, `2`, `3`, `4`, `5`
+- **EvidenceOrigin** — `real`, `dataset`, `simulated` (lu dans Evidence.sourceType, règle 9)
 - **Availability** — `available`, `missing`, `notApplicable`
 - **EvaluationStatus** — `evaluated`, `missingEvidence`, `pending`
 
@@ -100,7 +101,7 @@ Une référence documentaire pour un pilier ou un indicateur de ce pilier.
 | pillar | Pillar | Pilier documenté. |
 | indicatorId | str? | Observation ciblée, null pour une preuve du pilier seul. |
 | documentName | str | Titre du document. |
-| sourceType | str | Nature de la source, par exemple annualReport. |
+| sourceType | str | Nature de la source et origine de la preuve : `simulated` (simulée), `dataset` (valeur d’un jeu de données), sinon document réel, par exemple annualReport. |
 | url | str? | Lien HTTP(S) publiable. |
 | page | int? | Page du document, entier ≥ 1. |
 | publishedOn | str? | Date de publication. |
@@ -184,7 +185,7 @@ Enveloppe commune des échanges DigitalLens.
 
 | Champ | Type | Sens et unité |
 |---|---|---|
-| simulated | bool | Origine du jeu complet, true dès qu’il contient des données fictives. |
+| simulated | bool | Origine du jeu complet : true pour un jeu entièrement fictif ; false pour un jeu réel, ou mixte dont chaque preuve indique son origine (règle 9). |
 | companies | Company[] | Univers des entreprises. |
 | positions | PortfolioPosition[] | Situations datées. |
 | indicators | Indicator[] | Observations. |
@@ -203,6 +204,7 @@ Enveloppe commune des échanges DigitalLens.
 6. Convention proposée pour coveragePct à confirmer avant le scoring — pourcentage de preuves obligatoires disponibles et validées parmi les preuves attendues, sans double compte. Si la liste attendue est inconnue ou vide, utiliser null.
 7. Chaque révision ajoute un événement et une nouvelle évaluation. Conserver l’ancienne version intacte. Les deux versions et la preuve appartiennent à la même entreprise, la preuve concerne le pilier révisé. L’ancienne note correspond à la note effective précédente. Exiger une justification non blanche et une référence nouvelle. Chaîner les versions successives sans cycle.
 8. Une simulation utilise les notes effectives de la version référencée. Si le score de référence est suspendu, simulatedScore et deltaPoints restent null. Ne jamais modifier les positions ni les évaluations officielles.
+9. Origine des preuves (EvidenceOrigin : `real`, `dataset`, `simulated`), lue dans sourceType. Une preuve simulée porte sourceType `simulated` et une justification qui commence par `[simulated]` ; une valeur reprise d’un jeu de données porte `dataset` et `[reported]` ; toute autre valeur désigne un document réel, dont la justification ne commence jamais par `[simulated]`. Un jeu mixte garde simulated = false si cette règle est respectée pour chaque preuve, et une donnée simulée ne remplace jamais une donnée réelle. Le site signale par le badge « Simulated data » chaque entreprise qui a au moins une preuve simulée.
 
 ## Exemples courts
 

@@ -1,4 +1,4 @@
-import type { DigitalLensSnapshot, Pillar, PillarWeights } from "./types.ts"
+import type { DigitalLensSnapshot, Evidence, EvidenceOrigin, Pillar, PillarWeights } from "./types.ts"
 
 const pillars: Pillar[] = ["thematicExposure", "digitalMaturity", "innovation", "financialStrength", "resilience"]
 const text = (x: unknown) => typeof x === "string" && x.trim().length > 0
@@ -8,6 +8,12 @@ const stars = (x: number | null) => x === null || (Number.isInteger(x) && x >= 1
 function check(ok: unknown, detail: string): asserts ok {
   if (!ok) throw new Error("Données invalides — " + detail)
 }
+
+// Origin of an evidence record (rule 9 of the contract), and the tag its justification must start with.
+export const originOf = (e: Evidence): EvidenceOrigin =>
+  e.sourceType === "simulated" ? "simulated" : e.sourceType === "dataset" ? "dataset" : "real"
+// "[simulated]" is reserved to simulated records ("[reported]" also marks values published in real documents).
+const originTags: Record<EvidenceOrigin, string> = { real: "", dataset: "[reported]", simulated: "[simulated]" }
 
 export function validateWeights(value: unknown): PillarWeights {
   const weights = value as PillarWeights
@@ -138,6 +144,13 @@ export function validatePortfolio(value: unknown): DigitalLensSnapshot {
       && p.pocket !== null && ["core", "satellite", "startup"].includes(p.pocket), "position " + p.issuerId)
   }
   for (const i of indicators.values()) check(companies.has(i.issuerId) && pillars.includes(i.pillar), i.indicatorId)
+  // Mixed set (rule 9): simulated stays false because every evidence record states its origin.
+  for (const e of data.evidence) {
+    const origin = originOf(e)
+    check(companies.has(e.issuerId) && text(e.sourceType) && text(e.justification)
+      && e.justification.startsWith(originTags[origin])
+      && (origin === "simulated") === e.justification.startsWith(originTags.simulated), "origine de la preuve " + e.evidenceId)
+  }
   for (const s of data.scores) {
     check(companies.has(s.issuerId) && ["evaluated", "pending", "missingEvidence"].includes(s.status)
       && (s.status === "evaluated" ? pct(s.globalScore) : s.globalScore === null)

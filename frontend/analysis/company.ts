@@ -1,7 +1,7 @@
 import "./analysis.css"
 import { escape } from "../format.ts"
 import { loadDigitalLens } from "../shared/api.ts"
-import { dataCheck, heading, simulationBanner, underConstruction } from "../shared/ui.ts"
+import { dataCheck, heading, simulatedDataBadge, simulationBanner, underConstruction } from "../shared/ui.ts"
 
 // Placeholder page created in task A1. Content to be built in task D1.
 export async function renderCompany(content: HTMLElement, issuerId: string) {
@@ -23,6 +23,7 @@ export async function renderCompany(content: HTMLElement, issuerId: string) {
     <a class="back" href="#companies">← Companies</a>
     ${heading(company.name, [company.issuerId, company.sector].filter(Boolean).join(" · "))}
     ${simulationBanner(lens.simulated)}
+    ${lens.hasSimulatedData(issuerId) ? `<p>${simulatedDataBadge()}</p>` : ""}
     ${underConstruction("D1", "Company sheet with stars for each pillar, justifications and the evidence behind every score.")}
     ${dataCheck(`${lens.getIndicators(issuerId).length} indicators, ${lens.getEvidence(issuerId).length} evidence documents, current evaluation: ${evaluation}.`)}`
   return company.name

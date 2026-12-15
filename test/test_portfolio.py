@@ -1,24 +1,34 @@
 import csv
+import json
 import hashlib
+import re
 import subprocess
+import tempfile
 import threading
 import unittest
 from collections import Counter
 from decimal import Decimal
 from pathlib import Path
+from unittest import mock
 from urllib.request import urlopen
 
 from backend.backtest import BACKTEST
 from backend.digitallens import load_public
-from backend.portfolio import MAP, POSITIONS, UNIVERSE, build_portfolio, validate_portfolio
+from backend.portfolio import (MAP, POSITIONS, UNIVERSE, build_portfolio, issuer_ids, read_exceptions,
+                               validate_portfolio)
 from backend.server import create_api_server
 from backend.workshop import ROOT, load_workshop
 
 REAL_COMPANIES = ROOT / "data/digitallens/real/companies.csv"
 RATED = {"SU.PA", "PRY.MI", "PWR"}
-MANUAL = {"SU.PA", "TRN.MI", "EDP.LS", "STMPA.PA", "PWR"}
-# Country of the backtest differs from universe.csv only for these companies (checked by hand).
-COUNTRY_EXCEPTIONS = {"STMPA.PA": ("NL", "CH")}
+# The two reviewed exceptions: ISIN of the backtest line not in universe.csv.
+EXCEPTIONS = {"US74762E1029": "PWR", "US8610121027": "STMPA.PA"}
+QUANTA_COMPUTER = "TW0002382009"
+
+
+def expected_id(isin, tickers):
+    """The rule, written again independently: universe ticker, else reviewed exception, else the ISIN."""
+    return tickers.get(isin) or EXCEPTIONS.get(isin) or isin
 
 
 def rows(path):
@@ -66,44 +76,85 @@ class PortfolioTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             validate_portfolio(duplicate)
 
-    def test_issuer_map(self):
+    def test_stable_ids_by_isin(self):
+        source = rows(POSITIONS)
+        universe = rows(UNIVERSE)
+        tickers = {row["isin"]: row["issuer_id"] for row in universe}
+        self.assertEqual(len({row["isin"] for row in source}), 179)
+        # Positions keep the order of the backtest: each id follows the three rules.
+        ids = [p["issuerId"] for p in self.data["positions"]]
+        self.assertEqual(ids, [expected_id(row["isin"], tickers) for row in source])
+        rule = Counter("universe" if row["isin"] in tickers else "exception" if row["isin"] in EXCEPTIONS
+                       else "isin" for row in source)
+        self.assertEqual(rule, {"universe": 20, "exception": 2, "isin": 157})
+        # The backtest ids are never a key, and an ISIN id is the ISIN of the company.
+        self.assertFalse([i for i in ids if re.match(r"(IXN|GRID|STA)-", i)])
+        companies = {c["issuerId"]: c for c in self.data["companies"]}
+        for row in source:
+            issuer = expected_id(row["isin"], tickers)
+            if issuer == row["isin"]:
+                self.assertEqual(companies[issuer]["isin"], row["isin"])
+        # Same id whatever the backtest id or the pocket: a company moving pocket keeps its id.
+        moved = [dict(row, id="IXN-999", pocket="Core") for row in source]
+        universe_by_id = {row["issuer_id"]: row for row in universe}
+        self.assertEqual(issuer_ids(moved, universe_by_id, EXCEPTIONS), issuer_ids(source, universe_by_id, EXCEPTIONS))
+
+    def test_quanta_computer_is_not_pwr(self):
+        by_isin = {row["isin"]: row for row in rows(POSITIONS)}
+        self.assertEqual(by_isin[QUANTA_COMPUTER]["company"], "QUANTA COMPUTER INC.")
+        pwr = [p for p in self.data["positions"] if p["issuerId"] == "PWR"]
+        self.assertEqual([(p["pocket"], p["weightPct"]) for p in pwr], [("satellite", 0.2083)])
+        computer = [p for p in self.data["positions"] if p["issuerId"] == QUANTA_COMPUTER]
+        self.assertEqual([(p["pocket"], p["weightPct"]) for p in computer], [("core", 0.4987)])
+        self.assertEqual(next(c for c in self.data["companies"] if c["issuerId"] == QUANTA_COMPUTER)["country"], "TW")
+
+    def test_exceptions_reviewed_and_checked(self):
         mapping = rows(MAP)
+        self.assertEqual({row["isin"]: row["issuer_id"] for row in mapping}, EXCEPTIONS)
+        backtest = {row["isin"]: row for row in rows(POSITIONS)}
         universe = {row["issuer_id"]: row for row in rows(UNIVERSE)}
         real = {row["issuer_id"]: row for row in rows(REAL_COMPANIES)}
-        backtest = {row["id"]: row for row in rows(POSITIONS)}
-        self.assertEqual(len(mapping), 22)
-        self.assertEqual(len({row["backtest_id"] for row in mapping}), 22)
         for row in mapping:
-            target = row["issuer_id"]
-            source = universe.get(target) or real[target]
-            self.assertEqual(row["issuer_name"], source["name"], target)
-            self.assertEqual(row["backtest_name"], backtest[row["backtest_id"]]["company"])
-            country = backtest[row["backtest_id"]]["country"]
-            self.assertEqual((country, source["country"]) if country != source["country"] else None,
-                             COUNTRY_EXCEPTIONS.get(target), target)
-            self.assertEqual(row["match"] == "manual", target in MANUAL, target)
-            self.assertEqual(row["checked_by"] == "pending-review", target in MANUAL, target)
-        by_id = {row["backtest_id"]: row["issuer_id"] for row in mapping}
-        # Traps: Quanta Services is PWR, Quanta Computer (Taiwan) is another company.
-        self.assertEqual(by_id["GRID-322"], "PWR")
-        self.assertNotIn("IXN-152", by_id)
-        self.assertEqual(by_id["GRID-331"], "SU.PA")
-        self.assertEqual(by_id["GRID-319"], "PRY.MI")
+            self.assertEqual((row["match"], row["reason"], row["checked_by"]),
+                             ("manual", "ISIN not in universe", "pending-review"))
+            self.assertEqual((row["backtest_id"], row["backtest_name"]),
+                             (backtest[row["isin"]]["id"], backtest[row["isin"]]["company"]))
+            self.assertEqual(row["issuer_name"], (universe.get(row["issuer_id"]) or real[row["issuer_id"]])["name"])
+        # The import refuses a useless exception (ISIN already in universe.csv) and a trap (Quanta Computer → PWR).
+        header = "backtest_id,isin,backtest_name,issuer_id,issuer_name,match,reason,checked_by\n"
+        for bad, message in (
+            ("GRID-331,FR0000121972,SCHNEIDER ELECTRIC SE,SU.PA,Schneider Electric S.E.,manual,ISIN not in universe,x",
+             "universe.csv"),
+            ("GRID-322,US74762E1029,QUANTA SERVICES INC,PWR,\"Quanta Services, Inc.\",manual,ISIN not in universe,x\n" * 2,
+             "deux fois"),
+            ("GRID-322,US74762E1029,QUANTA SERVICES INC,PWR,Quanta Computer Inc.,manual,ISIN not in universe,x",
+             "nom"),
+        ):
+            with tempfile.NamedTemporaryFile("w", suffix=".csv", delete=False) as file:
+                file.write(header + bad.rstrip("\n") + "\n")
+            try:
+                with mock.patch("backend.portfolio.MAP", Path(file.name)), self.assertRaisesRegex(ValueError, message):
+                    read_exceptions(rows(POSITIONS), universe, real)
+            finally:
+                Path(file.name).unlink()
 
     def test_companies(self):
         companies = {c["issuerId"]: c for c in self.data["companies"]}
         real = {row["issuer_id"] for row in rows(REAL_COMPANIES)}
         self.assertTrue(RATED <= set(companies) and real == RATED)
         self.assertEqual(companies["SAP.DE"]["isin"], "DE0007164600")
-        self.assertEqual(companies["IXN-205"], {
-            "issuerId": "IXN-205", "name": "XIAOMI CORPORATION", "ticker": None, "isin": None,
+        self.assertEqual(companies["STMPA.PA"]["isin"], "NL0000226223")
+        self.assertEqual(companies["KYG9830T1067"], {
+            "issuerId": "KYG9830T1067", "name": "XIAOMI CORPORATION", "ticker": None, "isin": "KYG9830T1067",
             "country": "KY", "sector": None, "currency": None, "description": None})
 
-    def test_rated_companies_pending_and_no_score_elsewhere(self):
-        self.assertEqual(len(self.data["indicators"]), 90)
-        self.assertEqual(len(self.data["evidence"]), 71)
+    def test_every_company_pending_until_the_scoring_engine(self):
+        # 90 + 71 real records for the 3 rated companies, 3,500 + 3,500 simulated for the 175 others.
+        self.assertEqual(len(self.data["indicators"]), 90 + 3500)
+        self.assertEqual(len(self.data["evidence"]), 71 + 3500)
         scores = self.data["scores"]
-        self.assertEqual({s["issuerId"] for s in scores}, RATED)
+        self.assertEqual(len(scores), 178)
+        self.assertEqual({s["issuerId"] for s in scores}, {c["issuerId"] for c in self.data["companies"]})
         for score in scores:
             self.assertEqual((score["status"], score["globalScore"], score["coveragePct"]), ("pending", None, None))
             self.assertTrue(all(p["status"] == "pending" and p["effectiveStars"] is None
@@ -119,6 +170,7 @@ class PortfolioTests(unittest.TestCase):
                 base = f"http://127.0.0.1:{server.server_port}/"
                 with urlopen(base + "api/digitallens-portfolio.json", timeout=10) as response:
                     self.assertEqual(response.status, 200)
+                    self.assertEqual(len(json.loads(response.read())["positions"]), 179)
                 script = Path(__file__).with_name("portfolio.mjs")
                 subprocess.run(["node", str(script), base], check=True, timeout=30)
             finally:

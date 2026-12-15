@@ -2,7 +2,7 @@ import "./dashboard.css"
 import { date, escape, quantity } from "../format.ts"
 import { companyHref } from "../routes.ts"
 import { loadDigitalLens } from "../shared/api.ts"
-import { heading, simulationBanner } from "../shared/ui.ts"
+import { heading, simulatedDataBadge, simulationBanner } from "../shared/ui.ts"
 import { connectTable } from "../view.ts"
 import {
   buildAlerts, buildPositionRows, byWeight, isFullPortfolio, pocketBreakdown, summarize,
@@ -48,6 +48,7 @@ function positionRow(row: PositionRow) {
   return `
     <tr>
       <th scope="row"><a class="issuer-link" href="${companyHref(row.id)}">${escape(row.name)}</a>
+        ${row.simulatedData ? simulatedDataBadge() : ""}
         <small class="ticker">${escape(row.id)}</small></th>
       <td>${row.pocket ? escape(capitalize(row.pocket)) : "—"}</td>
       <td class="number">${quantity(row.weightPct, "%")}</td>

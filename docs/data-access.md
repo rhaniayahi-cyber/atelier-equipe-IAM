@@ -85,8 +85,10 @@ Avec Node 24, `npm test` lance notamment test/test_access.py et son client test/
 `backend/portfolio.py` assemble `api/digitallens-portfolio.json` au démarrage du serveur et lors de `npm run build` :
 
 - les 179 positions de `data/backtest/positions_2026-11.csv`, **lues seulement** : poids en décimales convertis en % (0.0021 → 0,21), poches Core / Satellite / Startup, date 2026-11-30, `simulated: false`, rang momentum inconnu (`null`) ;
-- les identifiants de `data/digitallens/portfolio/issuer-map.csv` (22 lignes relues), sinon la colonne `id` du backtest (`IXN-205`) ;
+- un identifiant stable par ISIN (colonne `isin` du backtest) : le ticker de `universe.csv` si l'ISIN y figure, sinon une des 2 exceptions de `data/digitallens/portfolio/issuer-map.csv`, sinon l'ISIN lui-même (`KYG9830T1067`). Les `id` du backtest ne servent plus de clé ;
 - les fiches de `universe.csv` pour les entreprises reliées, sinon le nom et le pays du backtest ;
-- les observations et preuves réelles des 3 entreprises notées (`data/digitallens/real/`), avec une évaluation `pending` et un score `null` en attente du moteur (tâche C2, `backend/scoring.py`). Les autres entreprises n'ont pas d'évaluation : la page affiche « Not evaluated », jamais 0.
+- les observations et preuves réelles des 3 entreprises collectées (`data/digitallens/real/`), prioritaires et jamais remplacées ;
+- les données simulées des 175 autres (`data/digitallens/simulated/`, autorisées par l'enseignant), mêmes identifiants par ISIN. Chaque preuve indique son origine (`sourceType` : document réel, `dataset` ou `simulated`, règle 9 du contrat) et le site affiche le badge « Simulated data » pour ces entreprises ;
+- une évaluation `pending` et un score `null` pour les 178 entreprises, en attente du branchement du moteur de scoring (`backend/scoring.py`) : la page affiche « Pending », jamais 0.
 
 Une entreprise peut détenir deux positions dans deux poches (STMicroelectronics). Les pages qui affichent ce portefeuille portent la mention « Model portfolio from the backtest of a fictitious fund ». Aucun score DigitalLens ne remonte vers le backtest.
