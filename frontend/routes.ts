@@ -1,17 +1,17 @@
 // Addresses of every page. Pure functions only: no DOM and no CSS import, so Node can test this file.
 
 export type Page =
-  | "dashboard" | "companies" | "company" | "compare" | "methodology"
+  | "dashboard" | "companies" | "company" | "compare" | "methodology" | "backtest"
   | "investment" | "research" | "issuer" | "notFound"
 
 export type Route =
-  | { page: "dashboard" | "companies" | "methodology" | "investment" | "research" | "notFound" }
+  | { page: "dashboard" | "companies" | "methodology" | "backtest" | "investment" | "research" | "notFound" }
   | { page: "company" | "issuer"; id: string }
   | { page: "compare"; ids: string[] }
 
 export const HOME: Route = { page: "dashboard" }
 
-const singlePages = ["dashboard", "companies", "methodology", "investment", "research"] as const
+const singlePages = ["dashboard", "companies", "methodology", "backtest", "investment", "research"] as const
 type SinglePage = typeof singlePages[number]
 
 // Reads "#company/DEMO_A" as { page: "company", id: "DEMO_A" }. Unknown addresses give notFound.
@@ -43,6 +43,7 @@ const menu: Record<Page, string | null> = {
   company: "companies",
   compare: "compare",
   methodology: "methodology",
+  backtest: "backtest",
   investment: "investment",
   research: "research",
   issuer: "research",
@@ -56,6 +57,7 @@ const titles: Record<Page, string> = {
   company: "Company",
   compare: "Compare",
   methodology: "Methodology",
+  backtest: "Backtest",
   investment: "Investment",
   research: "Research",
   issuer: "Research",

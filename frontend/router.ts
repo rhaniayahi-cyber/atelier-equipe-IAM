@@ -10,6 +10,7 @@ import { renderCompany } from "./analysis/company.ts"
 import { renderCompare } from "./analysis/compare.ts"
 import { renderIssuer } from "./analysis/issuer.ts"
 import { renderMethodology } from "./methodology/methodology.ts"
+import { renderBacktest } from "./backtest/backtest.ts"
 
 // Kit data, loaded once and only by the kit pages. A failure allows a new attempt.
 let workshop: Promise<WorkshopSnapshot> | undefined
@@ -34,6 +35,7 @@ async function draw(view: HTMLElement, route: Route): Promise<string | void> {
     case "company": return renderCompany(view, route.id)
     case "compare": return renderCompare(view, route.ids)
     case "methodology": return renderMethodology(view)
+    case "backtest": return renderBacktest(view)
     case "investment": return renderInvestment(view, await loadWorkshop())
     case "research": return renderResearch(view, await loadWorkshop())
     case "issuer": {
