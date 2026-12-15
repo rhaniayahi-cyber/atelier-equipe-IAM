@@ -14,8 +14,10 @@ from urllib.request import urlopen
 
 from backend.backtest import BACKTEST
 from backend.digitallens import load_public
-from backend.portfolio import (MAP, POSITIONS, UNIVERSE, build_portfolio, issuer_ids, read_exceptions,
-                               validate_portfolio)
+from backend.importer import load_real
+from backend.portfolio import (MAP, POSITIONS, SIMULATED, UNIVERSE, build_portfolio, issuer_ids, merge_simulated,
+                               read_exceptions, score_documented, validate_portfolio)
+from backend.scoring import score_snapshot
 from backend.server import create_api_server
 from backend.workshop import ROOT, load_workshop
 
@@ -148,19 +150,43 @@ class PortfolioTests(unittest.TestCase):
             "issuerId": "KYG9830T1067", "name": "XIAOMI CORPORATION", "ticker": None, "isin": "KYG9830T1067",
             "country": "KY", "sector": None, "currency": None, "description": None})
 
-    def test_every_company_pending_until_the_scoring_engine(self):
-        # 90 + 71 real records for the 3 rated companies, 3,500 + 3,500 simulated for the 175 others.
-        self.assertEqual(len(self.data["indicators"]), 90 + 3500)
-        self.assertEqual(len(self.data["evidence"]), 71 + 3500)
-        scores = self.data["scores"]
-        self.assertEqual(len(scores), 178)
-        self.assertEqual({s["issuerId"] for s in scores}, {c["issuerId"] for c in self.data["companies"]})
-        for score in scores:
-            self.assertEqual((score["status"], score["globalScore"], score["coveragePct"]), ("pending", None, None))
-            self.assertTrue(all(p["status"] == "pending" and p["effectiveStars"] is None
-                                and p["contributionPoints"] is None for p in score["pillars"].values()))
+    def test_scores_come_from_the_scoring_engine(self):
+        # backend/scoring.py, unchanged, on the real and simulated data: same result as calling it directly.
+        documented = merge_simulated(load_real(), load_real(SIMULATED))
+        direct = score_snapshot({**documented, "scores": []}, evaluated_at="2026-12-15T00:00:00Z")
+        self.assertEqual(self.data["scores"], direct["scores"])
+        scores = {s["issuerId"]: s for s in self.data["scores"]}
+        self.assertEqual(set(scores), {c["issuerId"] for c in self.data["companies"]})
+        self.assertEqual(Counter(s["status"] for s in scores.values()), {"evaluated": 176, "missingEvidence": 2})
+        # Last collection date, never the current time: the build stays reproducible.
+        self.assertEqual({s["evaluatedAt"] for s in scores.values()}, {"2026-12-15T00:00:00Z"})
+        self.assertEqual(scores["SU.PA"]["globalScore"], 96.0)
+        # A suspended score stays null, never 0.
+        for issuer in ("PRY.MI", "PWR"):
+            self.assertEqual((scores[issuer]["status"], scores[issuer]["globalScore"]), ("missingEvidence", None))
         weights = load_public("pillar-weights.json")
-        self.assertEqual({k: v["weightPct"] for k, v in scores[0]["pillars"].items()}, weights)
+        self.assertEqual({k: v["weightPct"] for k, v in scores["SU.PA"]["pillars"].items()}, weights)
+
+    def test_engine_universe_proofs_are_dataset_values(self):
+        # The engine's Finance proof read from universe.csv is flagged as a dataset value (contract rule 9).
+        proofs = [e for e in self.data["evidence"] if e["evidenceId"].startswith("EV_UNIVERSE_")]
+        self.assertEqual(len(proofs), 20)  # SU.PA, PRY.MI and the 18 simulated companies listed in universe.csv
+        # 90 + 71 real records, 3,500 + 3,500 simulated, and the 20 proofs added by the engine.
+        self.assertEqual(len(self.data["indicators"]), 90 + 3500)
+        self.assertEqual(len(self.data["evidence"]), 71 + 3500 + 20)
+        for proof in proofs:
+            self.assertEqual(proof["sourceType"], "dataset")
+            self.assertTrue(proof["justification"].startswith("[reported] operatingMarginPercent"))
+        cited = {ref for s in self.data["scores"] for p in s["pillars"].values() for ref in p["evidenceIds"]}
+        self.assertLessEqual(cited, {e["evidenceId"] for e in self.data["evidence"]})
+
+    def test_company_without_data_is_not_evaluated(self):
+        documented = merge_simulated(load_real(), load_real(SIMULATED))
+        without = {key: [item for item in documented[key] if item["issuerId"] != "TW0002382009"]
+                   for key in ("companies", "indicators", "evidence")}
+        _, scores = score_documented(without)
+        self.assertNotIn("TW0002382009", {s["issuerId"] for s in scores})  # shown as "Not evaluated"
+        self.assertEqual(len(scores), 177)
 
     def test_served_and_read_by_the_site(self):
         with create_api_server(load_workshop(), 0) as server:

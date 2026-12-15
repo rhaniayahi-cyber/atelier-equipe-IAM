@@ -1883,7 +1883,7 @@ SIM_US0774541066_001,US0774541066,thematicExposure,thematic_revenue_share,47.8,%
 SIM_US0774541066_002,US0774541066,financialStrength,operating_margin,16.7,% of revenue,2025,"[""SIMEV_US0774541066_002""]",available
 SIM_US0774541066_003,US0774541066,financialStrength,net_debt_to_ebitda,2.17,x,2025,"[""SIMEV_US0774541066_003""]",available
 SIM_US0774541066_004,US0774541066,innovation,rd_to_revenue,4,% of revenue,2025,"[""SIMEV_US0774541066_004""]",available
-SIM_US0774541066_005,US0774541066,innovation,inn_q1_rd_ge_4pct,no,text,2025,"[""SIMEV_US0774541066_005""]",available
+SIM_US0774541066_005,US0774541066,innovation,inn_q1_rd_ge_4pct,yes,text,2025,"[""SIMEV_US0774541066_005""]",available
 SIM_US0774541066_006,US0774541066,resilience,res_q1_no_client_10pct,no,text,2025,"[""SIMEV_US0774541066_006""]",available
 SIM_US0774541066_007,US0774541066,resilience,res_q2_no_region_50pct,no,text,2025,"[""SIMEV_US0774541066_007""]",available
 SIM_US0774541066_008,US0774541066,resilience,res_q3_multi_suppliers,yes,text,2025,"[""SIMEV_US0774541066_008""]",available

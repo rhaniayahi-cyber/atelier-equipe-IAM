@@ -89,6 +89,6 @@ Avec Node 24, `npm test` lance notamment test/test_access.py et son client test/
 - les fiches de `universe.csv` pour les entreprises reliées, sinon le nom et le pays du backtest ;
 - les observations et preuves réelles des 3 entreprises collectées (`data/digitallens/real/`), prioritaires et jamais remplacées ;
 - les données simulées des 175 autres (`data/digitallens/simulated/`, autorisées par l'enseignant), mêmes identifiants par ISIN. Chaque preuve indique son origine (`sourceType` : document réel, `dataset` ou `simulated`, règle 9 du contrat) et le site affiche le badge « Simulated data » pour ces entreprises ;
-- une évaluation `pending` et un score `null` pour les 178 entreprises, en attente du branchement du moteur de scoring (`backend/scoring.py`) : la page affiche « Pending », jamais 0.
+- les évaluations du moteur de scoring (`backend/scoring.py`, appelé sans modification) pour chaque entreprise documentée, datées de la dernière collecte pour un build reproductible. Un score suspendu (preuve manquante) reste `null`, jamais 0 ; une entreprise sans donnée n'a pas d'évaluation (« Not evaluated »). La preuve Finance que le moteur tire de `universe.csv` est signalée comme valeur de jeu de données (`dataset`, règle 9).
 
 Une entreprise peut détenir deux positions dans deux poches (STMicroelectronics). Les pages qui affichent ce portefeuille portent la mention « Model portfolio from the backtest of a fictitious fund ». Aucun score DigitalLens ne remonte vers le backtest.

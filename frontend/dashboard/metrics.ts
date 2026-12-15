@@ -1,6 +1,6 @@
 // Figures of the Dashboard page (task A2). Pure functions only: no DOM and no CSS import,
 // so Node can test this file (test/dashboard.mjs).
-// Scores are read as provided by the data; they are never recalculated here (scoring belongs to task C2).
+// Scores are read as provided by the data (backend/scoring.py); they are never recalculated here.
 import type { Company, CompanyScore, EvaluationStatus, Pocket, PortfolioPosition, Stars } from "../shared/types.ts"
 
 export const POCKETS: Pocket[] = ["core", "satellite", "startup"]
@@ -44,7 +44,14 @@ export type Summary = {
   // Distinct companies: one company can hold two positions (two pockets). Coverage counts companies.
   companies: number
   totalWeightPct: number
+  // Coverage: weight of the positions whose company has an evaluated score, in % of the fund.
+  // "Real" counts only scores resting on real evidence or universe.csv values (no simulated evidence);
+  // evaluatedWeightPct includes the scores built on simulated data. Real and simulated are never mixed silently.
+  evaluatedWeightPct: number
+  realEvidenceWeightPct: number
   evaluated: number
+  evaluatedReal: number
+  evaluatedSimulated: number
   suspended: number
   pending: number
   notEvaluated: number
@@ -123,7 +130,11 @@ export function summarize(rows: PositionRow[]): Summary {
     positions: rows.length,
     companies: companies.length,
     totalWeightPct: sum(rows.map((row) => row.weightPct)),
+    evaluatedWeightPct: sum(rows.filter((row) => row.status === "evaluated").map((row) => row.weightPct)),
+    realEvidenceWeightPct: sum(rows.filter((row) => row.status === "evaluated" && !row.simulatedData).map((row) => row.weightPct)),
     evaluated: count("evaluated"),
+    evaluatedReal: companies.filter((row) => row.status === "evaluated" && !row.simulatedData).length,
+    evaluatedSimulated: companies.filter((row) => row.status === "evaluated" && row.simulatedData).length,
     suspended: count("suspended"),
     pending: count("pending"),
     notEvaluated: count("notEvaluated"),
@@ -154,9 +165,16 @@ export function pocketBreakdown(rows: PositionRow[]): Breakdown {
 }
 
 // Low exposure applies whatever the score (methodology, section 6); a suspended score is missing evidence.
+// One alert per company and kind (a company can hold two positions), missing evidence first,
+// then in the order of the rows.
 export function buildAlerts(rows: PositionRow[]): Alert[] {
-  return rows.flatMap((row) => [
-    ...(row.exposureStars !== null && row.exposureStars <= LOW_EXPOSURE_MAX_STARS ? [{ kind: "lowExposure" as const, id: row.id, name: row.name }] : []),
-    ...(row.status === "suspended" ? [{ kind: "missingEvidence" as const, id: row.id, name: row.name }] : []),
-  ])
+  const alerts = new Map<string, Alert>()
+  for (const kind of ["missingEvidence", "lowExposure"] as const) {
+    for (const row of rows) {
+      const raised = kind === "missingEvidence" ? row.status === "suspended"
+        : row.exposureStars !== null && row.exposureStars <= LOW_EXPOSURE_MAX_STARS
+      if (raised && !alerts.has(kind + row.id)) alerts.set(kind + row.id, { kind, id: row.id, name: row.name })
+    }
+  }
+  return [...alerts.values()]
 }

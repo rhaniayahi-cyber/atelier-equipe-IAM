@@ -161,9 +161,11 @@ def build():
             add("financialStrength", "net_debt_to_ebitda", number(rng.uniform(*DEBT[pocket]), 2), "x",
                 note="Net debt / EBITDA drawn for demonstration.")
 
-        rd = rng.uniform(*RD[pocket])
-        add("innovation", "rd_to_revenue", number(rd, 1), "% of revenue", note="R&D / revenue drawn for demonstration.")
-        add("innovation", "inn_q1_rd_ge_4pct", "yes" if rd >= 4 else "no", "text",
+        # The answer follows the published (rounded) value, as the scoring engine reads it: 3.96 is published
+        # as 4, so the answer is "yes" (threshold 4 % included, docs/methodology.md).
+        rd = number(rng.uniform(*RD[pocket]), 1)
+        add("innovation", "rd_to_revenue", rd, "% of revenue", note="R&D / revenue drawn for demonstration.")
+        add("innovation", "inn_q1_rd_ge_4pct", "yes" if float(rd) >= 4 else "no", "text",
             note="Derived from the simulated R&D / revenue (threshold 4 %).")
         for pillar, metrics in QUESTIONS.items():
             chance = YES[pocket][pillar]
