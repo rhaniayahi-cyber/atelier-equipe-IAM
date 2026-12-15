@@ -1,0 +1,146 @@
+// Figures of the Dashboard page (task A2). Pure functions only: no DOM and no CSS import,
+// so Node can test this file (test/dashboard.mjs).
+// Scores are read as provided by the data; they are never recalculated here (scoring belongs to task C2).
+import type { Company, CompanyScore, EvaluationStatus, Pocket, PortfolioPosition, Stars } from "../shared/types.ts"
+
+export const POCKETS: Pocket[] = ["core", "satellite", "startup"]
+
+// Fund targets for each pocket, in % of the total portfolio (docs/data-contract.md, feature/dashboard).
+export const POCKET_TARGETS: Record<Pocket, number> = { core: 45, satellite: 45, startup: 10 }
+
+// "suspended" is the on-screen name of missingEvidence; "notEvaluated" means no score at all.
+export type PositionStatus = "evaluated" | "suspended" | "pending" | "notEvaluated"
+
+// Score bands of docs/methodology.md, section 6. The lower bound is included.
+export type Profile = "Very favourable" | "Favourable" | "Intermediate" | "Fragile" | "Very fragile"
+const PROFILE_BANDS: [number, Profile][] = [
+  [85, "Very favourable"],
+  [70, "Favourable"],
+  [55, "Intermediate"],
+  [40, "Fragile"],
+]
+
+// Alert threshold of docs/methodology.md, section 6: thematic exposure at 2 stars or fewer.
+export const LOW_EXPOSURE_MAX_STARS = 2
+
+export type PositionRow = {
+  id: string
+  name: string
+  pocket: Pocket | null
+  portfolioDate: string
+  weightPct: number | null
+  momentumRank: number | null
+  score: number | null
+  profile: Profile | null
+  status: PositionStatus
+  coveragePct: number | null
+  exposureStars: Stars | null
+}
+
+export type Summary = {
+  positions: number
+  totalWeightPct: number
+  evaluated: number
+  suspended: number
+  pending: number
+  notEvaluated: number
+  averageScore: number | null
+}
+
+export type PocketShare = {
+  pocket: Pocket
+  positions: number
+  weightPct: number
+  targetPct: number
+  // Sample weight minus target, in percentage points of the total portfolio.
+  gapPts: number
+}
+
+export type Breakdown = {
+  pockets: PocketShare[]
+  // Weight of held positions without a pocket; 0 when every position has one.
+  unassignedPct: number
+  // Sum of the sample weights. Never rescaled to 100.
+  sampleTotalPct: number
+}
+
+export type AlertKind = "lowExposure" | "missingEvidence"
+export type Alert = { kind: AlertKind, id: string, name: string }
+
+// Read-only access the dashboard needs; loadDigitalLens() provides it.
+export type PortfolioSource = {
+  getCompany(id: string): Company | null
+  getPositions(): PortfolioPosition[]
+  getCurrentScore(id: string): CompanyScore | null
+}
+
+const positionStatus = (status: EvaluationStatus | null): PositionStatus =>
+  status === null ? "notEvaluated" : status === "missingEvidence" ? "suspended" : status
+
+export function profile(score: number | null): Profile | null {
+  if (score === null) return null
+  return PROFILE_BANDS.find(([lower]) => score >= lower)?.[1] ?? "Very fragile"
+}
+
+// Held positions at the most recent portfolio date, in the order of the data.
+export function buildPositionRows(source: PortfolioSource): PositionRow[] {
+  const held = source.getPositions().filter((position) => position.inPortfolio)
+  const latest = held.reduce((date, position) => position.portfolioDate > date ? position.portfolioDate : date, "")
+  return held.filter((position) => position.portfolioDate === latest).map((position) => {
+    const score = source.getCurrentScore(position.issuerId)
+    const globalScore = score?.globalScore ?? null
+    return {
+      id: position.issuerId,
+      name: source.getCompany(position.issuerId)?.name ?? position.issuerId,
+      pocket: position.pocket,
+      portfolioDate: position.portfolioDate,
+      weightPct: position.weightPct,
+      momentumRank: position.momentumRank,
+      score: globalScore,
+      profile: profile(globalScore),
+      status: positionStatus(score?.status ?? null),
+      coveragePct: score?.coveragePct ?? null,
+      exposureStars: score?.pillars.thematicExposure.effectiveStars ?? null,
+    }
+  })
+}
+
+// Adds the known numbers only: an unknown value is left out, never counted as 0.
+const sum = (values: (number | null)[]) =>
+  values.reduce<number>((total, value) => value === null ? total : total + value, 0)
+
+export function summarize(rows: PositionRow[]): Summary {
+  const count = (status: PositionStatus) => rows.filter((row) => row.status === status).length
+  const scores = rows.filter((row) => row.status === "evaluated" && row.score !== null).map((row) => row.score!)
+  return {
+    positions: rows.length,
+    totalWeightPct: sum(rows.map((row) => row.weightPct)),
+    evaluated: count("evaluated"),
+    suspended: count("suspended"),
+    pending: count("pending"),
+    notEvaluated: count("notEvaluated"),
+    averageScore: scores.length ? sum(scores) / scores.length : null,
+  }
+}
+
+// Actual weight per pocket in % of the total portfolio, next to its target. The sample is not rescaled.
+export function pocketBreakdown(rows: PositionRow[]): Breakdown {
+  const weightOf = (selected: PositionRow[]) => sum(selected.map((row) => row.weightPct))
+  return {
+    pockets: POCKETS.map((pocket) => {
+      const inPocket = rows.filter((row) => row.pocket === pocket)
+      const weightPct = weightOf(inPocket)
+      return { pocket, positions: inPocket.length, weightPct, targetPct: POCKET_TARGETS[pocket], gapPts: weightPct - POCKET_TARGETS[pocket] }
+    }),
+    unassignedPct: weightOf(rows.filter((row) => row.pocket === null)),
+    sampleTotalPct: weightOf(rows),
+  }
+}
+
+// Low exposure applies whatever the score (methodology, section 6); a suspended score is missing evidence.
+export function buildAlerts(rows: PositionRow[]): Alert[] {
+  return rows.flatMap((row) => [
+    ...(row.exposureStars !== null && row.exposureStars <= LOW_EXPOSURE_MAX_STARS ? [{ kind: "lowExposure" as const, id: row.id, name: row.name }] : []),
+    ...(row.status === "suspended" ? [{ kind: "missingEvidence" as const, id: row.id, name: row.name }] : []),
+  ])
+}
