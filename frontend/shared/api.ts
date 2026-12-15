@@ -1,8 +1,35 @@
 import type { DigitalLensSnapshot, PillarWeights } from "./types.ts"
-import { validateDemo, validateWeights } from "./validate.ts"
+import { validateDemo, validatePortfolio, validateWeights } from "./validate.ts"
 
-type Source = "demo" | "override"
-const files = { demo: "digitallens.json", override: "digitallens-override.json" }
+// portfolio: the real IAM portfolio (default on the site). demo: the 4 fictional companies. override: demo revision.
+type Source = "portfolio" | "demo" | "override"
+const files = { portfolio: "digitallens-portfolio.json", demo: "digitallens.json", override: "digitallens-override.json" }
+
+// Data set chosen with the "Portfolio | Demo" switch of the top bar, remembered by the browser.
+// Outside a browser (Node tests) there is no switch: the demo stays the default so tests keep a fixed data set.
+export type Mode = "portfolio" | "demo"
+const modeKey = "digitallens.mode"
+const browser = typeof window !== "undefined"
+let current: Mode | null = null
+
+export function getMode(): Mode {
+  if (current) return current
+  if (!browser) return "demo"
+  try {
+    return localStorage.getItem(modeKey) === "demo" ? "demo" : "portfolio"
+  } catch {
+    return "portfolio"
+  }
+}
+
+export function setMode(mode: Mode) {
+  try {
+    localStorage.setItem(modeKey, mode)
+  } catch {
+    // Private browsing without storage: the choice lasts until the page is reloaded.
+  }
+  current = mode
+}
 const cache = new Map<string, Promise<unknown>>()
 
 // Le cache conserve aussi les requêtes en cours. Un échec autorise une nouvelle tentative.
@@ -27,12 +54,15 @@ export function loadReferenceWeights(): Promise<PillarWeights> {
   return read("pillar-weights.json", async response => validateWeights(await response.json()))
 }
 
-export function loadSnapshot(source: Source = "demo"): Promise<DigitalLensSnapshot> {
-  return read(files[source], async response => validateDemo(await response.json(), source === "override"))
+export function loadSnapshot(source: Source = getMode()): Promise<DigitalLensSnapshot> {
+  return read(files[source], async response => {
+    const value = await response.json()
+    return source === "portfolio" ? validatePortfolio(value) : validateDemo(value, source === "override")
+  })
 }
 
 // Chaque appel reçoit sa propre copie, sans nouvelle requête pour la même source.
-export async function loadDigitalLens(source: Source = "demo") {
+export async function loadDigitalLens(source: Source = getMode()) {
   const data = await loadSnapshot(source)
   const history = (issuerId: string) => data.scores
     .filter(score => score.issuerId === issuerId)

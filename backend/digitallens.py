@@ -12,6 +12,9 @@ FILES = {
     "digitallens.json": DEMO / "snapshot.json",
     "digitallens-override.json": DEMO / "override.json",
     "pillar-weights.json": ROOT / "config/pillar-weights.json",
+    # Vrai portefeuille IAM, construit par backend/portfolio.py à partir de cette table
+    # et des positions du backtest (lues seulement).
+    "digitallens-portfolio.json": ROOT / "data/digitallens/portfolio/issuer-map.csv",
 }
 
 
@@ -138,6 +141,9 @@ def validate_demo(data, variant):
 
 def load_public(name):
     try:
+        if name == "digitallens-portfolio.json":
+            from .portfolio import build_portfolio  # import tardif : portfolio importe ce module
+            return build_portfolio()
         data = json.loads(FILES[name].read_text(encoding="utf-8"))
         if name == "pillar-weights.json":
             validate_weights(data)

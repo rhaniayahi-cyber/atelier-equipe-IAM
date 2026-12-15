@@ -12,6 +12,7 @@ Lancer `npm run dev` puis ouvrir `api/digitallens.json` sous l’adresse affich�
 | api/digitallens.json | data/digitallens/demo/snapshot.json | A 80, B 80, C 73, D suspendue |
 | api/digitallens-override.json | data/digitallens/demo/override.json | A seule, 80 puis 84 |
 | api/pillar-weights.json | config/pillar-weights.json | Poids officiels en % |
+| api/digitallens-portfolio.json | backend/portfolio.py | Vrai portefeuille IAM : 179 positions du backtest au 30/11/2026, 3 entreprises notées en attente du moteur de scoring |
 
 Le serveur accepte GET et HEAD. Les ressources sont préparées au démarrage. La compilation `npm run build` produit les mêmes fichiers dans dist/api. Utiliser un serveur HTTP comme `npm run preview`. Les URL relatives à document.baseURI conservent le préfixe du dépôt sur GitHub Pages. Ne jamais ajouter de barre initiale dans les appels des pages.
 
@@ -57,7 +58,7 @@ const latest = revision.getCurrentScore("DEMO_A") // globalScore = 84
 | getScenarios() | SensitivityScenario[] |
 | getOverrides(id?) | ExpertOverride[] de l’entreprise ou tous si id absent |
 
-source est « demo » par défaut ou « override ». id désigne issuerId, sensible à la casse. Les listes filtrées sont vides pour un identifiant inconnu. Les méthodes locales sont synchrones. Les horodatages UTC sont uniques par entreprise. Chaque appel de chargement reçoit une copie isolée. Traiter les résultats comme des données en lecture seule. La page conserve une requête réussie par URL jusqu’au rechargement. Une erreur libère l’entrée du cache.
+source vaut « portfolio », « demo » ou « override ». Sans argument, c'est le mode choisi dans le sélecteur « Portfolio | Demo » de la barre supérieure (Portfolio par défaut, mémorisé par le navigateur) ; hors navigateur, par exemple dans les tests Node, c'est « demo ». id désigne issuerId, sensible à la casse. Les listes filtrées sont vides pour un identifiant inconnu. Les méthodes locales sont synchrones. Les horodatages UTC sont uniques par entreprise. Chaque appel de chargement reçoit une copie isolée. Traiter les résultats comme des données en lecture seule. La page conserve une requête réussie par URL jusqu’au rechargement. Une erreur libère l’entrée du cache.
 
 ## Répartition
 
@@ -78,3 +79,14 @@ print([(s["issuerId"], s["globalScore"]) for s in demo["scores"]])
 ```
 
 Avec Node 24, `npm test` lance notamment test/test_access.py et son client test/data-access.mjs sur des ports temporaires. Le cas d’erreur volontaire renvoie 500 pour une démo absente et 200 pour Workshop. Un export invalide interrompt la compilation.
+
+## Vrai portefeuille IAM
+
+`backend/portfolio.py` assemble `api/digitallens-portfolio.json` au démarrage du serveur et lors de `npm run build` :
+
+- les 179 positions de `data/backtest/positions_2026-11.csv`, **lues seulement** : poids en décimales convertis en % (0.0021 → 0,21), poches Core / Satellite / Startup, date 2026-11-30, `simulated: false`, rang momentum inconnu (`null`) ;
+- les identifiants de `data/digitallens/portfolio/issuer-map.csv` (22 lignes relues), sinon la colonne `id` du backtest (`IXN-205`) ;
+- les fiches de `universe.csv` pour les entreprises reliées, sinon le nom et le pays du backtest ;
+- les observations et preuves réelles des 3 entreprises notées (`data/digitallens/real/`), avec une évaluation `pending` et un score `null` en attente du moteur (tâche C2, `backend/scoring.py`). Les autres entreprises n'ont pas d'évaluation : la page affiche « Not evaluated », jamais 0.
+
+Une entreprise peut détenir deux positions dans deux poches (STMicroelectronics). Les pages qui affichent ce portefeuille portent la mention « Model portfolio from the backtest of a fictitious fund ». Aucun score DigitalLens ne remonte vers le backtest.

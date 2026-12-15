@@ -39,6 +39,8 @@ export type PositionRow = {
 
 export type Summary = {
   positions: number
+  // Distinct companies: one company can hold two positions (two pockets). Coverage counts companies.
+  companies: number
   totalWeightPct: number
   evaluated: number
   suspended: number
@@ -110,10 +112,12 @@ const sum = (values: (number | null)[]) =>
   values.reduce<number>((total, value) => value === null ? total : total + value, 0)
 
 export function summarize(rows: PositionRow[]): Summary {
-  const count = (status: PositionStatus) => rows.filter((row) => row.status === status).length
-  const scores = rows.filter((row) => row.status === "evaluated" && row.score !== null).map((row) => row.score!)
+  const companies = [...new Map(rows.map((row) => [row.id, row])).values()]
+  const count = (status: PositionStatus) => companies.filter((row) => row.status === status).length
+  const scores = companies.filter((row) => row.status === "evaluated" && row.score !== null).map((row) => row.score!)
   return {
     positions: rows.length,
+    companies: companies.length,
     totalWeightPct: sum(rows.map((row) => row.weightPct)),
     evaluated: count("evaluated"),
     suspended: count("suspended"),
@@ -122,6 +126,14 @@ export function summarize(rows: PositionRow[]): Summary {
     averageScore: scores.length ? sum(scores) / scores.length : null,
   }
 }
+
+// The weights cover the whole portfolio when they add up to 100 %, within the 0.01 point rounding tolerance
+// of the kit (data/research/README.md). They are never rescaled either way.
+export const isFullPortfolio = (totalWeightPct: number) => Math.abs(totalWeightPct - 100) <= 0.01
+
+// Largest positions first, for the table.
+export const byWeight = (rows: PositionRow[]) =>
+  [...rows].sort((a, b) => (b.weightPct ?? -1) - (a.weightPct ?? -1))
 
 // Actual weight per pocket in % of the total portfolio, next to its target. The sample is not rescaled.
 export function pocketBreakdown(rows: PositionRow[]): Breakdown {

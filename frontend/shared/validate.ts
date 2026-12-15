@@ -113,3 +113,35 @@ export function validateDemo(value: unknown, variant: boolean): DigitalLensSnaps
   }
   return data
 }
+
+// Real IAM portfolio (api/digitallens-portfolio.json, built by backend/portfolio.py).
+// Real companies: simulated = false. Positions are unique per company, date and pocket.
+// A score is a number only when the evaluation is "evaluated"; otherwise it stays null, never 0.
+export function validatePortfolio(value: unknown): DigitalLensSnapshot {
+  const data = value as DigitalLensSnapshot
+  check(data?.simulated === false, "portefeuille réel attendu")
+  const companies = index(data.companies, c => c.issuerId, "entreprises")
+  index(data.positions, p => `${p.issuerId}/${p.portfolioDate}/${p.pocket}`, "positions")
+  const indicators = index(data.indicators, i => i.indicatorId, "indicateurs")
+  index(data.evidence, e => e.evidenceId, "preuves")
+  index(data.scores, s => s.evaluationId, "évaluations")
+  check(Array.isArray(data.overrides) && Array.isArray(data.scenarios), "listes absentes")
+  for (const c of companies.values()) {
+    check(text(c.name) && [c.ticker, c.isin, c.country, c.sector, c.currency, c.description]
+      .every(v => v === null || text(v)), "entreprise " + c.issuerId)
+  }
+  for (const p of data.positions) {
+    check(companies.has(p.issuerId) && p.simulated === false && typeof p.inPortfolio === "boolean"
+      && pct(p.weightPct) && p.weightPct !== 0 && text(p.portfolioDate)
+      && (p.momentumRank === null || (Number.isInteger(p.momentumRank) && p.momentumRank >= 1))
+      && (p.eligible === null || typeof p.eligible === "boolean")
+      && p.pocket !== null && ["core", "satellite", "startup"].includes(p.pocket), "position " + p.issuerId)
+  }
+  for (const i of indicators.values()) check(companies.has(i.issuerId) && pillars.includes(i.pillar), i.indicatorId)
+  for (const s of data.scores) {
+    check(companies.has(s.issuerId) && ["evaluated", "pending", "missingEvidence"].includes(s.status)
+      && (s.status === "evaluated" ? pct(s.globalScore) : s.globalScore === null)
+      && pillars.every(p => s.pillars?.[p] && stars(s.pillars[p].effectiveStars)), s.evaluationId)
+  }
+  return data
+}

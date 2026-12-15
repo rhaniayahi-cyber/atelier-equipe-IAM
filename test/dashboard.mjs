@@ -43,6 +43,7 @@ assert.equal(profile(null), null)
 // Key figures: total weight 26 %, 3 evaluated, 1 suspended, average of the evaluated scores only.
 const summary = summarize(rows)
 assert.equal(summary.positions, 4)
+assert.equal(summary.companies, 4)
 assert.equal(summary.totalWeightPct, 26)
 assert.equal(summary.evaluated, 3)
 assert.equal(summary.suspended, 1)
@@ -69,6 +70,6 @@ const atThree = { ...rows[1], id: "THREE", name: "Three", exposureStars: 3 }
 const unknown = { ...rows[2], id: "UNKNOWN", name: "Unknown", weightPct: null, pocket: null, status: "pending", score: null }
 assert.deepEqual(buildAlerts([lowExposure, atThree]), [{ kind: "lowExposure", id: "LOW", name: "Low" }])
 assert.deepEqual(summarize([unknown]), {
-  positions: 1, totalWeightPct: 0, evaluated: 0, suspended: 0, pending: 1, notEvaluated: 0, averageScore: null,
+  positions: 1, companies: 1, totalWeightPct: 0, evaluated: 0, suspended: 0, pending: 1, notEvaluated: 0, averageScore: null,
 })
 assert.equal(pocketBreakdown([unknown, rows[0]]).sampleTotalPct, 7)

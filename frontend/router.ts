@@ -1,5 +1,6 @@
 import type { WorkshopSnapshot } from "./types.ts"
 import { menuEntry, pageTitle, parseRoute, type Route } from "./routes.ts"
+import { getMode } from "./shared/api.ts"
 import { countUp, orientBars } from "./shared/motion.ts"
 import { renderError } from "./shared/ui.ts"
 import { renderDashboard } from "./dashboard/dashboard.ts"
@@ -54,6 +55,17 @@ async function draw(view: HTMLElement, route: Route): Promise<string | void> {
 
 let current = 0
 
+// Pages that show the DigitalLens portfolio. In Portfolio mode they carry the model portfolio notice.
+const portfolioPages = new Set<Route["page"]>(["dashboard", "companies", "company", "compare"])
+
+function showMode(route: Route) {
+  const mode = getMode()
+  document.querySelectorAll<HTMLButtonElement>("[data-mode]").forEach((button) =>
+    button.setAttribute("aria-pressed", String(button.dataset.mode === mode)))
+  const notice = document.querySelector<HTMLElement>("#portfolio-notice")
+  if (notice) notice.hidden = !(mode === "portfolio" && portfolioPages.has(route.page))
+}
+
 // Browser tab and top bar of the application frame (frontend/index.html).
 function showTitle(title: string) {
   document.title = `DigitalLens · IAM · ${title}`
@@ -66,6 +78,7 @@ export async function renderRoute(content: HTMLElement) {
   const visit = ++current
   const entry = menuEntry(route)
   showTitle(pageTitle(route))
+  showMode(route)
   document.querySelectorAll<HTMLElement>("nav [data-view]").forEach((item) => {
     if (item.dataset.view === entry) item.setAttribute("aria-current", "page")
     else item.removeAttribute("aria-current")
