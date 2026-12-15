@@ -6,7 +6,7 @@ Three UTF-8 CSV tables in the format of the [data contract](../../../docs/data-c
 | --- | --- | --- |
 | [companies.csv](companies.csv) | Company | SU.PA, PRY.MI and PWR |
 | [indicators.csv](indicators.csv) | Indicator | 90 observations for fiscal year 2025, including 45 checklist answers |
-| [evidence.csv](evidence.csv) | Evidence | 69 evidence records: one per available observation, one for the not-applicable observation, plus one qualitative digitalMaturity record per issuer |
+| [evidence.csv](evidence.csv) | Evidence | 71 evidence records: one per available observation, one for the not-applicable observation, plus one qualitative digitalMaturity record per issuer |
 
 This data is real and sourced. Do not mix it with the [fictional demo](../demo/README.md): a mixed set would have to be flagged as simulated.
 
@@ -73,20 +73,23 @@ One observation per question of the checklists in [methodology.md](../../../docs
 | Issuer | resilience | innovation | digitalMaturity |
 | --- | --- | --- | --- |
 | SU.PA | 5 (4 yes, 1 no) | 4 (4 yes) | 4 (4 yes) |
-| PRY.MI | 2 (2 yes) | 4 (4 yes) | 4 (4 yes) |
-| PWR | 3 (2 yes, 1 no) | 2 (2 yes) | 0 |
+| PRY.MI | 3 (3 yes) | 4 (4 yes) | 4 (4 yes) |
+| PWR | 3 (2 yes, 1 no) | 3 (3 yes) | 0 |
 
 - Calculated answers:
   - SU.PA `res_q2_no_region_50pct`: North America 15,438 / 40,152 = 38.4%.
   - SU.PA `res_q4_backlog_1y`: backlog 25,362 / revenue 40,152 = 0.63 year, so `no`.
   - PRY.MI `res_q2_no_region_50pct`: EMEA 9,376 / 19,650 = 47.7%, by location of the invoicing company.
-  - PWR `res_q4_backlog_1y`: total backlog 43,976,408 / revenues 28,479,697 (USD thousand) = 1.54 years. Backlog is non-GAAP and includes estimated MSA orders.
+  - PWR `res_q4_backlog_1y`: total backlog 43,976,408 / revenues 28,479,697 (USD thousand) = 1.54 years. Backlog is non-GAAP and includes estimated MSA orders; the remaining performance obligations alone (23,763,014) would give 0.83, so the answer depends on the measure.
 - Answers that rest on a judgement:
   - SU.PA `res_q1_no_client_10pct`: the URD says the largest customer “does not exceed 10%”.
   - SU.PA `inn_q5_invest_future`: capitalized development costs and capex “to invest in its global supply chain and focus on innovation” (p. 23).
+  - PRY.MI `res_q1_no_client_10pct` (`[proxy]`): IFRS 8.34 requires disclosure of any customer ≥ 10% of revenue, and the segment note (pp. 412–414) discloses none. The answer rests on the absence of a required disclosure, not on an explicit statement.
   - PRY.MI `dig_q3_automated_ops`: group ERP roll-out (p. 418) and smart factory/OEE models (p. 240).
   - PRY.MI `dig_q4_sells_digital`: PRY-CAM remote monitoring technology (p. 51), not a published digital revenue share.
   - PWR `inn_q4_patents_partners`: patented rights in intangible assets and the LUMA joint venture.
+  - PWR `inn_q2_new_products`: new service offerings (turnkey mechanical, plumbing and process solutions; civil solutions) added through the 2024–2025 acquisitions, not developed in-house.
+  - PWR `inn_q5_invest_future`: investment in transformer manufacturing and financed acquisitions (Dynamic Systems, about $1.26 billion in cash; $3,052 million paid for acquisitions in 2025).
 
 ## Source register
 
@@ -140,16 +143,14 @@ Checklist questions without evidence (`missing`):
 | --- | --- | --- |
 | SU.PA | inn_q3_new_product_sales | No share or amount of sales of new products. |
 | SU.PA | dig_q2_measured_gain | No measured gain. AI is used to digitalize quality data for more than 90% of product turnover (p. 169), but that is coverage, not a gain. |
-| PRY.MI | res_q1_no_client_10pct | Customer concentration is not mentioned (see top_customer_share). |
 | PRY.MI | res_q3_multi_suppliers | The report seeks alternatives to single suppliers only “where possible” (p. 369), which does not rule out a single-source key component. |
 | PRY.MI | res_q4_backlog_1y | Only the Transmission backlog is published (about €15.1 billion, p. 345), not the group backlog. |
 | PRY.MI | inn_q1_rd_ge_4pct | No group-level R&D ratio (see rd_to_revenue). |
 | PRY.MI | dig_q2_measured_gain | Only a target: reduce sales management time by 10-15% via AI (p. 266). |
-| PWR | res_q3_multi_suppliers | No statement on supplier dependence. |
+| PWR | res_q3_multi_suppliers | The 10-K describes the risk “particularly in the event we rely on a single or small number of providers” (Item 1A) without saying whether it does. |
 | PWR | res_q5_commodity_hedge | No hedging described; Item 7A names only interest rate and currency risk. Some MSAs allow fuel price adjustments within a range, which is not enough to answer either way. |
 | PWR | inn_q1_rd_ge_4pct | No R&D reported (rd_to_revenue is notApplicable). |
-| PWR | inn_q2_new_products | No product launch described. |
 | PWR | inn_q3_new_product_sales | No sales of new products published. |
-| PWR | dig_q1_ai_production to dig_q5_in_strategy | The 10-K describes no internal use of AI, no digital tools deployed at scale, no digital sales and no digital objective. |
+| PWR | dig_q1_ai_production to dig_q5_in_strategy | Searched for technology, digital, software, data and automation. The 10-K describes no internal use of AI, no measured digital gain, no digital sales and no digital objective. Not enough: “fleet management software” among safety monitoring tools (Item 1, scale not given), “robotic arm techniques” for energized work and the installation of “smart grid” technologies for customers (construction services, not digital services). |
 
 `IND_PWR_006` (`rd_to_revenue`) is `notApplicable`, not missing: see the innovation pillar. The importer’s missing values report lists it separately, as “non applicable”.

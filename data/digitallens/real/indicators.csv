@@ -43,7 +43,7 @@ IND_PRY_012,PRY.MI,digitalMaturity,ai_mention_count,71,count,2025,"[""EV_PRY_009
 IND_PRY_013,PRY.MI,digitalMaturity,digital_revenue_share,,% of revenue,2025,[],missing
 IND_PRY_014,PRY.MI,digitalMaturity,ai_mentions_per_10k_words,2.93,"count per 10,000 words",2025,"[""EV_PRY_011""]",available
 IND_PRY_015,PRY.MI,innovation,patent_count,757,count,2025,"[""EV_PRY_012""]",available
-IND_PRY_016,PRY.MI,resilience,res_q1_no_client_10pct,,text,2025,[],missing
+IND_PRY_016,PRY.MI,resilience,res_q1_no_client_10pct,yes,text,2025,"[""EV_PRY_023""]",available
 IND_PRY_017,PRY.MI,resilience,res_q2_no_region_50pct,yes,text,2025,"[""EV_PRY_013""]",available
 IND_PRY_018,PRY.MI,resilience,res_q3_multi_suppliers,,text,2025,[],missing
 IND_PRY_019,PRY.MI,resilience,res_q4_backlog_1y,,text,2025,[],missing
@@ -80,7 +80,7 @@ IND_PWR_019,PWR,resilience,res_q3_multi_suppliers,,text,2025,[],missing
 IND_PWR_020,PWR,resilience,res_q4_backlog_1y,yes,text,2025,"[""EV_PWR_018""]",available
 IND_PWR_021,PWR,resilience,res_q5_commodity_hedge,,text,2025,[],missing
 IND_PWR_022,PWR,innovation,inn_q1_rd_ge_4pct,,text,2025,[],missing
-IND_PWR_023,PWR,innovation,inn_q2_new_products,,text,2025,[],missing
+IND_PWR_023,PWR,innovation,inn_q2_new_products,yes,text,2025,"[""EV_PWR_021""]",available
 IND_PWR_024,PWR,innovation,inn_q3_new_product_sales,,text,2025,[],missing
 IND_PWR_025,PWR,innovation,inn_q4_patents_partners,yes,text,2025,"[""EV_PWR_019""]",available
 IND_PWR_026,PWR,innovation,inn_q5_invest_future,yes,text,2025,"[""EV_PWR_020""]",available
