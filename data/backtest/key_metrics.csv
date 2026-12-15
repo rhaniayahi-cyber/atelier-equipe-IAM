@@ -1,0 +1,9 @@
+metric,fund,fund_unhedged,msci_world
+months,143.000000,143.000000,143.000000
+annualized_return,0.156244,0.166691,0.117142
+annualized_volatility,0.165887,0.181153,0.132500
+max_drawdown,-0.182903,-0.184181,-0.186100
+sharpe_estr,0.919983,0.906617,0.853495
+tracking_error,0.094674,0.099501,
+information_ratio,0.417491,0.514049,
+annualized_excess_return,0.039101,0.049548,

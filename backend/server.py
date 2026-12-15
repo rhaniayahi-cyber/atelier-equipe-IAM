@@ -1,10 +1,13 @@
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlsplit
 
+from . import backtest
 from .digitallens import FILES, load_public
 from .workshop import encode_snapshot
 
 ROUTE = "/api/workshop.json"
+JSON = "application/json; charset=utf-8"
+CSV = "text/csv; charset=utf-8"
 
 
 def create_api_server(snapshot, port):
@@ -12,6 +15,13 @@ def create_api_server(snapshot, port):
     for name in FILES:
         try:
             responses["/api/" + name] = (200, encode_snapshot(load_public(name)))
+        except ValueError as exc:
+            print(exc, flush=True)
+            responses["/api/" + name] = (500, encode_snapshot({"error": f"Données invalides : {name}"}))
+    # Backtest results: read-only CSV, served byte for byte (backend/backtest.py).
+    for name in backtest.FILES:
+        try:
+            responses["/api/" + name] = (200, backtest.load_backtest(name), CSV)
         except ValueError as exc:
             print(exc, flush=True)
             responses["/api/" + name] = (500, encode_snapshot({"error": f"Données invalides : {name}"}))
@@ -37,9 +47,9 @@ def create_api_server(snapshot, port):
             else:
                 self.reply(405, b"", allow="GET, HEAD")
 
-        def reply(self, status, body, allow=None):
+        def reply(self, status, body, content_type=JSON, allow=None):
             self.send_response(status)
-            self.send_header("Content-Type", "application/json; charset=utf-8")
+            self.send_header("Content-Type", content_type)
             self.send_header("Content-Length", str(len(body)))
             if allow:
                 self.send_header("Allow", allow)

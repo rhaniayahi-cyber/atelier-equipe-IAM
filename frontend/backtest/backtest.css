@@ -1,0 +1,28 @@
+/* Backtest page (read-only results of the fund backtest).
+   Every rule starts with [data-page="backtest"] so it never applies to another page. */
+
+/* Warning required next to any simulated performance: soft orange, always visible. */
+[data-page="backtest"] .performance-warning {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  margin-bottom: 24px;
+  padding: 12px 16px;
+  border: 1px solid #f3d3b3;
+  border-left: 4px solid var(--orange);
+  border-radius: var(--radius-small);
+  background: #fff8f0;
+  color: var(--text);
+  font-weight: 550;
+}
+[data-page="backtest"] .performance-warning strong {
+  display: inline-block;
+  padding: 3px 12px;
+  border-radius: 999px;
+  background: #fff3e0;
+  color: #8a4b00;
+  font-size: 12px;
+  font-weight: 650;
+}
+[data-page="backtest"] .backtest-source { margin-top: 6px; color: var(--muted); font-size: 12px; }

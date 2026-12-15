@@ -13,6 +13,7 @@ const cases = {
   "#dashboard": { page: "dashboard" },
   "#companies": { page: "companies" },
   "#methodology": { page: "methodology" },
+  "#backtest": { page: "backtest" },
   "#investment": { page: "investment" },
   "#research": { page: "research" },
   "#company/DEMO_A": { page: "company", id: "DEMO_A" },
@@ -43,13 +44,15 @@ assert.equal(menuEntry(parseRoute("#company/DEMO_A")), "companies")
 assert.equal(menuEntry(parseRoute("#research/ASML.AS")), "research")
 assert.equal(menuEntry(parseRoute("#unknown")), null)
 assert.equal(pageTitle(parseRoute("")), "Dashboard")
+assert.equal(pageTitle(parseRoute("#backtest")), "Backtest")
+assert.equal(menuEntry(parseRoute("#backtest")), "backtest")
 
 // 2. Every menu link opens an existing page and highlights itself.
 const html = read("index.html")
 const nav = html.slice(html.indexOf("<nav"), html.indexOf("</nav>"))
 const links = [...nav.matchAll(/href="(#[^"]*)" data-view="([^"]+)"/g)].map(match => [match[1], match[2]])
 assert.deepEqual(links.map(([href]) => href),
-  ["#dashboard", "#companies", "#compare", "#methodology", "#investment", "#research"])
+  ["#dashboard", "#companies", "#compare", "#methodology", "#backtest", "#investment", "#research"])
 for (const [href, view] of links) {
   const route = parseRoute(href)
   assert.notEqual(route.page, "notFound", href)
@@ -66,6 +69,7 @@ const domains = {
   "analysis/compare": null,
   "analysis/analysis": ["company", "compare"],
   "methodology/methodology": ["methodology"],
+  "backtest/backtest": ["backtest"],
 }
 const router = read("router.ts")
 for (const [path, pages] of Object.entries(domains)) {
@@ -82,7 +86,8 @@ for (const [path, pages] of Object.entries(domains)) {
   }
 }
 for (const [module, css] of [["dashboard/dashboard", "dashboard"], ["research/companies", "research"],
-  ["analysis/company", "analysis"], ["analysis/compare", "analysis"], ["methodology/methodology", "methodology"]]) {
+  ["analysis/company", "analysis"], ["analysis/compare", "analysis"], ["methodology/methodology", "methodology"],
+  ["backtest/backtest", "backtest"]]) {
   assert.match(read(module + ".ts"), new RegExp(`import "\\./${css}\\.css"`), module)
 }
 
