@@ -5,8 +5,8 @@ Three UTF-8 CSV tables in the format of the [data contract](../../../docs/data-c
 | File | Entity | Content |
 | --- | --- | --- |
 | [companies.csv](companies.csv) | Company | SU.PA, PRY.MI and PWR |
-| [indicators.csv](indicators.csv) | Indicator | 45 observations for fiscal year 2025 |
-| [evidence.csv](evidence.csv) | Evidence | 40 evidence records: one per available observation, one for the not-applicable observation, plus one qualitative digitalMaturity record per issuer |
+| [indicators.csv](indicators.csv) | Indicator | 90 observations for fiscal year 2025, including 45 checklist answers |
+| [evidence.csv](evidence.csv) | Evidence | 71 evidence records: one per available observation, one for the not-applicable observation, plus one qualitative digitalMaturity record per issuer |
 
 This data is real and sourced. Do not mix it with the [fictional demo](../demo/README.md): a mixed set would have to be flagged as simulated.
 
@@ -17,7 +17,7 @@ This data is real and sourced. Do not mix it with the [fictional demo](../demo/R
 - `period` is `2025` for the fiscal year ended 31 December 2025.
 - Missing value: `value` empty, `availability` = `missing`, `evidence_ids` = `[]`. Never 0.
 - Not applicable: `value` empty, `availability` = `notApplicable`, with an evidence record that explains why the metric does not apply.
-- `value` is a number with a decimal point and no thousands separator. The only exception is `<10%` (an upper bound), with `unit` = `text`.
+- `value` is a number with a decimal point and no thousands separator. The exceptions have `unit` = `text`: `<10%` (an upper bound) and the checklist answers `yes` / `no`.
 - Amounts stay in the document's currency, in millions (`EUR million`, `USD million`), with no currency conversion.
 - `justification` starts with the value type, then gives the quote and the page, or the section for the 10-K:
   - `[reported]`: the value appears as such in the document.
@@ -62,6 +62,35 @@ The counting script is kept outside the repository, in `data/local/tools/count_a
 - `patent_count` (unit `count`, `[reported]`), PRY.MI only: 757 granted patents at the end of 2025, from the entity-specific KPI table (p. 242). The same table gives 5,488 patents and patent applications; that figure is quoted in the evidence but not used as the value.
 - `capex_to_revenue` (% of revenue, `[calculated]`), PWR only, as a replacement for `rd_to_revenue`: capital expenditures 609,154 / revenues 28,479,697 (USD thousand) × 100 = 2.1389, rounded to 2.14. Gross capital expenditures from the cash flow statement; proceeds from asset sales are not deducted. This measures investment intensity, not innovation spending, and is not comparable with the `rd_to_revenue` of SU.PA.
 
+## Checklists (resilience, innovation, digitalMaturity)
+
+One observation per question of the checklists in [methodology.md](../../../docs/methodology.md) (sections 4.3 to 4.6), with the indicator codes of the `indicators` sheet of `docs/scoring/DigitalLens donnees.xlsx` (`res_q1_no_client_10pct` … `dig_q5_in_strategy`).
+
+- `value` = `yes` or `no`, `unit` = `text`, with its own evidence record. When an existing figure answers the question (top_customer_share, revenue_by_region, us_revenue_share, rd_to_revenue, patent_count, digital_revenue_share), the evidence quotes the same source and names that indicator.
+- Without evidence, `value` is empty and `availability` = `missing`, never `no`. A `no` is only given when the document shows that the criterion is not met (SU.PA backlog below 1 year of revenue, PWR United States share of 93%).
+- Answers out of 5 (methodology: at least 4 are needed, otherwise the pillar is `missingEvidence`):
+
+| Issuer | resilience | innovation | digitalMaturity |
+| --- | --- | --- | --- |
+| SU.PA | 5 (4 yes, 1 no) | 4 (4 yes) | 4 (4 yes) |
+| PRY.MI | 3 (3 yes) | 4 (4 yes) | 4 (4 yes) |
+| PWR | 3 (2 yes, 1 no) | 3 (3 yes) | 0 |
+
+- Calculated answers:
+  - SU.PA `res_q2_no_region_50pct`: North America 15,438 / 40,152 = 38.4%.
+  - SU.PA `res_q4_backlog_1y`: backlog 25,362 / revenue 40,152 = 0.63 year, so `no`.
+  - PRY.MI `res_q2_no_region_50pct`: EMEA 9,376 / 19,650 = 47.7%, by location of the invoicing company.
+  - PWR `res_q4_backlog_1y`: total backlog 43,976,408 / revenues 28,479,697 (USD thousand) = 1.54 years. Backlog is non-GAAP and includes estimated MSA orders; the remaining performance obligations alone (23,763,014) would give 0.83, so the answer depends on the measure.
+- Answers that rest on a judgement:
+  - SU.PA `res_q1_no_client_10pct`: the URD says the largest customer “does not exceed 10%”.
+  - SU.PA `inn_q5_invest_future`: capitalized development costs and capex “to invest in its global supply chain and focus on innovation” (p. 23).
+  - PRY.MI `res_q1_no_client_10pct` (`[proxy]`): IFRS 8.34 requires disclosure of any customer ≥ 10% of revenue, and the segment note (pp. 412–414) discloses none. The answer rests on the absence of a required disclosure, not on an explicit statement.
+  - PRY.MI `dig_q3_automated_ops`: group ERP roll-out (p. 418) and smart factory/OEE models (p. 240).
+  - PRY.MI `dig_q4_sells_digital`: PRY-CAM remote monitoring technology (p. 51), not a published digital revenue share.
+  - PWR `inn_q4_patents_partners`: patented rights in intangible assets and the LUMA joint venture.
+  - PWR `inn_q2_new_products`: new service offerings (turnkey mechanical, plumbing and process solutions; civil solutions) added through the 2024–2025 acquisitions, not developed in-house.
+  - PWR `inn_q5_invest_future`: investment in transformer manufacturing and financed acquisitions (Dynamic Systems, about $1.26 billion in cash; $3,052 million paid for acquisitions in 2025).
+
 ## Source register
 
 | Issuer | Document | URL | Published | Collected | Publication rights |
@@ -78,6 +107,7 @@ The SU.PA and PRY.MI company records take `name`, `isin`, `sector` and `country`
   - `thematic_revenue_share` (83%) is a proxy: the Energy Management segment share, which also includes buildings and residential.
   - The 30% for Data Center & Networks (p. 12) is a share of orders, not revenue, and is not used.
   - `rd_to_revenue` is computed by the issuer on a cash basis (p. 23).
+  - `net_debt_to_ebitda` (1.64x) is calculated: net debt 13,721 (p. 23) / EBITDA 8,351 (EUR million). The URD publishes no EBITDA; it is operating income 6,699 (p. 494) + depreciation of property, plant and equipment 871 + amortization of intangible assets 781 (p. 496), impairment excluded. Net debt includes purchase commitments over non-controlling interests, as in the URD’s own net debt figure.
   - Regions are split by customer market.
 - PRY.MI:
   - `thematic_revenue_share` (91.8%) is calculated from the segment revenues on p. 13: (Transmission 3,262 + Power Grid 3,811 + Electrification 10,959) / 19,650.
@@ -100,12 +130,27 @@ These observations have an empty `value` and `availability` = `missing`, because
 | Issuer | Indicator | Metric | Reason |
 | --- | --- | --- | --- |
 | SU.PA | IND_SU_002 | roic | Not in the URD. |
-| SU.PA | IND_SU_004 | net_debt_to_ebitda | Neither the ratio nor EBITDA is in the URD. Net debt alone (€13,721 million, p. 23) is not enough. |
 | PRY.MI | IND_PRY_002 | roic | Only the 2024 ROCE (16%) and a 2028 target (p. 12). |
 | PRY.MI | IND_PRY_006 | rd_to_revenue | No group-level R&D figure. Not used, because each has a different scope: €35,955 thousand of R&D costs for the parent company Prysmian S.p.A. only (p. 519); €37.2 million of R&D within the EU taxonomy OpEx (p. 61); €59 million of capital expenditure for IT and R&D combined (p. 418). |
 | PRY.MI | IND_PRY_007 | top_customer_share | Not mentioned, not even as an upper bound. |
 | PRY.MI | IND_PRY_013 | digital_revenue_share | No software or digital share. The Digital Solutions segment sells telecom cables and equipment. |
 | PWR | IND_PWR_005 | roic | Not in the 10-K. |
 | PWR | IND_PWR_014 | digital_revenue_share | No share published. The “Technology, Manufacturing and Communications” customer category (13%) is a “directional” estimate, not digital revenue. |
+
+Checklist questions without evidence (`missing`):
+
+| Issuer | Metric | Reason |
+| --- | --- | --- |
+| SU.PA | inn_q3_new_product_sales | No share or amount of sales of new products. |
+| SU.PA | dig_q2_measured_gain | No measured gain. AI is used to digitalize quality data for more than 90% of product turnover (p. 169), but that is coverage, not a gain. |
+| PRY.MI | res_q3_multi_suppliers | The report seeks alternatives to single suppliers only “where possible” (p. 369), which does not rule out a single-source key component. |
+| PRY.MI | res_q4_backlog_1y | Only the Transmission backlog is published (about €15.1 billion, p. 345), not the group backlog. |
+| PRY.MI | inn_q1_rd_ge_4pct | No group-level R&D ratio (see rd_to_revenue). |
+| PRY.MI | dig_q2_measured_gain | Only a target: reduce sales management time by 10-15% via AI (p. 266). |
+| PWR | res_q3_multi_suppliers | The 10-K describes the risk “particularly in the event we rely on a single or small number of providers” (Item 1A) without saying whether it does. |
+| PWR | res_q5_commodity_hedge | No hedging described; Item 7A names only interest rate and currency risk. Some MSAs allow fuel price adjustments within a range, which is not enough to answer either way. |
+| PWR | inn_q1_rd_ge_4pct | No R&D reported (rd_to_revenue is notApplicable). |
+| PWR | inn_q3_new_product_sales | No sales of new products published. |
+| PWR | dig_q1_ai_production to dig_q5_in_strategy | Searched for technology, digital, software, data and automation. The 10-K describes no internal use of AI, no measured digital gain, no digital sales and no digital objective. Not enough: “fleet management software” among safety monitoring tools (Item 1, scale not given), “robotic arm techniques” for energized work and the installation of “smart grid” technologies for customers (construction services, not digital services). |
 
 `IND_PWR_006` (`rd_to_revenue`) is `notApplicable`, not missing: see the innovation pillar. The importer’s missing values report lists it separately, as “non applicable”.

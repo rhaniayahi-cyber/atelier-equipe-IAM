@@ -45,8 +45,13 @@ class ImportTests(unittest.TestCase):
         self.assertIsNone(pages["EV_PWR_001"])
         report = missing_report(data)
         self.assertIn("roic", report)
-        self.assertIn("innovation         1 manquante(s) sur 2 : rd_to_revenue\n", report)
-        self.assertIn("innovation         0 manquante(s) sur 2 : — | 1 non applicable(s) : rd_to_revenue", report)
+        pwr_innovation = report.split("PWR –")[1].split("innovation")[1].split("\n")[0]
+        missing_part, not_applicable_part = pwr_innovation.split(" | ")
+        self.assertNotIn("rd_to_revenue", missing_part)
+        self.assertEqual(not_applicable_part, "1 non applicable(s) : rd_to_revenue")
+        pry_innovation = report.split("PRY.MI –")[1].split("innovation")[1].split("\n")[0]
+        self.assertIn("rd_to_revenue", pry_innovation)
+        self.assertNotIn("non applicable", pry_innovation)
         with redirect_stdout(io.StringIO()) as out:
             self.assertEqual(main([]), 0)
         self.assertIn("simulated = false", out.getvalue())
