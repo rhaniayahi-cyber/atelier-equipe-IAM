@@ -1,4 +1,79 @@
 /* Dashboard page (tasks A1, A2).
    Every rule starts with [data-page="dashboard"] so it never applies to another page. */
 
-[data-page="dashboard"] .construction { border-color: var(--accent); }
+[data-page="dashboard"] .dashboard-metrics { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+[data-page="dashboard"] .dashboard-section { margin-bottom: 26px; }
+[data-page="dashboard"] .dashboard-section > h2 { margin-bottom: 12px; }
+[data-page="dashboard"] .panel.dashboard-section { margin-bottom: 0; }
+[data-page="dashboard"] .dashboard-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 24px;
+  margin-bottom: 26px;
+}
+
+/* Positions table: colours repeat the status text, never replace it. */
+[data-page="dashboard"] .out-of { margin-left: 2px; color: var(--muted); font-size: 11px; }
+[data-page="dashboard"] .status { white-space: nowrap; color: var(--status-pending); }
+[data-page="dashboard"] .status-evaluated { color: var(--status-evaluated); }
+[data-page="dashboard"] .status-suspended { color: var(--status-missing); }
+
+/* Allocation by pocket: one 0–100 % scale for every pocket, with a mark at the target. */
+[data-page="dashboard"] .sample-note { margin-bottom: 16px; color: var(--muted); font-size: 12px; }
+[data-page="dashboard"] .sample-note strong { color: var(--text); font-weight: 600; }
+[data-page="dashboard"] .pockets { display: grid; gap: 16px; margin: 0; padding: 0; list-style: none; }
+[data-page="dashboard"] .pocket-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 6px; }
+[data-page="dashboard"] .pocket-heading .number { color: var(--text); }
+[data-page="dashboard"] .pocket-track { position: relative; }
+[data-page="dashboard"] .pocket-track .meter { display: block; height: 8px; }
+[data-page="dashboard"] .pocket-target {
+  position: absolute;
+  top: -4px;
+  bottom: -4px;
+  width: 2px;
+  margin-left: -1px;
+  border-radius: 1px;
+  background: var(--text);
+}
+[data-page="dashboard"] .pocket-detail { margin-top: 6px; color: var(--muted); font-size: 12px; }
+[data-page="dashboard"] .pocket-legend { display: flex; align-items: center; gap: 6px; margin-top: 16px; color: var(--muted); font-size: 11px; }
+[data-page="dashboard"] .legend-bar { width: 18px; height: 6px; border-radius: 999px; background: linear-gradient(90deg, var(--navy), var(--violet)); }
+[data-page="dashboard"] .legend-target { width: 2px; height: 12px; margin-left: 10px; background: var(--text); }
+
+/* Alerts: a coloured edge plus the alert name in words. */
+[data-page="dashboard"] .alert-count {
+  display: inline-block;
+  min-width: 20px;
+  margin-left: 6px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--down) 16%, var(--surface));
+  color: var(--down);
+  font: 600 11px/18px var(--mono);
+  text-align: center;
+}
+[data-page="dashboard"] .alerts { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+[data-page="dashboard"] .alert {
+  display: grid;
+  gap: 2px;
+  padding: 10px 12px;
+  border: 1px solid var(--rule);
+  border-left: 3px solid var(--down);
+  border-radius: 8px;
+  font-size: 13px;
+}
+[data-page="dashboard"] .alert strong { color: var(--down); font-size: 12px; font-weight: 600; }
+[data-page="dashboard"] .alert-lowExposure { border-left-color: var(--violet); }
+[data-page="dashboard"] .alert-lowExposure strong { color: var(--accent); }
+[data-page="dashboard"] .alert .muted { font-size: 12px; }
+
+[data-page="dashboard"] .dashboard-source { color: var(--muted); font-size: 11px; }
+
+/* Same breakpoints as style.css. */
+@media (max-width: 880px) {
+  [data-page="dashboard"] .dashboard-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 640px) {
+  [data-page="dashboard"] .dashboard-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
