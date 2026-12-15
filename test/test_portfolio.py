@@ -157,13 +157,13 @@ class PortfolioTests(unittest.TestCase):
         self.assertEqual(self.data["scores"], direct["scores"])
         scores = {s["issuerId"]: s for s in self.data["scores"]}
         self.assertEqual(set(scores), {c["issuerId"] for c in self.data["companies"]})
-        self.assertEqual(Counter(s["status"] for s in scores.values()), {"evaluated": 176, "missingEvidence": 2})
+        self.assertEqual(Counter(s["status"] for s in scores.values()), {"evaluated": 177, "missingEvidence": 1})
         # Last collection date, never the current time: the build stays reproducible.
         self.assertEqual({s["evaluatedAt"] for s in scores.values()}, {"2026-12-15T00:00:00Z"})
         self.assertEqual(scores["SU.PA"]["globalScore"], 96.0)
         # A suspended score stays null, never 0.
-        for issuer in ("PRY.MI", "PWR"):
-            self.assertEqual((scores[issuer]["status"], scores[issuer]["globalScore"]), ("missingEvidence", None))
+        self.assertEqual((scores["PRY.MI"]["status"], scores["PRY.MI"]["globalScore"]), ("missingEvidence", None))
+        self.assertEqual((scores["PWR"]["status"], scores["PWR"]["globalScore"]), ("evaluated", 74.0))
         weights = load_public("pillar-weights.json")
         self.assertEqual({k: v["weightPct"] for k, v in scores["SU.PA"]["pillars"].items()}, weights)
 
@@ -171,9 +171,9 @@ class PortfolioTests(unittest.TestCase):
         # The engine's Finance proof read from universe.csv is flagged as a dataset value (contract rule 9).
         proofs = [e for e in self.data["evidence"] if e["evidenceId"].startswith("EV_UNIVERSE_")]
         self.assertEqual(len(proofs), 20)  # SU.PA, PRY.MI and the 18 simulated companies listed in universe.csv
-        # 90 + 71 real records, 3,500 + 3,500 simulated, and the 20 proofs added by the engine.
+        # 90 + 77 real records, 3,500 + 3,500 simulated, and the 20 proofs added by the engine.
         self.assertEqual(len(self.data["indicators"]), 90 + 3500)
-        self.assertEqual(len(self.data["evidence"]), 71 + 3500 + 20)
+        self.assertEqual(len(self.data["evidence"]), 77 + 3500 + 20)
         for proof in proofs:
             self.assertEqual(proof["sourceType"], "dataset")
             self.assertTrue(proof["justification"].startswith("[reported] operatingMarginPercent"))
