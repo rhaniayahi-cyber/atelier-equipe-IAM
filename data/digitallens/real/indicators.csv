@@ -2,7 +2,7 @@ indicator_id,issuer_id,pillar,metric,value,unit,period,evidence_ids,availability
 IND_SU_001,SU.PA,thematicExposure,thematic_revenue_share,83,% of revenue,2025,"[""EV_SU_001""]",available
 IND_SU_002,SU.PA,financialStrength,roic,,%,2025,[],missing
 IND_SU_003,SU.PA,financialStrength,operating_margin,18.7,% of revenue,2025,"[""EV_SU_002""]",available
-IND_SU_004,SU.PA,financialStrength,net_debt_to_ebitda,,x,2025,[],missing
+IND_SU_004,SU.PA,financialStrength,net_debt_to_ebitda,1.64,x,2025,"[""EV_SU_014""]",available
 IND_SU_005,SU.PA,financialStrength,free_cash_flow,4635,EUR million,2025,"[""EV_SU_003""]",available
 IND_SU_006,SU.PA,innovation,rd_to_revenue,5.9,% of revenue,2025,"[""EV_SU_004""]",available
 IND_SU_007,SU.PA,resilience,top_customer_share,<10%,text,2025,"[""EV_SU_005""]",available
@@ -13,6 +13,21 @@ IND_SU_011,SU.PA,resilience,revenue_by_region.rest_of_world,4901,EUR million,202
 IND_SU_012,SU.PA,digitalMaturity,ai_mention_count,233,count,2025,"[""EV_SU_010""]",available
 IND_SU_013,SU.PA,digitalMaturity,digital_revenue_share,8,% of revenue,2025,"[""EV_SU_011""]",available
 IND_SU_014,SU.PA,digitalMaturity,ai_mentions_per_10k_words,6.37,"count per 10,000 words",2025,"[""EV_SU_013""]",available
+IND_SU_015,SU.PA,resilience,res_q1_no_client_10pct,yes,text,2025,"[""EV_SU_015""]",available
+IND_SU_016,SU.PA,resilience,res_q2_no_region_50pct,yes,text,2025,"[""EV_SU_016""]",available
+IND_SU_017,SU.PA,resilience,res_q3_multi_suppliers,yes,text,2025,"[""EV_SU_017""]",available
+IND_SU_018,SU.PA,resilience,res_q4_backlog_1y,no,text,2025,"[""EV_SU_018""]",available
+IND_SU_019,SU.PA,resilience,res_q5_commodity_hedge,yes,text,2025,"[""EV_SU_019""]",available
+IND_SU_020,SU.PA,innovation,inn_q1_rd_ge_4pct,yes,text,2025,"[""EV_SU_020""]",available
+IND_SU_021,SU.PA,innovation,inn_q2_new_products,yes,text,2025,"[""EV_SU_021""]",available
+IND_SU_022,SU.PA,innovation,inn_q3_new_product_sales,,text,2025,[],missing
+IND_SU_023,SU.PA,innovation,inn_q4_patents_partners,yes,text,2025,"[""EV_SU_022""]",available
+IND_SU_024,SU.PA,innovation,inn_q5_invest_future,yes,text,2025,"[""EV_SU_023""]",available
+IND_SU_025,SU.PA,digitalMaturity,dig_q1_ai_production,yes,text,2025,"[""EV_SU_024""]",available
+IND_SU_026,SU.PA,digitalMaturity,dig_q2_measured_gain,,text,2025,[],missing
+IND_SU_027,SU.PA,digitalMaturity,dig_q3_automated_ops,yes,text,2025,"[""EV_SU_025""]",available
+IND_SU_028,SU.PA,digitalMaturity,dig_q4_sells_digital,yes,text,2025,"[""EV_SU_026""]",available
+IND_SU_029,SU.PA,digitalMaturity,dig_q5_in_strategy,yes,text,2025,"[""EV_SU_027""]",available
 IND_PRY_001,PRY.MI,thematicExposure,thematic_revenue_share,91.8,%,2025,"[""EV_PRY_001""]",available
 IND_PRY_002,PRY.MI,financialStrength,roic,,%,2025,[],missing
 IND_PRY_003,PRY.MI,financialStrength,operating_margin,12.2,% of revenue,2025,"[""EV_PRY_002""]",available
@@ -28,6 +43,21 @@ IND_PRY_012,PRY.MI,digitalMaturity,ai_mention_count,71,count,2025,"[""EV_PRY_009
 IND_PRY_013,PRY.MI,digitalMaturity,digital_revenue_share,,% of revenue,2025,[],missing
 IND_PRY_014,PRY.MI,digitalMaturity,ai_mentions_per_10k_words,2.93,"count per 10,000 words",2025,"[""EV_PRY_011""]",available
 IND_PRY_015,PRY.MI,innovation,patent_count,757,count,2025,"[""EV_PRY_012""]",available
+IND_PRY_016,PRY.MI,resilience,res_q1_no_client_10pct,,text,2025,[],missing
+IND_PRY_017,PRY.MI,resilience,res_q2_no_region_50pct,yes,text,2025,"[""EV_PRY_013""]",available
+IND_PRY_018,PRY.MI,resilience,res_q3_multi_suppliers,,text,2025,[],missing
+IND_PRY_019,PRY.MI,resilience,res_q4_backlog_1y,,text,2025,[],missing
+IND_PRY_020,PRY.MI,resilience,res_q5_commodity_hedge,yes,text,2025,"[""EV_PRY_014""]",available
+IND_PRY_021,PRY.MI,innovation,inn_q1_rd_ge_4pct,,text,2025,[],missing
+IND_PRY_022,PRY.MI,innovation,inn_q2_new_products,yes,text,2025,"[""EV_PRY_015""]",available
+IND_PRY_023,PRY.MI,innovation,inn_q3_new_product_sales,yes,text,2025,"[""EV_PRY_016""]",available
+IND_PRY_024,PRY.MI,innovation,inn_q4_patents_partners,yes,text,2025,"[""EV_PRY_017""]",available
+IND_PRY_025,PRY.MI,innovation,inn_q5_invest_future,yes,text,2025,"[""EV_PRY_018""]",available
+IND_PRY_026,PRY.MI,digitalMaturity,dig_q1_ai_production,yes,text,2025,"[""EV_PRY_019""]",available
+IND_PRY_027,PRY.MI,digitalMaturity,dig_q2_measured_gain,,text,2025,[],missing
+IND_PRY_028,PRY.MI,digitalMaturity,dig_q3_automated_ops,yes,text,2025,"[""EV_PRY_020""]",available
+IND_PRY_029,PRY.MI,digitalMaturity,dig_q4_sells_digital,yes,text,2025,"[""EV_PRY_021""]",available
+IND_PRY_030,PRY.MI,digitalMaturity,dig_q5_in_strategy,yes,text,2025,"[""EV_PRY_022""]",available
 IND_PWR_001,PWR,thematicExposure,thematic_revenue_share,80.8,% of revenue,2025,"[""EV_PWR_001""]",available
 IND_PWR_002,PWR,financialStrength,operating_margin,5.7,% of revenue,2025,"[""EV_PWR_002""]",available
 IND_PWR_003,PWR,financialStrength,free_cash_flow,1620.8,USD million,2025,"[""EV_PWR_003""]",available
@@ -44,3 +74,18 @@ IND_PWR_013,PWR,digitalMaturity,ai_mention_count,3,count,2025,"[""EV_PWR_011""]"
 IND_PWR_014,PWR,digitalMaturity,digital_revenue_share,,% of revenue,2025,[],missing
 IND_PWR_015,PWR,digitalMaturity,ai_mentions_per_10k_words,0.37,"count per 10,000 words",2025,"[""EV_PWR_013""]",available
 IND_PWR_016,PWR,innovation,capex_to_revenue,2.14,% of revenue,2025,"[""EV_PWR_015""]",available
+IND_PWR_017,PWR,resilience,res_q1_no_client_10pct,yes,text,2025,"[""EV_PWR_016""]",available
+IND_PWR_018,PWR,resilience,res_q2_no_region_50pct,no,text,2025,"[""EV_PWR_017""]",available
+IND_PWR_019,PWR,resilience,res_q3_multi_suppliers,,text,2025,[],missing
+IND_PWR_020,PWR,resilience,res_q4_backlog_1y,yes,text,2025,"[""EV_PWR_018""]",available
+IND_PWR_021,PWR,resilience,res_q5_commodity_hedge,,text,2025,[],missing
+IND_PWR_022,PWR,innovation,inn_q1_rd_ge_4pct,,text,2025,[],missing
+IND_PWR_023,PWR,innovation,inn_q2_new_products,,text,2025,[],missing
+IND_PWR_024,PWR,innovation,inn_q3_new_product_sales,,text,2025,[],missing
+IND_PWR_025,PWR,innovation,inn_q4_patents_partners,yes,text,2025,"[""EV_PWR_019""]",available
+IND_PWR_026,PWR,innovation,inn_q5_invest_future,yes,text,2025,"[""EV_PWR_020""]",available
+IND_PWR_027,PWR,digitalMaturity,dig_q1_ai_production,,text,2025,[],missing
+IND_PWR_028,PWR,digitalMaturity,dig_q2_measured_gain,,text,2025,[],missing
+IND_PWR_029,PWR,digitalMaturity,dig_q3_automated_ops,,text,2025,[],missing
+IND_PWR_030,PWR,digitalMaturity,dig_q4_sells_digital,,text,2025,[],missing
+IND_PWR_031,PWR,digitalMaturity,dig_q5_in_strategy,,text,2025,[],missing
