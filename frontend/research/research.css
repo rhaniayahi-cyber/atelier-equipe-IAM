@@ -2,5 +2,11 @@
    Every rule starts with [data-page="companies"] so it never applies to another page,
    including the kit Research page. */
 
-[data-page="companies"] .company-list { display: grid; gap: 6px; margin: 16px 0 0; padding: 0; list-style: none; }
-[data-page="companies"] .company-list .ticker { display: inline; margin-left: 6px; }
+[data-page="companies"] .result-count { margin: 0 0 8px; color: var(--muted); font-size: 12px; }
+[data-page="companies"] tbody th { max-width: 46ch; }
+[data-page="companies"] .out-of { margin-left: 2px; color: var(--muted); font-size: 11px; }
+[data-page="companies"] .status { white-space: nowrap; color: var(--status-pending); }
+[data-page="companies"] .status-evaluated { color: var(--status-evaluated); }
+[data-page="companies"] .status-suspended { color: var(--status-missing); }
+[data-page="companies"] .gaps { display: block; color: var(--status-missing); font-size: 11px; white-space: normal; }
+[data-page="companies"] .empty { color: var(--text); text-align: center; }
