@@ -31,7 +31,7 @@ export const dataCheck = (text: string) =>
   `<p class="data-check"><span aria-hidden="true">✓</span> Data check: ${escape(text)}</p>`
 
 export function renderError(content: HTMLElement, error: unknown, retry: () => void) {
-  content.innerHTML = '<h1>Data unavailable</h1><p role="alert"></p><button type="button">Retry</button>'
+  content.innerHTML = '<h1>Data unavailable</h1><p role="alert"></p><button type="button" class="primary">Retry</button>'
   content.querySelector("p")!.textContent = error instanceof Error ? error.message : String(error)
   content.querySelector("button")!.addEventListener("click", retry)
 }
