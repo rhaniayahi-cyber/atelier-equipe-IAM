@@ -54,7 +54,12 @@ Deux indicateurs disponibles dans `universe.csv`, pondérés 50/50 :
 | Marge opérationnelle (%) | < 5 | 5-8 | 8-12 | 12-16 | ≥ 16 |
 | Dette nette / EBITDA (×) | ≥ 4 | 3-4 | 2-3 | 1-2 | < 1 ou négative |
 
-Étoiles du pilier = moyenne des deux notes, arrondie à l'entier le plus proche (4,5 → 5).
+Étoiles du pilier = moyenne des deux notes, arrondie au demi supérieur (4,5 → 5).
+Attention : `round()` de Python arrondit 4,5 à 4 (arrondi bancaire) ; le moteur doit arrondir au demi supérieur.
+
+Entreprise absente de `universe.csv` (par exemple Quanta Services) : la marge opérationnelle et la dette nette / EBITDA
+sont calculées à partir du rapport annuel (10-K), avec le document, la page et le calcul enregistrés comme preuve.
+Marge = résultat opérationnel ÷ CA ; dette nette = dettes financières − trésorerie ; EBITDA = résultat opérationnel + amortissements.
 Une dette nette négative (trésorerie nette) vaut 5 étoiles. Un EBITDA négatif ou nul vaut 1 étoile pour la dette.
 Extension possible : ROIC et free cash flow / CA si l'équipe les collecte.
 
@@ -62,9 +67,11 @@ Extension possible : ROIC et free cash flow / CA si l'équipe les collecte.
 
 Chaque question reçoit `oui`, `non` ou reste sans réponse si aucune preuve n'est trouvée
 (une absence d'information n'est jamais un « non »).
+Dans les données (`data/digitallens/real/`), les réponses s'écrivent `yes` / `no` ; une réponse dont
+`availability` vaut `missing` ou `notApplicable` est une question sans réponse et ne compte pas.
 
 - Étoiles = arrondi(5 × nombre de oui ÷ nombre de réponses), minimum 1
-- Au moins 4 réponses sur 5 sont nécessaires ; sinon le pilier passe en `missingEvidence`
+- Au moins 4 réponses sur 5 sont nécessaires ; sinon le pilier passe en `missingEvidence` et le score global est vide
 
 ### 4.4 Résilience (`resilience`)
 
@@ -88,6 +95,10 @@ La dette et la marge ne sont pas réutilisées ici : elles sont déjà comptées
 | 4 | Brevets ou partenariats | Au moins un élément documenté |
 | 5 | Investissement d'avenir | Nouvelles capacités ou technologies annoncées et financées |
 
+Question 1 : si la R&D est manquante (Prysmian) ou sans objet (Quanta Services, entreprise de construction),
+la question reste sans réponse. Le ratio capex / CA n'est pas un substitut, car il ne mesure pas la même chose.
+Le pilier reste noté s'il conserve au moins 4 réponses.
+
 ### 4.6 Maturité digitale et IA (`digitalMaturity`)
 
 | # | Question | « Oui » si… |
@@ -101,10 +112,19 @@ La dette et la marge ne sont pas réutilisées ici : elles sont déjà comptées
 ## 5. Preuves manquantes (conforme au data-contract)
 
 - Si une preuve obligatoire manque (part du CA thématique, marge, dette nette / EBITDA),
-  le pilier passe en `missingEvidence` : étoiles, contribution et score global valent `null`.
+  le pilier passe en `missingEvidence`.
+- Un pilier à checklist avec moins de 4 réponses passe aussi en `missingEvidence`.
+- Dès qu'un pilier est en `missingEvidence`, ses étoiles, sa contribution et le score global valent `null`
+  (affiché « Preuve manquante »). Une information manquante n'est jamais remplacée par 0.
 - Priorité du statut global : `missingEvidence`, puis `pending`, puis `evaluated`.
 - Une valeur indisponible est une cellule vide, jamais 0.
 - Convention de couverture (à confirmer) : preuves disponibles ÷ preuves attendues.
+
+### 5.1 Indicateurs informatifs
+
+Certains indicateurs collectés n'entrent pas dans le score : `roic`, `capex_to_revenue`, `patent_count`,
+`ai_mention_count`, `ai_mentions_per_10k_words`. Ils s'affichent sur la fiche pour éclairer l'analyste
+et pourront alimenter l'agent News.
 
 ## 6. Interprétation
 
@@ -133,11 +153,13 @@ Ordre des notes : exposition, digital, innovation, finance, résilience.
 | Poids dont la somme ≠ 100 | — | calcul refusé |
 | Note hors de 1 à 5 | — | calcul refusé |
 
-Données de démonstration (Satellite, en partie synthétiques, voir `docs/scoring/DigitalLens donnees.xlsx`) :
+Données de démonstration (Satellite, en partie synthétiques, voir `docs/scoring/DigitalLens donnees.xlsx`).
+L'exposition de Schneider (83 %) est la valeur réelle relevée par Émilie ; les réponses réelles de `data/digitallens/real/`
+remplacent ces données de démonstration dans l'application.
 
 | Entreprise | Expo | Digital | Innov. | Finance | Rés. | Score |
 |---|---|---|---|---|---|---|
-| Schneider Electric | 4 | 5 | 4 | 5 | 4 | 86 |
+| Schneider Electric | 5 | 5 | 4 | 5 | 4 | 93 |
 | Prysmian | 4 | 2 | 4 | 3 | 3 | 67 |
 | Siemens Energy | 3 | 4 | 3 | 4 | 5 | 74 |
 
@@ -147,9 +169,9 @@ Les trois autres poids restent à 15.
 
 | Scénario | A | B | C | Schneider | Prysmian | Siemens Energy |
 |---|---|---|---|---|---|---|
-| Référence (expo 35, rés. 20) | 80 | 80 | 73 | 86 | 67 | 74 |
-| Expo 40, rés. 15 | 82 | 80 | 72 | 86 | 68 | 72 |
-| Expo 30, rés. 25 | 78 | 80 | 74 | 86 | 66 | 76 |
+| Référence (expo 35, rés. 20) | 80 | 80 | 73 | 93 | 67 | 74 |
+| Expo 40, rés. 15 | 82 | 80 | 72 | 94 | 68 | 72 |
+| Expo 30, rés. 25 | 78 | 80 | 74 | 92 | 66 | 76 |
 
 Sur les entreprises fictives, B passe devant A quand la résilience pèse plus : le classement dépend des poids,
 qui doivent donc être justifiés. Sur les trois entreprises de démonstration, l'ordre reste stable.
@@ -157,5 +179,6 @@ qui doivent donc être justifiés. Sur les trois entreprises de démonstration, 
 ## 9. Limites
 
 - Seuils financiers uniques pour un secteur industriel ; les gestionnaires de réseau régulés demanderaient des seuils propres.
+- Seuil de R&D unique (4 %) : un seuil par secteur serait plus juste (un câblier investit naturellement moins qu'un fabricant d'équipements).
 - Checklists binaires : elles gagnent en reproductibilité ce qu'elles perdent en nuance.
 - Une partie des données de démonstration est synthétique (autorisé par l'enseignant) et signalée comme telle.
