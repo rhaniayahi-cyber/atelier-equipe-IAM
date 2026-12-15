@@ -38,7 +38,7 @@
 }
 [data-page="dashboard"] .pocket-detail { margin-top: 6px; color: var(--muted); font-size: 12px; }
 [data-page="dashboard"] .pocket-legend { display: flex; align-items: center; gap: 6px; margin-top: 16px; color: var(--muted); font-size: 11px; }
-[data-page="dashboard"] .legend-bar { width: 18px; height: 6px; border-radius: 999px; background: linear-gradient(90deg, var(--violet), var(--mint)); }
+[data-page="dashboard"] .legend-bar { width: 18px; height: 6px; border-radius: 999px; background: linear-gradient(90deg, var(--navy), var(--violet)); }
 [data-page="dashboard"] .legend-target { width: 2px; height: 12px; margin-left: 10px; background: var(--text); }
 
 /* Alerts: a coloured edge plus the alert name in words. */
