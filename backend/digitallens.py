@@ -19,6 +19,10 @@ FILES = {
     "digitallens-macro.json": ROOT / "data/digitallens/macro/ecb-rates.json",
     # Score IA, facteur IA et rendement attendu, calculés par backend/ai_profile.py avec ce modèle.
     "digitallens-ai.json": ROOT / "config/ai-model.json",
+    # Agent News : actualités enregistrées par backend/news.py (jamais téléchargées ici).
+    "digitallens-news.json": ROOT / "data/digitallens/news/news.json",
+    # Journal des agents : dernier rapport de chaque agent (backend/agents.py).
+    "digitallens-agents.json": ROOT / "data/digitallens/agents",
 }
 
 
@@ -151,6 +155,12 @@ def load_public(name):
         if name == "digitallens-macro.json":
             from .macro import load_macro  # import tardif, comme portfolio
             return load_macro(FILES[name])
+        if name == "digitallens-news.json":
+            from .news import load_news
+            return load_news(FILES[name])
+        if name == "digitallens-agents.json":
+            from .agents import load_journal
+            return load_journal(FILES[name])
         if name == "digitallens-ai.json":
             from .ai_profile import build_ai
             from .macro import load_macro

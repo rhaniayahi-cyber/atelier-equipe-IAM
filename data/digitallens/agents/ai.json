@@ -1,0 +1,19 @@
+{
+  "agentId": "ai",
+  "name": "AI agent",
+  "mode": "simulation",
+  "ranAt": "2026-12-16T10:59:40Z",
+  "status": "ok",
+  "sources": [
+    "data/backtest/positions_2026-11.csv (read only)",
+    "data/research/universe.csv",
+    "Deterministic generator (backend/simulate_companies.py)"
+  ],
+  "results": 175,
+  "resultLabel": "175 simulated companies · 3,500 observations · 3,500 evidence records",
+  "feeds": [
+    "AI score",
+    "DigitalLens pillars (scoring engine)"
+  ],
+  "message": "Every value is marked simulated. The 3 real companies are collected by hand by an analyst (data/digitallens/real) and are never replaced."
+}

@@ -192,3 +192,37 @@ export type AiSnapshot = {
   riskFree: MacroRate | null
   profiles: AiProfile[]
 }
+
+// News agent and agents journal (docs/agents.md). Files separate from the snapshot.
+export type NewsFeed = "rss" | "universe"
+export type NewsSource = { feed: NewsFeed, name: string, url: string }
+// Title, date, source and link only: never the text of the article.
+export type NewsItem = {
+  issuerId: string
+  title: string
+  publishedAt: string
+  source: string
+  url: string
+  feed: NewsFeed
+}
+export type NewsSnapshot = {
+  retrievedAt: string | null
+  sources: NewsSource[]
+  items: NewsItem[]
+  simulated: boolean
+}
+
+export type AgentId = "macro" | "ai" | "news"
+export type AgentReport = {
+  agentId: AgentId
+  name: string
+  mode: "live" | "simulation"
+  ranAt: string
+  status: "ok" | "failed"
+  sources: string[]
+  results: number
+  resultLabel: string
+  feeds: string[]
+  message: string
+}
+export type AgentJournal = { reports: AgentReport[] }

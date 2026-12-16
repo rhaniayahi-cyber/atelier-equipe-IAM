@@ -96,4 +96,7 @@ Agent Macro et profils IA ([ai-and-return.md](ai-and-return.md)) :
 - `api/digitallens-macro.json` : taux de la BCE (€STR et facilité de dépôt) enregistrés par `python3 -m backend.macro --update` dans `data/digitallens/macro/ecb-rates.json`. Le serveur et le build lisent ce fichier, sans appeler la BCE ; sans fichier, la liste des taux est vide (« ECB rate unavailable »).
 - `api/digitallens-ai.json` : score IA, facteur IA (simulé) et rendement attendu de chaque entreprise, calculés par `backend/ai_profile.py` avec `config/ai-model.json`.
 
+- `api/digitallens-news.json` : actualités enregistrées par `python3 -m backend.news --update` (Google News RSS pour les 3 entreprises collectées, dernière actualité de `universe.csv` pour les autres) ; titres, dates, sources et liens seulement.
+- `api/digitallens-agents.json` : dernier rapport de chaque agent, pour la page « AI Agents » ([agents.md](agents.md)).
+
 Une entreprise peut détenir deux positions dans deux poches (STMicroelectronics). Les pages qui affichent ce portefeuille portent la mention « Model portfolio from the backtest of a fictitious fund ». Aucun score DigitalLens ne remonte vers le backtest.

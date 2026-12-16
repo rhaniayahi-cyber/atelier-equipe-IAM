@@ -107,7 +107,19 @@ def update(path=MACRO, base=BASE, timeout=TIMEOUT, now=None):
     return data
 
 
-def main(argv=None):
+def report(status, results, label, message):
+    """Rapport pour le journal des agents (backend/agents.py) ; il ne change pas les taux enregistrés."""
+    from .agents import now_utc
+
+    return {"agentId": "macro", "name": "Macro agent", "mode": "live", "ranAt": now_utc(), "status": status,
+            "sources": [SOURCE, *(series_url(key) for key in SERIES)], "results": results, "resultLabel": label,
+            "feeds": ["Expected return (risk-free rate)", "ECB rate banner (Dashboard)"], "message": message}
+
+
+def main(argv=None, agents=None):
+    from .agents import AGENTS, record_run
+
+    agents = agents or AGENTS
     parser = argparse.ArgumentParser(description="Agent Macro : taux de la BCE")
     parser.add_argument("--update", action="store_true", help="télécharger les taux (Internet nécessaire)")
     args = parser.parse_args(argv)
@@ -120,11 +132,15 @@ def main(argv=None):
     except MacroError as exc:
         kept = load_macro(MACRO)
         when = kept["retrievedAt"] or "aucun fichier"
-        print(f"Taux BCE non mis à jour : {exc}. Le fichier précédent est conservé ({when}).", file=sys.stderr)
+        message = f"Taux BCE non mis à jour : {exc}. Le fichier précédent est conservé ({when})."
+        record_run(report("failed", 0, "No update", message), agents)
+        print(message, file=sys.stderr)
         return 1
+    label = " · ".join(f"{rate['name']} {rate['valuePct']}% ({rate['observedOn']})" for rate in data["rates"])
+    record_run(report("ok", len(data["rates"]), label, "Saved with source and date; the site reads the saved file."), agents)
     for rate in data["rates"]:
         print(f"{rate['name']} : {rate['valuePct']} % au {rate['observedOn']}")
-    print(f"Enregistré dans {MACRO.relative_to(ROOT)} (source : {SOURCE}).")
+    print(f"Enregistré dans {MACRO.relative_to(ROOT) if MACRO.is_relative_to(ROOT) else MACRO} (source : {SOURCE}).")
     return 0
 
 

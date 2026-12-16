@@ -250,6 +250,16 @@ p { overflow-wrap: anywhere; }
 .macro-stale, .macro-unavailable strong {
   padding: 1px 8px; border-radius: 999px; background: #fdecea; color: var(--down); font-size: 12px; font-weight: 650;  /* 5.9:1 */
 }
+/* Short mention of the agent behind a figure ("by Macro agent · ECB", "by News agent"). */
+.agent-mention { color: var(--accent); font-size: 12px; font-weight: 600; }
+h2 .agent-mention { margin-left: 6px; vertical-align: 2px; }
+/* Headlines of the News agent (frontend/shared/news.ts): clickable title, then source and date. */
+.news-list { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.news-item { display: grid; gap: 2px; padding-top: 10px; border-top: 1px solid var(--rule); }
+.news-item:first-child { padding-top: 0; border-top: 0; }
+.news-title { font-weight: 600; color: var(--accent); }
+.news-meta { color: var(--text); font-size: 12px; }
+
 /* "sim" after a value that rests on simulated data; "partial" after an AI score with missing components. */
 .origin-marker {
   margin-left: 5px; padding: 0 6px; border-radius: 999px; background: #fff3e0; color: #8a4b00;                     /* 6.2:1 */

@@ -1,8 +1,9 @@
 import "./dashboard.css"
 import { date, escape, quantity } from "../format.ts"
 import { companyHref } from "../routes.ts"
-import { aiFactorText, aiScoreText, expectedReturnText, macroBanner, quadrantDetails, quadrantLabels, returnRangeText } from "../shared/ai.ts"
-import { loadAi, loadDigitalLens, loadMacro } from "../shared/api.ts"
+import { aiFactorText, aiScoreSource, aiScoreText, expectedReturnText, macroBanner, quadrantDetails, quadrantLabels, returnRangeText } from "../shared/ai.ts"
+import { getLatestNews, loadAi, loadDigitalLens, loadMacro } from "../shared/api.ts"
+import { newsListHtml } from "../shared/news.ts"
 import type { AiModel } from "../shared/types.ts"
 import { heading, simulatedDataBadge, simulationBanner } from "../shared/ui.ts"
 import { connectTable } from "../view.ts"
@@ -65,7 +66,7 @@ function positionRow(row: PositionRow) {
       <td>${row.profile ? escape(row.profile) : "—"}</td>
       <td><span class="status status-${row.status}">${escape(statusLabels[row.status])}</span></td>
       <td class="number">${quantity(row.coveragePct, "%")}</td>
-      <td class="number">${aiScoreText(row.ai)}</td>
+      <td class="number" title="${escape(aiScoreSource(row.ai))}">${aiScoreText(row.ai)}</td>
       <td class="number">${aiFactorText(row.ai)}</td>
       <td class="number" title="${escape(returnRangeText(row.ai))}">${expectedReturnText(row.ai)}</td>
     </tr>`
@@ -175,12 +176,23 @@ function quadrantPanel(table: QuadrantTable, model: AiModel) {
     </section>`
 }
 
+// "Latest news" of the real companies, saved by the News agent (titles, sources and dates only).
+const newsPanel = (list: string) => `
+  <section class="panel dashboard-section" aria-labelledby="news-title">
+    <h2 id="news-title">Latest news <span class="agent-mention">by News agent</span></h2>
+    <p class="sample-note">The 3 most recent headlines on the companies collected by the analyst. Links open the publisher's page.</p>
+    ${list}
+  </section>`
+
 export async function renderDashboard(content: HTMLElement) {
   const lens = await loadDigitalLens()
   // The Macro and AI files never block the page: without them, the banner says so and the columns show "—".
-  const [macro, ai] = await Promise.all([
+  // Real companies: collected by the analyst, without simulated evidence. Their latest news come from the News agent.
+  const real = lens.getCompanies().filter((c) => !lens.hasSimulatedData(c.issuerId)).map((c) => c.issuerId)
+  const [macro, ai, news] = await Promise.all([
     loadMacro().catch(() => null),
     lens.simulated ? Promise.resolve(null) : loadAi().catch(() => null),
+    lens.simulated ? Promise.resolve(null) : getLatestNews(real, 3).catch(() => null),
   ])
   const rows = buildPositionRows(lens, ai ?? undefined)
   const summary = summarize(rows)
@@ -196,6 +208,7 @@ export async function renderDashboard(content: HTMLElement) {
       ${alertsPanel(buildAlerts(byWeight(rows)))}
     </div>
     ${ai ? quadrantPanel(quadrantTable(rows), ai.model) : ""}
+    ${news ? newsPanel(newsListHtml(news, (id) => lens.getCompany(id)?.name)) : ""}
     <p class="dashboard-source">Source: ${lens.simulated ? "api/digitallens.json (fictional demo)"
       : "api/digitallens-portfolio.json (positions of the backtest at 30 Nov 2026, read only)"} · weights and coverage in % ·
       scores out of 100 from the DigitalLens scoring engine, read as provided (not recalculated on this page)${lens.simulated ? ""

@@ -219,6 +219,53 @@ class AiSnapshot(TypedDict):
     profiles: list[AiProfile]
 
 
+# Agent News et journal des agents (docs/agents.md). Fichiers séparés du snapshot.
+NewsFeed = Literal["rss", "universe"]
+AgentId = Literal["macro", "ai", "news"]
+AgentMode = Literal["live", "simulation"]
+RunStatus = Literal["ok", "failed"]
+
+
+class NewsSource(TypedDict):
+    feed: NewsFeed
+    name: str
+    url: str
+
+
+class NewsItem(TypedDict):
+    """Titre, date, source et lien seulement : jamais le texte de l'article."""
+    issuerId: str
+    title: str
+    publishedAt: str
+    source: str
+    url: str
+    feed: NewsFeed
+
+
+class NewsSnapshot(TypedDict):
+    retrievedAt: Optional[str]
+    sources: list[NewsSource]
+    items: list[NewsItem]
+    simulated: bool
+
+
+class AgentReport(TypedDict):
+    """Rapport d'une exécution d'agent : écrit par l'agent lui-même, dans data/digitallens/agents/."""
+    agentId: AgentId
+    name: str
+    mode: AgentMode
+    ranAt: str
+    status: RunStatus
+    sources: list[str]
+    results: int
+    resultLabel: str
+    feeds: list[str]
+    message: str
+
+
+class AgentJournal(TypedDict):
+    reports: list[AgentReport]
+
 def evidence_origin(evidence: Evidence) -> EvidenceOrigin:
     """Origine d'une preuve : simulée, valeur d'un jeu de données, ou document réel de l'entreprise."""
     if evidence["sourceType"] == SIMULATED_SOURCE:

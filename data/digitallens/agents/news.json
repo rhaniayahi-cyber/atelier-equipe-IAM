@@ -1,0 +1,17 @@
+{
+  "agentId": "news",
+  "name": "News agent",
+  "mode": "live",
+  "ranAt": "2026-12-16T10:59:35Z",
+  "status": "ok",
+  "sources": [
+    "Google News RSS (public search feed)",
+    "data/research/universe.csv (Financial Modeling Prep, latest news)"
+  ],
+  "results": 35,
+  "resultLabel": "15 RSS headlines for 3 companies · 20 from universe.csv",
+  "feeds": [
+    "News monitoring (Dashboard, company sheet)"
+  ],
+  "message": "Titles, dates, sources and links only, never article text."
+}

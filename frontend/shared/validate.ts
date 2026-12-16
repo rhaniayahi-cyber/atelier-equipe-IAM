@@ -1,5 +1,5 @@
 import type {
-  AiSnapshot, DigitalLensSnapshot, Evidence, EvidenceOrigin, MacroRate, MacroSnapshot, Pillar, PillarWeights,
+  AgentJournal, AiSnapshot, NewsSnapshot, DigitalLensSnapshot, Evidence, EvidenceOrigin, MacroRate, MacroSnapshot, Pillar, PillarWeights,
 } from "./types.ts"
 
 const pillars: Pillar[] = ["thematicExposure", "digitalMaturity", "innovation", "financialStrength", "resilience"]
@@ -193,6 +193,36 @@ export function validateAi(value: unknown): AiSnapshot {
       && (p.expectedReturnPct === null) === (p.expectedReturnOrigin === null) && origins.includes(p.expectedReturnOrigin)
       && Number.isInteger(p.aiScoreComponents) && typeof p.aiScorePartial === "boolean"
       && Array.isArray(p.returnScenarios) && quadrants.includes(p.quadrant), "profil IA " + p.issuerId)
+  }
+  return data
+}
+
+const instant = (x: unknown) => typeof x === "string" && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/.test(x)
+const webLink = (x: unknown) => typeof x === "string" && /^https?:\/\//.test(x)
+
+// News saved by the News agent (backend/news.py): title, date, source and link only.
+export function validateNews(value: unknown): NewsSnapshot {
+  const data = value as NewsSnapshot
+  check(data?.simulated === false && Array.isArray(data.sources) && Array.isArray(data.items)
+    && (data.items.length === 0 || instant(data.retrievedAt)), "actualités")
+  for (const item of data.items) {
+    check(text(item.issuerId) && text(item.title) && text(item.source) && webLink(item.url)
+      && instant(item.publishedAt) && ["rss", "universe"].includes(item.feed)
+      && Object.keys(item).length === 6, "actualité " + item.issuerId)
+  }
+  return data
+}
+
+// Last report of each agent (backend/agents.py).
+export function validateJournal(value: unknown): AgentJournal {
+  const data = value as AgentJournal
+  check(Array.isArray(data?.reports), "journal des agents")
+  index(data.reports, r => r.agentId, "journal des agents")
+  for (const r of data.reports) {
+    check(["macro", "ai", "news"].includes(r.agentId) && text(r.name) && ["live", "simulation"].includes(r.mode)
+      && instant(r.ranAt) && ["ok", "failed"].includes(r.status) && Array.isArray(r.sources)
+      && Number.isInteger(r.results) && r.results >= 0 && Array.isArray(r.feeds) && typeof r.message === "string"
+      && (r.status === "ok" || r.results === 0), "rapport d'agent " + r.agentId)
   }
   return data
 }
