@@ -153,16 +153,20 @@ class PortfolioTests(unittest.TestCase):
     def test_scores_come_from_the_scoring_engine(self):
         # backend/scoring.py, unchanged, on the real and simulated data: same result as calling it directly.
         documented = merge_simulated(load_real(), load_real(SIMULATED))
-        direct = score_snapshot({**documented, "scores": []}, evaluated_at="2026-12-15T00:00:00Z")
+        # evaluatedAt follows the most recent collection date of the whole data set (collectedOn of the evidence),
+        # not the time of the build: 2026-12-16 since EV_PRY_024, for every company.
+        direct = score_snapshot({**documented, "scores": []}, evaluated_at="2026-12-16T00:00:00Z")
         self.assertEqual(self.data["scores"], direct["scores"])
         scores = {s["issuerId"]: s for s in self.data["scores"]}
         self.assertEqual(set(scores), {c["issuerId"] for c in self.data["companies"]})
-        self.assertEqual(Counter(s["status"] for s in scores.values()), {"evaluated": 177, "missingEvidence": 1})
-        # Last collection date, never the current time: the build stays reproducible.
-        self.assertEqual({s["evaluatedAt"] for s in scores.values()}, {"2026-12-15T00:00:00Z"})
+        self.assertEqual(Counter(s["status"] for s in scores.values()), {"evaluated": 178})
+        # Last collection date of the data set, never the current time: the build stays reproducible.
+        latest = max(e["collectedOn"] for e in documented["evidence"])
+        self.assertEqual(latest, "2026-12-16")
+        self.assertEqual({s["evaluatedAt"] for s in scores.values()}, {"2026-12-16T00:00:00Z"})
         self.assertEqual(scores["SU.PA"]["globalScore"], 96.0)
-        # A suspended score stays null, never 0.
-        self.assertEqual((scores["PRY.MI"]["status"], scores["PRY.MI"]["globalScore"]), ("missingEvidence", None))
+        # Prysmian is evaluated since its resilience Q3 answer (EV_PRY_024).
+        self.assertEqual((scores["PRY.MI"]["status"], scores["PRY.MI"]["globalScore"]), ("evaluated", 94.0))
         self.assertEqual((scores["PWR"]["status"], scores["PWR"]["globalScore"]), ("evaluated", 74.0))
         weights = load_public("pillar-weights.json")
         self.assertEqual({k: v["weightPct"] for k, v in scores["SU.PA"]["pillars"].items()}, weights)
@@ -171,9 +175,9 @@ class PortfolioTests(unittest.TestCase):
         # The engine's Finance proof read from universe.csv is flagged as a dataset value (contract rule 9).
         proofs = [e for e in self.data["evidence"] if e["evidenceId"].startswith("EV_UNIVERSE_")]
         self.assertEqual(len(proofs), 20)  # SU.PA, PRY.MI and the 18 simulated companies listed in universe.csv
-        # 90 + 77 real records, 3,500 + 3,500 simulated, and the 20 proofs added by the engine.
+        # 90 + 78 real records, 3,500 + 3,500 simulated, and the 20 proofs added by the engine (3,598 evidence).
         self.assertEqual(len(self.data["indicators"]), 90 + 3500)
-        self.assertEqual(len(self.data["evidence"]), 77 + 3500 + 20)
+        self.assertEqual(len(self.data["evidence"]), 78 + 3500 + 20)
         for proof in proofs:
             self.assertEqual(proof["sourceType"], "dataset")
             self.assertTrue(proof["justification"].startswith("[reported] operatingMarginPercent"))
