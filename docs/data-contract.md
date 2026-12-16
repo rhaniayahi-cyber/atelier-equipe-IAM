@@ -41,6 +41,7 @@ Toutes les clés sont obligatoires. Le signe `?` dans les tableaux autorise **nu
 - **EvidenceOrigin** — `real`, `dataset`, `simulated` (lu dans Evidence.sourceType, règle 9)
 - **DataOrigin** — `real`, `simulated` (profils IA)
 - **Quadrant** — `opportunity`, `pricedIn`, `bubbleRisk`, `outsideTheme`
+- **NewsFeed** — `rss`, `universe`
 - **Availability** — `available`, `missing`, `notApplicable`
 - **EvaluationStatus** — `evaluated`, `missingEvidence`, `pending`
 
@@ -229,6 +230,23 @@ Fichiers séparés du snapshot, décrits dans [ai-and-return.md](ai-and-return.m
 | expectedReturnOrigin | DataOrigin? | `simulated` dès qu’une composante l’est. |
 | returnScenarios | ReturnScenario[] | premiumPct (float, %) et expectedReturnPct (float?, %) pour chaque variante de prime. |
 | quadrant | Quadrant? | `opportunity`, `pricedIn`, `bubbleRisk`, `outsideTheme` ; null si score ou facteur manquant. |
+
+## Agent News et journal des agents
+
+Fichiers séparés du snapshot, décrits dans [agents.md](agents.md).
+
+**NewsSnapshot** (`api/digitallens-news.json`, écrit par `backend/news.py`) — retrievedAt (str?, instant UTC de la récupération), sources (NewsSource[] : feed, name, url), items (NewsItem[]), simulated (bool, toujours false).
+
+| Champ de NewsItem | Type | Sens |
+|---|---|---|
+| issuerId | str | Référence à Company. |
+| title | str | Titre de l’annonce, au plus 300 caractères. Jamais le texte de l’article. |
+| publishedAt | str | Instant UTC de publication. |
+| source | str | Éditeur de l’annonce. |
+| url | str | Lien HTTP(S) vers l’annonce. |
+| feed | NewsFeed | `rss` (Google News) ou `universe` (universe.csv). |
+
+**AgentJournal** (`api/digitallens-agents.json`) — reports (AgentReport[], un par agent). AgentReport : agentId (`macro`, `ai`, `news`), name, mode (`live`, `simulation`), ranAt (instant UTC), status (`ok`, `failed` ; un échec n’a aucun résultat), sources (str[]), results (int ≥ 0), resultLabel, feeds (str[], au moins un usage), message.
 
 ## Règles à vérifier à l’import et à l’évaluation
 

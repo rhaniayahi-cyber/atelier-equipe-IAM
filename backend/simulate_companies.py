@@ -188,13 +188,31 @@ def write(path, columns, rows):
         writer.writerows(rows)
 
 
-def main():
+def report(companies, indicators, evidence):
+    """Rapport de l'agent IA en mode simulation, pour le journal des agents. Il ne change pas les CSV."""
+    from .agents import now_utc
+
+    return {"agentId": "ai", "name": "AI agent", "mode": "simulation", "ranAt": now_utc(), "status": "ok",
+            "sources": ["data/backtest/positions_2026-11.csv (read only)", "data/research/universe.csv",
+                        "Deterministic generator (backend/simulate_companies.py)"],
+            "results": len(companies),
+            "resultLabel": f"{len(companies)} simulated companies · {len(indicators):,} observations · "
+                           f"{len(evidence):,} evidence records",
+            "feeds": ["AI score", "DigitalLens pillars (scoring engine)"],
+            "message": "Every value is marked simulated. The 3 real companies are collected by hand by an analyst "
+                       "(data/digitallens/real) and are never replaced."}
+
+
+def main(agents=None):
+    from .agents import AGENTS, record_run
+
     companies, indicators, evidence = build()
     write(OUTPUT / "companies.csv", COMPANY_COLUMNS, companies)
     write(OUTPUT / "indicators.csv", INDICATOR_COLUMNS, indicators)
     write(OUTPUT / "evidence.csv", EVIDENCE_COLUMNS, evidence)
+    record_run(report(companies, indicators, evidence), agents or AGENTS)
     print(f"{len(companies)} entreprises simulées, {len(indicators)} observations, {len(evidence)} preuves "
-          f"dans {OUTPUT.relative_to(ROOT)}")
+          f"dans {OUTPUT.relative_to(ROOT) if OUTPUT.is_relative_to(ROOT) else OUTPUT}")
 
 
 if __name__ == "__main__":

@@ -1,5 +1,7 @@
-import type { AiProfile, DigitalLensSnapshot, PillarWeights } from "./types.ts"
-import { originOf, validateAi, validateDemo, validateMacro, validatePortfolio, validateWeights } from "./validate.ts"
+import type { AiProfile, DigitalLensSnapshot, NewsItem, PillarWeights } from "./types.ts"
+import {
+  originOf, validateAi, validateDemo, validateJournal, validateMacro, validateNews, validatePortfolio, validateWeights,
+} from "./validate.ts"
 
 // portfolio: the real IAM portfolio (default on the site). demo: the 4 fictional companies. override: demo revision.
 type Source = "portfolio" | "demo" | "override"
@@ -101,6 +103,30 @@ export async function loadAi() {
     getProfiles: () => data.profiles,
     getAiProfile: (id: string): AiProfile | null => byId.get(id) ?? null,
   }
+}
+
+// Actualités enregistrées par l'agent News (backend/news.py) : le site lit le fichier, sans appeler les flux.
+export function loadNews() {
+  return read("digitallens-news.json", async response => validateNews(await response.json()))
+}
+
+const newest = (a: NewsItem, b: NewsItem) => b.publishedAt.localeCompare(a.publishedAt)
+
+// Actualités d'une entreprise, la plus récente d'abord (flux RSS puis universe.csv, triés par date).
+// Fonction commune : le Dashboard l'utilise, la fiche entreprise peut l'utiliser telle quelle.
+export async function getNews(issuerId: string): Promise<NewsItem[]> {
+  return (await loadNews()).items.filter(item => item.issuerId === issuerId).sort(newest)
+}
+
+// Les n actualités les plus récentes parmi plusieurs entreprises.
+export async function getLatestNews(issuerIds: string[], count: number): Promise<NewsItem[]> {
+  const wanted = new Set(issuerIds)
+  return (await loadNews()).items.filter(item => wanted.has(item.issuerId)).sort(newest).slice(0, count)
+}
+
+// Dernier rapport de chaque agent (backend/agents.py), pour la page « AI Agents ».
+export function loadAgents() {
+  return read("digitallens-agents.json", async response => validateJournal(await response.json()))
 }
 
 // Résultats validés du backtest, en lecture seule (liste fixée dans backend/backtest.py).

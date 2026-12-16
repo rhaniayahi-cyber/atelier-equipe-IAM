@@ -37,6 +37,10 @@ export function aiScoreText(profile: AiProfile | null) {
   return `${quantity(profile.aiScore)}<span class="out-of">/100</span>${partial}${originMarker(profile.aiScoreOrigin)}`
 }
 
+// Who produced the evidence behind an AI score: the AI agent (simulation) or the analyst (annual report).
+export const aiScoreSource = (profile: AiProfile | null) => !profile || profile.aiScoreOrigin === null ? ""
+  : profile.aiScoreOrigin === "simulated" ? "AI agent (simulation)" : "Analyst (annual report)"
+
 export const aiFactorText = (profile: AiProfile | null) => !profile || profile.aiFactor === null ? "—"
   : `${quantity(profile.aiFactor)}${originMarker(profile.aiFactorOrigin)}`
 
@@ -76,6 +80,6 @@ export function macroBanner(macro: MacroSnapshot | null, today = new Date()) {
       ${rateItem(riskFree, "risk-free rate")}
       ${others.map(r => rateItem(r, "")).join("")}
       ${status === "stale" ? '<span class="macro-stale">Stale</span>' : ""}
-      <span class="muted macro-source">Source: ${escape(macro.source)} · retrieved ${escape(date(macro.retrievedAt))}</span>
+      <span class="muted macro-source"><span class="agent-mention">by Macro agent · ECB</span> · Source: ${escape(macro.source)} · retrieved ${escape(date(macro.retrievedAt))}</span>
     </p>`
 }

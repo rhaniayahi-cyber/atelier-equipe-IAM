@@ -1,0 +1,308 @@
+{
+  "retrievedAt": "2026-12-16T10:59:34Z",
+  "sources": [
+    {
+      "feed": "rss",
+      "name": "Google News RSS (public search feed)",
+      "url": "https://news.google.com/rss/search?q=%22Schneider%20Electric%22&hl=en-US&gl=US&ceid=US:en"
+    },
+    {
+      "feed": "rss",
+      "name": "Google News RSS (public search feed)",
+      "url": "https://news.google.com/rss/search?q=%22Prysmian%22&hl=en-US&gl=US&ceid=US:en"
+    },
+    {
+      "feed": "rss",
+      "name": "Google News RSS (public search feed)",
+      "url": "https://news.google.com/rss/search?q=%22Quanta%20Services%22&hl=en-US&gl=US&ceid=US:en"
+    },
+    {
+      "feed": "universe",
+      "name": "data/research/universe.csv (Financial Modeling Prep, latest news)",
+      "url": "data/research/universe.csv"
+    }
+  ],
+  "items": [
+    {
+      "issuerId": "SU.PA",
+      "title": "Schneider Electric marks major progress in meeting US standards",
+      "publishedAt": "2026-12-16T09:27:34Z",
+      "source": "China Daily",
+      "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE1hQ2dIbWYyVmFpckVndVo0dGpmd0RLNTNXUWhIWmtad3l5aTRyM05GMHFJRGpWaFJCSjFOV01JNGRveDEweEJpQTZFMU1vR1M1UmttdXY3MGtNU2R3anlJeFVqS1B2Ql80aDBaQWtZaWFrdUZadzQzOFhZc04yZw?oc=5",
+      "feed": "rss"
+    },
+    {
+      "issuerId": "SU.PA",
+      "title": "Schneider Electric SE (OTCMKTS:SBGSY) Stock Short Interest Jumps 75.9%",
+      "publishedAt": "2026-12-16T07:24:29Z",
+      "source": "MarketBeat",
+      "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPb2REcjBiUHUtbXM0SmdmbUkzNG9xZGVDaGt6d2VtSFZ5empZaEg0M1BQLWo4M2VOQTVRcl9fNTJlaWtUcFhMVlRuZHJJNzVRbkJOQ1dFY25LakpCZHg1UENLMWY2ektNNlNxZjI2WE9VTkhPd0hfdHFwWV9jYUE2SS1FUWRHSS1XWmRYREZLaTlmRVh3ZzhOcE1ZZXk4UFJwSFBTdnVGZXJIREU0WGZQTXBueUV5ZmFBX01ILVFvUWpWcVp5dWxZ?oc=5",
+      "feed": "rss"
+    },
+    {
+      "issuerId": "SU.PA",
+      "title": "Inside Sense: Schneider Electric’s Groundbreaking Sustainable Building",
+      "publishedAt": "2026-12-16T06:06:32Z",
+      "source": "Construction Outlook",
+      "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNQUZKNnI4NGZHNVpfZExURmRVWFM5VHBIZTR3OGlCcVFSVGtZaXZmRkUzeXBuSlBWdnJMYXhmQk5iSGViV3dyTDNYOHlaOGpHSXdpeTFPcDhVRTR3TDRiMzJvUGVFaWhuTFZuelQ2NnphZHFZbFNEZjZsbkFGSzNhVnRXU2hIbTFERnhqNnJTbDdEN0Q5RE11M3RoQkV0aDNmN3ZFOTlxd3RPVnJ5VmFMMkxxQjBhMk9WS00xVGRjS25kUTYzLVE?oc=5",
+      "feed": "rss"
+    },
+    {
+      "issuerId": "SU.PA",
+      "title": "Schneider Electric: How to Avoid Costly Delays After the Christmas Shutdown",
+      "publishedAt": "2026-12-16T05:04:57Z",
+      "source": "Process and Control Today",
+      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNM2pZcXMyLU1heW9kMjZ0cDl3c0dRVEVxSkQ0N3FKTG8wMV9fWjVVdjZWVlJ5bS1ER3BGbXNqdzlIeDJZRGt4d1hkVHhQQVlCWkppR2JYVmlVdjBNTnpBY3IyNUd3NmJ6ZUVyWHY2VGhTZ0QxdFB1cHhVcjBBWERzQmQwUERXUC1rVG5SRkxlQURaMGVWLVgtM2R5MF9IX185eUxtZw?oc=5",
+      "feed": "rss"
+    },
+    {
+      "issuerId": "SU.PA",
+      "title": "Schneider Electric And Georgia Tech Partner On Energy Research As U.S. Power Demand Climbs",
+      "publishedAt": "2026-12-15T19:11:48Z",
+      "source": "Pulse 2.0",
+      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxORFV4MjRmVEVzV2QtTWdSQ1pLOWFTZ09YUlk5a2d4d1dXY2RpakxlZ3dwMmxhbWYxTW53M2RNS1llSkkwdy1SWGV6X2FySHJESXVnalhBb2xpWXJHUkxQVjBoZkZ2dE9jdG41NXRxV2dwbFVIUnhXZHpzdUtta01fT0dFVGZlZ1oxYzBSTkM4Sno1bWVvRDRadlRGV0dlQmtoNkhhclRlcFU1NW5aQkE?oc=5",
+      "feed": "rss"
+    },
+    {
+      "issuerId": "PRY.MI",
+      "title": "Will Ribbon Fiber Growth Change Prysmian's (BIT:PRY) Narrative",
+      "publishedAt": "2026-12-15T22:10:12Z",
+      "source": "Simply Wall St",
+      "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxQQTcxbDdxamZYX1QxRnJLRG4xV1lHamJiVUc1LXJwN3k0Mmc4TW1Xcml5UFNFZ0htaWF3c1JlXzRONXJYLVhxYzFTVDRwSU1SeTJJZDltODhjSEhaa2pEMWNSLXc2ZkFyYlAxc0pVWEZKZmRjVHhBdzZZNGNRajRIR1R0d0xHa1B0YkR1aW5qNkxNNm5UZXZqQnhOTlRvUm5vVGVsY29nNlM2ejBfZ2ttVExJblB0WFJ1VnpMbEo1QU1Nc3l2TEptd0ZkS2lTUdIB0wFBVV95cUxQNnpzN2wyRDItMHNISkI5SGJjQ1RpOFk3djZ3SjN2ZUphc3ZxZVd3VUd1VEVCN202Q3dwdmdINnNiSnpDeXFBTEZTTmhVN3dDenpuV2Ntc2R6VDFpRzI2MkozeXA2ZnMyeDJZWXM4R2VlMUx5UEJmRlMxazEtVU9ITnNFTFZwR2xITWJFeUxtUDJ4ZlNMZzNmZHhZZXFyMnZsWVp0cGJzS0NLbWF5UmI4V3Q5NGotdTBpQWVBS1lZZV93S2NTd1F6RUFfLTExekpqTG1r?oc=5",
+      "feed": "rss"
+    },
+    {
+      "issuerId": "PRY.MI",
+      "title": "IPTO Signs Agreement with Hellenic Cables and Prysmian for Aegean Submarine Cable Projects",
+      "publishedAt": "2026-12-15T18:06:24Z",
+      "source": "Ocean News & Technology",
+      "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQV2txYWpYRTZYTE1oU1o2ZFRwS2psZ0MwWjV5ZnFnZjBKWlVVa01vSjZxZVZCN1JQdDlEV3dFUkVHYlhPelZDd1pyUW1Db01GMXUzdnpiRlk0QzFLY01Da25uRU9mVUhXNXVSQ3ZkbGpCaU8zLWpSa2NWOWlMTktfZjRwY0YwbmFLbGNCcUYxNEV2SE5DMldrWVZyTERtcko3V2daajFRaXRpSW5HVDZDb1A1aDk4R2xHZmFEbFQtVks4R2tIRzBGNUxzRQ?oc=5",
+      "feed": "rss"
+    },
+    {
+      "issuerId": "PRY.MI",
+      "title": "Top 20 Stories of 2026: #10",
+      "publishedAt": "2026-12-15T17:45:49Z",
+      "source": "the Electrical Distributor magazine",
+      "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE5BYzl5X0ZsT0wzbjQwOFRWS3AtRUhQTl9QbG10dUJ6WG93VmpoRFhuOGM2azBvYzRGMGUzUGVuOE9KRmU3ck1mTTVSaUo0NG9SaUlxVXN0U20?oc=5",
+      "feed": "rss"
+    },
+    {
+      "issuerId": "PRY.MI",
+      "title": "Barclays cuts Prysmian stock rating to Equalweight, slashes price target",
+      "publishedAt": "2026-12-15T06:47:12Z",
+      "source": "Investing.com",
+      "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOSVRacldPa3pfbDY3azN0a1ZsNXAxeGNWMVlYeHlPVDdzb2FLLWJNcUcyREdKaUg1TFJMZjByZDR5UG5hR1dQbG1KSElnZllOcEtwenlERTNNM0RBQXBGSV9UMmhRbXNLM3FabmctbjQ1VFJGWGhEeTNEc3J0QkFCbVFkU0RMajNYU0JEc1UwMUFNcmxEMlNtY04tSmpQU0RxVVNyb0lYc0t0TEpKczVFSUp6RjVJX0dlRTRyNTJzUFAzNlRaNks3ZGpVcw?oc=5",
+      "feed": "rss"
+    },
+    {
+      "issuerId": "PRY.MI",
+      "title": "SG -3x Prysmian Daily Short ETP - EUR - Chart Real-time | ETF | PRY3S | XS2425312647",
+      "publishedAt": "2026-12-14T20:38:34Z",
+      "source": "www.marketscreener.com",
+      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxOR2x5djlHTHdYQUdWNzB3YjJjc3pjOUs0WlozMXo3OUZfUFd3Q0hIZF9uQTc0SXI5TUdzWlVtQW9GVURDQzd6ZkxZams4OUZfcFktNUZhZjN1TExaTGtBendkaldjSDE0aUlZODZsOElpaTB3QkpmSDdxZXlQQjJzTDNCZ1lTamRYRl96bEJKM0N6ODhsbjZfXy1xZjM2dw?oc=5",
+      "feed": "rss"
+    },
+    {
+      "issuerId": "PWR",
+      "title": "The Bet Behind Quanta Services' Rally",
+      "publishedAt": "2026-12-15T22:10:39Z",
+      "source": "Simply Wall St",
+      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOR1NKb2hNN2JhX3ZJLWRWQWdWcUNoOGZkV0Z1MENyeU5lTDJiRFZwZ09JYmtmeWE3RHh1QWowek55Rnk2ZENZb1J4UnhSOHpvZmhqWGZweTR2RFpKSFhzVDJRVGxxYUZxZ2dXbmU5U0paNG9XVjh5QzlNaWxLbFhyUDlOQ1Qyam5kbnR3TkQ0ank0NEJwZUJNMDUwX09JY2hxWGJmbzBpem1HUll0TGNtOFBR0gG3AUFVX3lxTFBUV2JUYXh5QU9PNVZsc0ZQUS10aXF5aHZfTVJyNEJaOGVnNGEtaVh5dGtvcFk4TVFSN3BNODJjQzNkbGlpeVU4RUZmVmZ4cmVlTFE3LXBHNTRuWnNSSVVpV1dtZEVtQWJkQTV3d3NMX3VXTkZlWUxRck85TC1QZFc5ZUtLZ0s1bFdzTDlEenhvR01la3I0d1dEQnAzclFfaEhSZjdKemJQY2xjM0Z3a01PUndQZ3FuRQ?oc=5",
+      "feed": "rss"
+    },
+    {
+      "issuerId": "PWR",
+      "title": "Quanta Services Inc. stock outperforms competitors despite losses on the day",
+      "publishedAt": "2026-12-15T21:41:00Z",
+      "source": "MarketWatch",
+      "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxOc0J2U1VCSHJrb0NuemdTZngxTG9GQ051eVpiMFVwdTgxLVZ0VmVFdVhvZzZlMUJnTFF1U3pDR05DOXE2MjVwaTdFUFJhcGhoX3lrcFV2UTAwYWdPM29zcjVjWDlxeUNobi1ZaElWakF2cWQ5X0ZRZ3hhcGFRaXBid1ZHTGlQSVVWUGcxMVRGNnRPMm9sUDhpeHJwXy10U0FpRTllYjl0amVTYmUwamhjSFlOTXlVb3prRXJPUjR2T0VUcVVVampYUXg5YlMyXzg4?oc=5",
+      "feed": "rss"
+    },
+    {
+      "issuerId": "PWR",
+      "title": "Quanta Services Is Up 39% in 2026, and the Build-Out Runs “Well Past 2030,” Says Its CEO. Time to Buy?",
+      "publishedAt": "2026-12-15T21:33:45Z",
+      "source": "TIKR.com",
+      "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNT19oWVVCMEllTVVXb1hJUEJYNU5PS2tLckRfM3Z5ams5QU1CV181WlNKRWJkQWJzcGR0MVFoMk9CbUV4MTJpbVVtOUJ0Q1d0VGE5Q1NyT2tSYTNKaHU5cnZQM2dfaHlWRHA2ZTZneVJHeVB0U1EzT3JRLVhUZEk0WWN6cWIzX2N1eHFGQnVWMUlPam9qUUlJYW5BQlBrbVFMN0YzY0ZTRXZlTlI0enpxeklHVWVuTm43MDNwbENB?oc=5",
+      "feed": "rss"
+    },
+    {
+      "issuerId": "PWR",
+      "title": "Will Quanta's Underground Segment Reach Double-Digit Margins in 2027?",
+      "publishedAt": "2026-12-15T14:54:00Z",
+      "source": "TradingView",
+      "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOLXo3ejdzcFhFNWwtNkdMajBsbHpLTHlKV1RKbVRuU0VaOXh5VjY5blRKLTBEQ0FVUTNxTWJ5bm12ZjFEUGlzbDNza0hKVnJ1VzkyX1YxZFlKNk9tRE9hakIyeUZoWmlpLXNKMmhpcVZGV2IzRmJoTlI1ZlozUkRMWkhPQzczT0FMZEl4UmRwNERkSjZwb05JS0p5Mm9uanpWR2lnYU9mNDJoRktMcmJIMm9GeFZIZkxVSnVwd0lBeGJIdw?oc=5",
+      "feed": "rss"
+    },
+    {
+      "issuerId": "PWR",
+      "title": "Quanta Services (NYSE:PWR) Clears Every Growth and Improving Fundamentals Threshold",
+      "publishedAt": "2026-12-15T09:51:28Z",
+      "source": "ChartMill",
+      "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOcVJ5R2lLdkw1U2VBeFRJZFhOblJsZWtCbDlCWkIxUzV2aUhyUkpyVnlEdnFkWUROUUJkeURuYVpGSHItUDR6RmFweERyQ1hWNlIwMFNYN2lmZ1R4N1gzeGRsWmRGSEdzaW1hMnVPZk9FYTZUWGk1N0hIdGhWSXNGZEZGN3VGU3B0QWhMUUJMSnAwWjZYWUlpUXJVS0h4QmpkZEZYUERkU0RadXJnSHRnb2ZaaEpjTlY2VGtSbld6NFc4NnpkVl80UV83OA?oc=5",
+      "feed": "rss"
+    },
+    {
+      "issuerId": "ASM.AS",
+      "title": "ASM share buyback update November 30 – December 4, 2026",
+      "publishedAt": "2026-12-07T16:45:00Z",
+      "source": "GlobeNewsWire",
+      "url": "https://www.globenewswire.com/news-release/2026/12/07/3416701/0/en/asm-share-buyback-update-november-30-december-4-2026.html",
+      "feed": "universe"
+    },
+    {
+      "issuerId": "ASML.AS",
+      "title": "ASML (ASML) Registers a Bigger Fall Than the Market: Important Facts to Note",
+      "publishedAt": "2026-12-10T23:51:11Z",
+      "source": "Zacks Investment Research",
+      "url": "https://www.zacks.com/stock/news/3044267/asml-asml-registers-a-bigger-fall-than-the-market-important-facts-to-note?cid=CS-STOCKNEWSAPI-FT-fundamental_analysis|yseop_template_6v1-3044267",
+      "feed": "universe"
+    },
+    {
+      "issuerId": "BESI.AS",
+      "title": "BE Semiconductor Industries (OTCMKTS:BESIY) Sets New 52-Week Low – Here’s What Happened",
+      "publishedAt": "2026-11-27T07:40:49Z",
+      "source": "Defense World",
+      "url": "https://www.defenseworld.net/2026/11/27/be-semiconductor-industries-otcmktsbesiy-sets-new-52-week-low-heres-what-happened.html",
+      "feed": "universe"
+    },
+    {
+      "issuerId": "EDP.LS",
+      "title": "EDP, S.A. (EDPFY) Q3 2026 Earnings Call Transcript",
+      "publishedAt": "2026-11-06T13:54:34Z",
+      "source": "Seeking Alpha",
+      "url": "https://seekingalpha.com/article/4963922-edp-s-a-edpfy-q3-2026-earnings-call-transcript",
+      "feed": "universe"
+    },
+    {
+      "issuerId": "ELI.BR",
+      "title": "Elia Group SA/NV (ELIAF) Q4 2025 Earnings Call Transcript",
+      "publishedAt": "2026-03-05T22:05:56Z",
+      "source": "Seeking Alpha",
+      "url": "https://seekingalpha.com/article/4878818-elia-group-sa-nv-eliaf-q4-2025-earnings-call-transcript",
+      "feed": "universe"
+    },
+    {
+      "issuerId": "ENEL.MI",
+      "title": "Brazil renews Enel's power concession in Rio for 30 years",
+      "publishedAt": "2026-12-08T23:54:35Z",
+      "source": "Reuters",
+      "url": "https://www.reuters.com/business/energy/brazil-renews-enels-power-concession-rio-30-years-2026-12-08/",
+      "feed": "universe"
+    },
+    {
+      "issuerId": "ENGI.PA",
+      "title": "France's Engie chief rejects nationalisation call by presidential hopeful Melenchon",
+      "publishedAt": "2026-11-18T11:16:10Z",
+      "source": "Reuters",
+      "url": "https://www.reuters.com/business/retail-consumer/frances-engie-chief-rejects-nationalisation-call-by-presidential-hopeful-2026-11-18/",
+      "feed": "universe"
+    },
+    {
+      "issuerId": "EOAN.DE",
+      "title": "E.ON: Regulatory Progress Is Welcome, But Valuation Remains Demanding",
+      "publishedAt": "2026-11-19T10:51:44Z",
+      "source": "Seeking Alpha",
+      "url": "https://seekingalpha.com/article/4970027-eon-stock-regulatory-progress-welcome-but-valuation-remains-demanding",
+      "feed": "universe"
+    },
+    {
+      "issuerId": "IBE.MC",
+      "title": "Iberdrola: A Winner In The Rotation Out Of AI And Tech",
+      "publishedAt": "2026-12-09T13:04:40Z",
+      "source": "Seeking Alpha",
+      "url": "https://seekingalpha.com/article/4976224-iberdrola-a-winner-in-the-rotation-out-of-ai-and-tech",
+      "feed": "universe"
+    },
+    {
+      "issuerId": "IFX.DE",
+      "title": "Infineon: Strong Buy As The Best Of The AI Boom Is Yet To Come",
+      "publishedAt": "2026-11-16T06:35:31Z",
+      "source": "Seeking Alpha",
+      "url": "https://seekingalpha.com/article/4968472-infineon-strong-buy-as-the-best-of-the-ai-boom-is-yet-to-come",
+      "feed": "universe"
+    },
+    {
+      "issuerId": "LR.PA",
+      "title": "Legrand SA (LGRDY) Q3 2026 Earnings Call Transcript",
+      "publishedAt": "2026-11-05T11:54:33Z",
+      "source": "Seeking Alpha",
+      "url": "https://seekingalpha.com/article/4962861-legrand-sa-lgrdy-q3-2026-earnings-call-transcript",
+      "feed": "universe"
+    },
+    {
+      "issuerId": "NOKIA.HE",
+      "title": "Arista Networks vs Nokia: Which AI Networking Stock Is Better for Retirees?",
+      "publishedAt": "2026-12-11T13:48:45Z",
+      "source": "24/7 Wall Street",
+      "url": "https://247wallst.com/investing/2026/12/11/arista-networks-vs-nokia-which-ai-networking-stock-is-better-for-retirees/",
+      "feed": "universe"
+    },
+    {
+      "issuerId": "PRY.MI",
+      "title": "Prysmian: Another Earnings Upgrade Makes The Sell-Off Hard To Ignore",
+      "publishedAt": "2026-11-29T04:07:32Z",
+      "source": "Seeking Alpha",
+      "url": "https://seekingalpha.com/article/4972809-prysmian-stock-another-earnings-upgrade-makes-sell-off-hard-to-ignore",
+      "feed": "universe"
+    },
+    {
+      "issuerId": "RED.MC",
+      "title": "Redeia Corporacion (OTCMKTS:RDEIY) Shares Gap Up – Should You Buy?",
+      "publishedAt": "2026-11-27T08:00:58Z",
+      "source": "Defense World",
+      "url": "https://www.defenseworld.net/2026/11/27/redeia-corporacion-otcmktsrdeiy-shares-gap-up-should-you-buy.html",
+      "feed": "universe"
+    },
+    {
+      "issuerId": "SAP.DE",
+      "title": "SAP SE (SAP) Stock Down 4.0% -- Now Undervalued? GF Score: 93/100",
+      "publishedAt": "2026-12-10T22:15:00Z",
+      "source": "GuruFocus",
+      "url": "https://www.gurufocus.com/news/9251254/sap-se-sap-stock-down-40-now-undervalued-gf-score-93100",
+      "feed": "universe"
+    },
+    {
+      "issuerId": "SIE.DE",
+      "title": "Siemens Aktiengesellschaft (SIEGY) Q4 2026 Earnings Call Transcript",
+      "publishedAt": "2026-11-12T13:29:02Z",
+      "source": "Seeking Alpha",
+      "url": "https://seekingalpha.com/article/4966910-siemens-aktiengesellschaft-siegy-q4-2026-earnings-call-transcript",
+      "feed": "universe"
+    },
+    {
+      "issuerId": "STMPA.PA",
+      "title": "Lumentum and Applied Optoelectronics Rise 6% as STMicroelectronics Buys a Photonics Startup; Coherent Climbs 5%",
+      "publishedAt": "2026-12-03T17:49:58Z",
+      "source": "24/7 Wall Street",
+      "url": "https://247wallst.com/investing/2026/12/03/lumentum-and-applied-optoelectronics-rise-6-as-stmicroelectronics-buys-a-photonics-startup-coherent-climbs-5/",
+      "feed": "universe"
+    },
+    {
+      "issuerId": "SU.PA",
+      "title": "CPG manufacturers can turn compliance obligation into competitive strength, Schneider Electric global study finds",
+      "publishedAt": "2026-12-07T08:00:00Z",
+      "source": "GlobeNewsWire",
+      "url": "https://www.globenewswire.com/news-release/2026/12/07/3416050/0/en/cpg-manufacturers-can-turn-compliance-obligation-into-competitive-strength-schneider-electric-global-study-finds.html",
+      "feed": "universe"
+    },
+    {
+      "issuerId": "TRN.MI",
+      "title": "Terna S.p.A. (TEZNY) Q3 2026 Earnings Call Transcript",
+      "publishedAt": "2026-11-12T18:29:27Z",
+      "source": "Seeking Alpha",
+      "url": "https://seekingalpha.com/article/4967182-terna-s-p-a-tezny-q3-2026-earnings-call-transcript",
+      "feed": "universe"
+    },
+    {
+      "issuerId": "VER.VI",
+      "title": "Verbund Ag (OTCMKTS:OEZVY) Given Consensus Rating of “Strong Sell” by Analysts",
+      "publishedAt": "2026-03-21T05:12:52Z",
+      "source": "Defense World",
+      "url": "https://www.defenseworld.net/2026/03/21/verbund-ag-otcmktsoezvy-given-consensus-rating-of-strong-sell-by-analysts.html",
+      "feed": "universe"
+    }
+  ],
+  "simulated": false
+}
