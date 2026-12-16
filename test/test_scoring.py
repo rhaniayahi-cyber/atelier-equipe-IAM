@@ -104,7 +104,8 @@ class RealDataTests(unittest.TestCase):
         expected = {
             "SU.PA": ((5, 5, 5, 5, 4), 96, "evaluated", 88.89),
             "PRY.MI": ((5, 5, 5, 3, None), None, "missingEvidence", 77.78),
-            "PWR": ((5, None, None, 3, None), None, "missingEvidence", 50),
+            # 4 réponses sur 5 en digital (0 oui → 1 ★), innovation (4 oui → 5 ★) et résilience (2 oui → 3 ★).
+            "PWR": ((5, 1, 5, 3, 3), 74, "evaluated", 83.33),
         }
         actual = {issuer: (tuple(row["effectiveStars"] for row in score["pillars"].values()),
                            score["globalScore"], score["status"], score["coveragePct"])
@@ -163,10 +164,13 @@ class RealDataTests(unittest.TestCase):
         self.assertIsNone(self.scores(universe=universe)["SU.PA"]["globalScore"])
 
     def test_innovation_question_1_uses_research_only(self):
-        # Le capex de Quanta (2,14 %) passé à 50 % ne répond pas à la question.
+        # Quanta : rd_to_revenue est notApplicable, inn_q1 reste sans réponse (methodology 4.5),
+        # et le capex (2,14 %) passé à 50 % ne répond pas à la question.
+        before = self.scores()["PWR"]["pillars"]["innovation"]
         row = self.scores(self.edited("PWR", "capex_to_revenue", value=50.0))["PWR"]["pillars"]["innovation"]
-        self.assertIn("inn_q1_rd_ge_4pct", row["justification"])
-        self.assertIsNone(row["effectiveStars"])
+        for result in (before, row):
+            self.assertIn("4 réponses sur 5 : 4 oui, 0 non. Sans réponse : inn_q1_rd_ge_4pct.", result["justification"])
+        self.assertEqual(row["effectiveStars"], before["effectiveStars"])
         for share, stars in ((4.0, 5), (3.99, 4)):
             data = self.edited("SU.PA", "rd_to_revenue", value=share)
             question = next(i for i in data["indicators"]

@@ -21,29 +21,30 @@ assert.equal(lens.getCompany("TW0002382009").name, "QUANTA COMPUTER INC.")
 assert.deepEqual(lens.getPositions().filter(p => p.issuerId === "PWR").map(p => p.pocket), ["satellite"])
 // Scores of the DigitalLens engine (backend/scoring.py). A suspended score stays null, never 0.
 assert.deepEqual(["SU.PA", "PRY.MI", "PWR", "TW0002382009"].map(id => [lens.getCurrentScore(id).status, lens.getCurrentScore(id).globalScore]),
-  [["evaluated", 96], ["missingEvidence", null], ["missingEvidence", null], ["evaluated", 65]])
+  [["evaluated", 96], ["missingEvidence", null], ["evaluated", 74], ["evaluated", 65]])
 assert.equal(lens.getCurrentScore("KYG9830T1067").status, "evaluated")
 // Simulated data badge: on the 175 simulated companies, never on the 3 real ones.
 assert.equal(lens.hasSimulatedData("KYG9830T1067"), true)
 for (const id of ["SU.PA", "PRY.MI", "PWR"]) assert.equal(lens.hasSimulatedData(id), false)
 assert.equal(lens.getCompanies().filter(c => lens.hasSimulatedData(c.issuerId)).length, 175)
 
-// Dashboard: 179 positions, 178 companies, 176 evaluated, 2 suspended.
+// Dashboard: 179 positions, 178 companies, 177 evaluated, 1 suspended.
 const rows = buildPositionRows(lens)
 const summary = summarize(rows)
 assert.equal(summary.positions, 179)
 assert.equal(summary.companies, 178)
-assert.deepEqual([summary.evaluated, summary.pending, summary.notEvaluated, summary.suspended], [176, 0, 0, 2])
-// Coverage including simulated: every position except Prysmian (0.1935 %) and Quanta Services (0.2083 %).
-assert.ok(Math.abs(summary.evaluatedWeightPct - 99.5985) < 1e-9)
-// Real evidence only: Schneider alone (0.2056 %); the 2 other real companies are suspended.
-assert.ok(Math.abs(summary.realEvidenceWeightPct - 0.2056) < 1e-9)
-assert.deepEqual([summary.evaluatedReal, summary.evaluatedSimulated, summary.suspended], [1, 175, 2])
+assert.deepEqual([summary.evaluated, summary.pending, summary.notEvaluated, summary.suspended], [177, 0, 0, 1])
+// Coverage including simulated: every position except Prysmian (0.1935 %).
+assert.ok(Math.abs(summary.evaluatedWeightPct - 99.8068) < 1e-9)
+// Real evidence only: Schneider (0.2056 %) and Quanta Services (0.2083 %); Prysmian is suspended.
+assert.ok(Math.abs(summary.realEvidenceWeightPct - 0.4139) < 1e-9)
+assert.deepEqual([summary.evaluatedReal, summary.evaluatedSimulated, summary.suspended], [2, 175, 1])
 // 176 positions carry the badge: 175 companies, STMicroelectronics twice (Core and Satellite).
 assert.equal(rows.filter(row => row.simulatedData).length, 176)
 assert.ok(rows.filter(row => ["SU.PA", "PRY.MI", "PWR"].includes(row.id)).every(row => !row.simulatedData))
-assert.equal(summary.averageScore, 66.875) // mean of the 176 evaluated scores
+assert.ok(Math.abs(summary.averageScore - 11844 / 177) < 1e-9) // mean of the 177 evaluated scores (66.9153)
 assert.deepEqual(rows.filter(row => row.id === "SU.PA").map(row => [row.score, row.profile]), [[96, "Very favourable"]])
+assert.deepEqual(rows.filter(row => row.id === "PWR").map(row => [row.score, row.profile]), [[74, "Favourable"]])
 assert.ok(rows.filter(row => row.status === "suspended").every(row => row.score === null && row.profile === null))
 assert.ok(Math.abs(summary.totalWeightPct - 100.0003) < 1e-9)
 assert.ok(isFullPortfolio(summary.totalWeightPct))
@@ -53,9 +54,10 @@ const breakdown = pocketBreakdown(rows)
 assert.deepEqual(breakdown.pockets.map(p => [p.pocket, p.positions, Number(p.weightPct.toFixed(4))]),
   [["core", 78, 45.9923], ["satellite", 100, 47.1671], ["startup", 1, 6.8409]])
 assert.equal(breakdown.unassignedPct, 0)
-// Alerts: the 2 suspended scores first (largest weight first), then the 36 companies with low exposure.
+// Alerts: the suspended score first (Prysmian), then the 36 companies with low exposure.
 const alerts = buildAlerts(byWeight(rows))
-assert.deepEqual(alerts.slice(0, 2).map(a => [a.kind, a.id]), [["missingEvidence", "PWR"], ["missingEvidence", "PRY.MI"]])
+assert.deepEqual(alerts.slice(0, 2).map(a => [a.kind, a.id]), [["missingEvidence", "PRY.MI"], ["lowExposure", "US6200763075"]])
+assert.equal(alerts.filter(a => a.kind === "missingEvidence").length, 1)
 assert.equal(alerts.filter(a => a.kind === "lowExposure").length, 36)
 assert.ok(alerts.some(a => a.kind === "lowExposure" && a.id === "TW0002382009")) // 2 stars
 assert.equal(new Set(alerts.map(a => a.kind + a.id)).size, alerts.length)
@@ -83,4 +85,4 @@ for (const corrupt of [
 }
 globalThis.fetch = http
 
-console.log("portfolio: 179 positions, 176 companies evaluated, 2 suspended, 175 with simulated data")
+console.log("portfolio: 179 positions, 177 companies evaluated, 1 suspended, 175 with simulated data")
