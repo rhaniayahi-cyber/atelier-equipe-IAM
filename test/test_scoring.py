@@ -103,7 +103,8 @@ class RealDataTests(unittest.TestCase):
         """Compare aux étoiles de docs/scoring/DigitalLens donnees.xlsx, onglet scores_reference."""
         expected = {
             "SU.PA": ((5, 5, 5, 5, 4), 96, "evaluated", 88.89),
-            "PRY.MI": ((5, 5, 5, 3, None), None, "missingEvidence", 77.78),
+            # Résilience : 4 réponses depuis res_q3 (EV_PRY_024), 4 oui → 5 ★ ; le score n'est plus suspendu.
+            "PRY.MI": ((5, 5, 5, 3, 5), 94, "evaluated", 83.33),
             # 4 réponses sur 5 en digital (0 oui → 1 ★), innovation (4 oui → 5 ★) et résilience (2 oui → 3 ★).
             "PWR": ((5, 1, 5, 3, 3), 74, "evaluated", 83.33),
         }
@@ -120,7 +121,7 @@ class RealDataTests(unittest.TestCase):
             # inn_q3 : « non » par hypothèse dans le classeur, sans réponse dans les données réelles (4/5 → 4/4).
             "SU.PA": ["innovation"],
             # Exposition 56 % → 91,8 % ; checklists : réponses réelles différentes ;
-            # résilience : 3 réponses seulement, donc score suspendu.
+            # résilience : 4 oui sur 4 réponses réelles (5 ★) contre 3 ★ par hypothèse dans le classeur.
             "PRY.MI": ["thematicExposure", "digitalMaturity", "innovation", "resilience"],
         })
         # Avec les étoiles du classeur, le moteur retrouve ses scores : l'écart vient des données, pas du calcul.

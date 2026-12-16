@@ -38,13 +38,16 @@ assert.deepEqual(lens.getPositions(), full.positions.filter(p => DEMO_HOLDINGS.i
 const total = lens.getPositions().reduce((sum, p) => sum + p.weightPct, 0)
 assert.ok(total > 0 && total < 5, `real weights in % of the fund, not rescaled to 100 (${total})`)
 
-// 3. Prysmian stays suspended (a Resilience answer is missing) and its "Missing evidence" alert appears.
+// 3. Prysmian is evaluated since its resilience Q3 answer: 3 of 3 evaluated, no "Missing evidence" alert,
+// and the average is recalculated on the 3 scores.
 const ai = await loadAi()
 const rows = buildPositionRows(lens, ai)
 const prysmian = rows.find(r => r.id === "PRY.MI")
-assert.equal(prysmian.status, "suspended")
-assert.equal(prysmian.score, null)
-assert.ok(buildAlerts(byWeight(rows)).some(a => a.id === "PRY.MI" && a.kind === "missingEvidence"))
+assert.equal(prysmian.status, "evaluated")
+assert.equal(prysmian.score, 94)
+assert.ok(!buildAlerts(byWeight(rows)).some(a => a.kind === "missingEvidence"))
+assert.deepEqual([summarize(rows).evaluated, summarize(rows).companies, summarize(rows).suspended], [3, 3, 0])
+assert.equal(summarize(rows).averageScore, (96 + 94 + 74) / 3)
 assert.equal(summarize(rows).totalWeightPct, total)
 // "Fund covered": real evidence only = including simulated in Demo, so the Dashboard shows one value.
 assert.equal(summarize(rows).realEvidenceWeightPct, summarize(rows).evaluatedWeightPct)
