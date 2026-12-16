@@ -1,7 +1,7 @@
 // Figures of the Dashboard page (task A2). Pure functions only: no DOM and no CSS import,
 // so Node can test this file (test/dashboard.mjs).
 // Scores are read as provided by the data (backend/scoring.py); they are never recalculated here.
-import type { Company, CompanyScore, EvaluationStatus, Pocket, PortfolioPosition, Stars } from "../shared/types.ts"
+import type { AiProfile, Company, CompanyScore, EvaluationStatus, Pocket, PortfolioPosition, Quadrant, Stars } from "../shared/types.ts"
 
 export const POCKETS: Pocket[] = ["core", "satellite", "startup"]
 
@@ -37,6 +37,8 @@ export type PositionRow = {
   exposureStars: Stars | null
   // At least one evidence record of the company is simulated: shown with a "Simulated data" badge.
   simulatedData: boolean
+  // AI score, AI factor and expected return (backend/ai_profile.py), null without a profile.
+  ai: AiProfile | null
 }
 
 export type Summary = {
@@ -78,6 +80,9 @@ export type Breakdown = {
 export type AlertKind = "lowExposure" | "missingEvidence"
 export type Alert = { kind: AlertKind, id: string, name: string }
 
+// Read-only access to the AI profiles; loadAi() provides it.
+export type AiSource = { getAiProfile(id: string): AiProfile | null }
+
 // Read-only access the dashboard needs; loadDigitalLens() provides it.
 export type PortfolioSource = {
   getCompany(id: string): Company | null
@@ -95,7 +100,7 @@ export function profile(score: number | null): Profile | null {
 }
 
 // Held positions at the most recent portfolio date, in the order of the data.
-export function buildPositionRows(source: PortfolioSource): PositionRow[] {
+export function buildPositionRows(source: PortfolioSource, ai?: AiSource): PositionRow[] {
   const held = source.getPositions().filter((position) => position.inPortfolio)
   const latest = held.reduce((date, position) => position.portfolioDate > date ? position.portfolioDate : date, "")
   return held.filter((position) => position.portfolioDate === latest).map((position) => {
@@ -114,6 +119,7 @@ export function buildPositionRows(source: PortfolioSource): PositionRow[] {
       coveragePct: score?.coveragePct ?? null,
       exposureStars: score?.pillars.thematicExposure.effectiveStars ?? null,
       simulatedData: source.hasSimulatedData?.(position.issuerId) ?? false,
+      ai: ai?.getAiProfile(position.issuerId) ?? null,
     }
   })
 }
@@ -177,4 +183,41 @@ export function buildAlerts(rows: PositionRow[]): Alert[] {
     }
   }
   return [...alerts.values()]
+}
+
+// "AI score vs AI factor" table: one cell per quadrant (thresholds score 50 and factor 1.0, lower bound included).
+export const QUADRANTS: Quadrant[] = ["opportunity", "pricedIn", "outsideTheme", "bubbleRisk"]
+
+export type QuadrantCell = {
+  quadrant: Quadrant
+  companies: number
+  // Weight of all the positions of these companies, in % of the fund.
+  weightPct: number
+  // Largest companies first (by total weight), for a short list in the cell.
+  names: string[]
+}
+
+export type QuadrantTable = { cells: QuadrantCell[], unclassified: number }
+
+// A company with two positions is counted once, with the weight of both positions.
+export function quadrantTable(rows: PositionRow[], shown = 3): QuadrantTable {
+  const companies = new Map<string, { row: PositionRow, weightPct: number }>()
+  for (const row of rows) {
+    const entry = companies.get(row.id) ?? { row, weightPct: 0 }
+    entry.weightPct += row.weightPct ?? 0
+    companies.set(row.id, entry)
+  }
+  const all = [...companies.values()].sort((a, b) => b.weightPct - a.weightPct)
+  return {
+    cells: QUADRANTS.map((quadrant) => {
+      const inside = all.filter((entry) => entry.row.ai?.quadrant === quadrant)
+      return {
+        quadrant,
+        companies: inside.length,
+        weightPct: sum(inside.map((entry) => entry.weightPct)),
+        names: inside.slice(0, shown).map((entry) => entry.row.name),
+      }
+    }),
+    unclassified: all.filter((entry) => !entry.row.ai?.quadrant).length,
+  }
 }

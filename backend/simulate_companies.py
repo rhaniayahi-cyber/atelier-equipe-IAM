@@ -174,8 +174,9 @@ def build():
                     note=f"Checklist answer drawn for a {pocket} holding.")
 
         per_10k = rng.uniform(*AI_PER_10K[pocket])
-        add("digitalMaturity", "ai_mentions_per_10k_words", number(per_10k, 2), "per 10,000 words",
-            note="AI vocabulary density simulated by the AI agent prototype (informative, not scored).")
+        add("digitalMaturity", "ai_mentions_per_10k_words", number(per_10k, 2), "count per 10,000 words",
+            note="AI vocabulary density simulated for demonstration; not used in the pillar scores, "
+                 "used in the AI score (docs/ai-and-return.md).")
     return companies, indicators, evidence
 
 

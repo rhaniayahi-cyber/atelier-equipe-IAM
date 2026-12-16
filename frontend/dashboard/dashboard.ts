@@ -1,12 +1,15 @@
 import "./dashboard.css"
 import { date, escape, quantity } from "../format.ts"
 import { companyHref } from "../routes.ts"
-import { loadDigitalLens } from "../shared/api.ts"
+import { aiFactorText, aiScoreText, expectedReturnText, macroBanner, quadrantDetails, quadrantLabels, returnRangeText } from "../shared/ai.ts"
+import { loadAi, loadDigitalLens, loadMacro } from "../shared/api.ts"
+import type { AiModel } from "../shared/types.ts"
 import { heading, simulatedDataBadge, simulationBanner } from "../shared/ui.ts"
 import { connectTable } from "../view.ts"
 import {
-  buildAlerts, buildPositionRows, byWeight, isFullPortfolio, pocketBreakdown, summarize,
-  type Alert, type Breakdown, type PocketShare, type PositionRow, type PositionStatus, type Summary,
+  buildAlerts, buildPositionRows, byWeight, isFullPortfolio, pocketBreakdown, quadrantTable, summarize,
+  type Alert, type Breakdown, type PocketShare, type PositionRow, type PositionStatus, type QuadrantCell,
+  type QuadrantTable, type Summary,
 } from "./metrics.ts"
 
 // Dashboard page: portfolio composition and DigitalLens coverage at a glance (task A2).
@@ -58,11 +61,13 @@ function positionRow(row: PositionRow) {
         <small class="ticker">${escape(row.id)}</small></th>
       <td>${row.pocket ? escape(capitalize(row.pocket)) : "—"}</td>
       <td class="number">${quantity(row.weightPct, "%")}</td>
-      <td class="number">${row.momentumRank === null ? '<span aria-label="Unknown">—</span>' : quantity(row.momentumRank)}</td>
       <td class="number">${scoreCell(row)}</td>
       <td>${row.profile ? escape(row.profile) : "—"}</td>
       <td><span class="status status-${row.status}">${escape(statusLabels[row.status])}</span></td>
       <td class="number">${quantity(row.coveragePct, "%")}</td>
+      <td class="number">${aiScoreText(row.ai)}</td>
+      <td class="number">${aiFactorText(row.ai)}</td>
+      <td class="number" title="${escape(returnRangeText(row.ai))}">${expectedReturnText(row.ai)}</td>
     </tr>`
 }
 
@@ -74,8 +79,10 @@ function positionsTable() {
       <div class="table-scroll" tabindex="0" role="region" aria-labelledby="positions-title">
         <table>
           <thead><tr><th scope="col">Company</th><th scope="col">Pocket</th><th class="number" scope="col">Weight</th>
-            <th class="number" scope="col">Momentum rank</th><th class="number" scope="col">Score</th><th scope="col">Profile</th>
-            <th scope="col">Status</th><th class="number" scope="col">Coverage</th></tr></thead>
+            <th class="number" scope="col">Score</th><th scope="col">Profile</th>
+            <th scope="col">Status</th><th class="number" scope="col">Coverage</th>
+            <th class="number" scope="col">AI score</th><th class="number" scope="col">AI factor</th>
+            <th class="number" scope="col">Expected return</th></tr></thead>
           <tbody></tbody>
         </table>
       </div>
@@ -136,24 +143,64 @@ function alertsPanel(alerts: Alert[]) {
     </section>`
 }
 
+// One cell of the "AI score vs AI factor" table: label, companies, weight and the largest names.
+function quadrantCellHtml(cell: QuadrantCell) {
+  return `
+    <td class="quadrant quadrant-${cell.quadrant}">
+      <strong>${escape(quadrantLabels[cell.quadrant])}</strong>
+      <span class="quadrant-figures">${cell.companies} compan${cell.companies === 1 ? "y" : "ies"} · ${quantity(cell.weightPct, "%")} of the fund</span>
+      <small class="muted">${escape(quadrantDetails[cell.quadrant])}</small>
+      ${cell.names.length ? `<small class="quadrant-names">${cell.names.map(escape).join(", ")}${cell.companies > cell.names.length ? "…" : ""}</small>` : ""}
+    </td>`
+}
+
+function quadrantPanel(table: QuadrantTable, model: AiModel) {
+  const cell = (q: QuadrantCell["quadrant"]) => quadrantCellHtml(table.cells.find((c) => c.quadrant === q)!)
+  return `
+    <section class="panel dashboard-section" aria-labelledby="quadrant-title">
+      <h2 id="quadrant-title">AI score vs AI factor</h2>
+      <p class="sample-note">AI score: documented AI exposure (adoption, AI vocabulary, R&amp;D). AI factor: sensitivity to a
+        Big Tech basket (${escape(model.basket.join(", "))}). <strong>The AI factor is simulated</strong> (no price series in
+        the repository). Fixed thresholds: score ${quantity(model.quadrantScore)} and factor ${quantity(model.quadrantFactor)}, lower bound included.</p>
+      <div class="table-scroll" tabindex="0" role="region" aria-labelledby="quadrant-title">
+        <table class="quadrant-table">
+          <thead><tr><td></td><th scope="col">AI factor &lt; ${quantity(model.quadrantFactor)}</th><th scope="col">AI factor ≥ ${quantity(model.quadrantFactor)}</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">AI score ≥ ${quantity(model.quadrantScore)}</th>${cell("opportunity")}${cell("pricedIn")}</tr>
+            <tr><th scope="row">AI score &lt; ${quantity(model.quadrantScore)}</th>${cell("outsideTheme")}${cell("bubbleRisk")}</tr>
+          </tbody>
+        </table>
+      </div>
+      ${table.unclassified ? `<p class="pocket-detail">Not classified (AI score or AI factor missing): ${table.unclassified}</p>` : ""}
+    </section>`
+}
+
 export async function renderDashboard(content: HTMLElement) {
   const lens = await loadDigitalLens()
-  const rows = buildPositionRows(lens)
+  // The Macro and AI files never block the page: without them, the banner says so and the columns show "—".
+  const [macro, ai] = await Promise.all([
+    loadMacro().catch(() => null),
+    lens.simulated ? Promise.resolve(null) : loadAi().catch(() => null),
+  ])
+  const rows = buildPositionRows(lens, ai ?? undefined)
   const summary = summarize(rows)
   const asOf = rows[0] ? date(rows[0].portfolioDate) : "—"
   content.innerHTML = `
     ${heading("Dashboard", "Portfolio view of the electrification fund through the DigitalLens pillars.")}
     ${simulationBanner(lens.simulated)}
+    ${macroBanner(macro)}
     ${keyFigures(summary, asOf)}
     ${positionsTable()}
     <div class="dashboard-grid">
       ${pocketsPanel(pocketBreakdown(rows), asOf)}
       ${alertsPanel(buildAlerts(byWeight(rows)))}
     </div>
+    ${ai ? quadrantPanel(quadrantTable(rows), ai.model) : ""}
     <p class="dashboard-source">Source: ${lens.simulated ? "api/digitallens.json (fictional demo)"
       : "api/digitallens-portfolio.json (positions of the backtest at 30 Nov 2026, read only)"} · weights and coverage in % ·
       scores out of 100 from the DigitalLens scoring engine, read as provided (not recalculated on this page)${lens.simulated ? ""
-      : " · scores of companies marked “Simulated data” rest on simulated evidence and only illustrate the method"}.</p>`
+      : " · scores of companies marked “Simulated data” rest on simulated evidence and only illustrate the method"}${ai
+      ? " · expected return = €STR + AI factor × AI risk premium (5%; 3% and 7% in the tooltip), see docs/ai-and-return.md · “sim” marks a simulated value" : ""}.</p>`
   const table = content.querySelector<HTMLElement>("[aria-labelledby='positions-title']")!
   const sorted = byWeight(rows)
   connectTable(table, () => sorted, positionRow, 8)

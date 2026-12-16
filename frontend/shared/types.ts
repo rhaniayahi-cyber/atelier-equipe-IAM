@@ -129,3 +129,66 @@ export type DigitalLensSnapshot = {
   overrides: ExpertOverride[]
   scenarios: SensitivityScenario[]
 }
+
+// Macro agent, AI score and expected return (docs/ai-and-return.md). Files separate from the snapshot.
+export type DataOrigin = "real" | "simulated"
+export type Quadrant = "opportunity" | "pricedIn" | "bubbleRisk" | "outsideTheme"
+
+export type MacroRate = {
+  seriesKey: string
+  name: string
+  valuePct: number
+  observedOn: string
+  url: string
+}
+
+// Rates of the ECB saved by backend/macro.py. Empty rates: unavailable, never 0.
+export type MacroSnapshot = {
+  source: string
+  retrievedAt: string | null
+  riskFreeSeries: string
+  rates: MacroRate[]
+  simulated: boolean
+}
+
+export type AiScoreWeights = { adoption: number, discourse: number, researchAndDevelopment: number }
+
+export type AiModel = {
+  aiScoreWeights: AiScoreWeights
+  discourseCapPer10kWords: number
+  rdCapPct: number
+  minAdoptionAnswers: number
+  minComponents: number
+  aiPremiumPct: number
+  aiPremiumVariantsPct: number[]
+  quadrantScore: number
+  quadrantFactor: number
+  basket: string[]
+  riskFreeSeries: string
+}
+
+export type ReturnScenario = { premiumPct: number, expectedReturnPct: number | null }
+
+export type AiProfile = {
+  issuerId: string
+  aiScore: number | null
+  aiScoreComponents: number
+  aiScorePartial: boolean
+  aiScoreOrigin: DataOrigin | null
+  aiScoreEvidenceIds: string[]
+  aiScoreJustification: string
+  aiFactor: number | null
+  aiFactorOrigin: DataOrigin | null
+  expectedReturnPct: number | null
+  expectedReturnOrigin: DataOrigin | null
+  returnScenarios: ReturnScenario[]
+  quadrant: Quadrant | null
+}
+
+// Mixed set: simulated stays false, the origin is carried by each value (aiScoreOrigin…).
+export type AiSnapshot = {
+  simulated: boolean
+  model: AiModel
+  riskFree: MacroRate | null
+  profiles: AiProfile[]
+}

@@ -1,5 +1,5 @@
-import type { DigitalLensSnapshot, PillarWeights } from "./types.ts"
-import { originOf, validateDemo, validatePortfolio, validateWeights } from "./validate.ts"
+import type { AiProfile, DigitalLensSnapshot, PillarWeights } from "./types.ts"
+import { originOf, validateAi, validateDemo, validateMacro, validatePortfolio, validateWeights } from "./validate.ts"
 
 // portfolio: the real IAM portfolio (default on the site). demo: the 4 fictional companies. override: demo revision.
 type Source = "portfolio" | "demo" | "override"
@@ -82,6 +82,24 @@ export async function loadDigitalLens(source: Source = getMode()) {
     getScoreHistory: history,
     getScenarios: () => data.scenarios,
     getOverrides: (id?: string) => data.overrides.filter(e => id === undefined || e.issuerId === id),
+  }
+}
+
+// Taux de la BCE enregistrés par l'agent Macro (backend/macro.py) : le site lit le fichier, sans appeler la BCE.
+export function loadMacro() {
+  return read("digitallens-macro.json", async response => validateMacro(await response.json()))
+}
+
+// Score IA, facteur IA et rendement attendu des entreprises du portefeuille réel (backend/ai_profile.py).
+// Les valeurs sont lues telles quelles, jamais recalculées dans le navigateur.
+export async function loadAi() {
+  const data = await read("digitallens-ai.json", async response => validateAi(await response.json()))
+  const byId = new Map(data.profiles.map(p => [p.issuerId, p]))
+  return {
+    model: data.model,
+    riskFree: data.riskFree,
+    getProfiles: () => data.profiles,
+    getAiProfile: (id: string): AiProfile | null => byId.get(id) ?? null,
   }
 }
 

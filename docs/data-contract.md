@@ -39,6 +39,8 @@ Toutes les clés sont obligatoires. Le signe `?` dans les tableaux autorise **nu
 - **Pocket** — `core`, `satellite`, `startup`
 - **Stars** — `1`, `2`, `3`, `4`, `5`
 - **EvidenceOrigin** — `real`, `dataset`, `simulated` (lu dans Evidence.sourceType, règle 9)
+- **DataOrigin** — `real`, `simulated` (profils IA)
+- **Quadrant** — `opportunity`, `pricedIn`, `bubbleRisk`, `outsideTheme`
 - **Availability** — `available`, `missing`, `notApplicable`
 - **EvaluationStatus** — `evaluated`, `missingEvidence`, `pending`
 
@@ -193,6 +195,40 @@ Enveloppe commune des échanges DigitalLens.
 | scores | CompanyScore[] | Versions des évaluations conservées. |
 | overrides | ExpertOverride[] | Événements successifs. |
 | scenarios | SensitivityScenario[] | Simulations séparées. |
+
+## Agent Macro et profils IA
+
+Fichiers séparés du snapshot, décrits dans [ai-and-return.md](ai-and-return.md). Ils ne modifient ni les évaluations ni le backtest.
+
+**MacroSnapshot** (`api/digitallens-macro.json`, écrit par `backend/macro.py`)
+
+| Champ | Type | Sens et unité |
+|---|---|---|
+| source | str | Fournisseur, ECB Data Portal. |
+| retrievedAt | str? | Instant UTC de la collecte, null si aucun taux enregistré. |
+| riskFreeSeries | str | Clé de la série utilisée comme taux sans risque (€STR). |
+| rates | MacroRate[] | Taux enregistrés ; liste vide = indisponible, jamais 0. |
+| simulated | bool | Toujours false : taux réels. |
+
+**MacroRate** — seriesKey (str, clé BCE), name (str), valuePct (float, % par an), observedOn (str, date de l’observation), url (str, adresse de la requête).
+
+**AiSnapshot** (`api/digitallens-ai.json`, calculé par `backend/ai_profile.py`) — simulated (bool, false : jeu mixte dont chaque valeur porte son origine), model (AiModel, copie de `config/ai-model.json`), riskFree (MacroRate?, €STR utilisé), profiles (AiProfile[]).
+
+| Champ d’AiProfile | Type | Sens et unité |
+|---|---|---|
+| issuerId | str | Référence à Company. |
+| aiScore | float? | Score IA de 0 à 100, null si les preuves sont insuffisantes (jamais 0). |
+| aiScoreComponents | int | Composantes utilisées, de 0 à 3. |
+| aiScorePartial | bool | true si une composante manque (poids ramenés à 100). |
+| aiScoreOrigin | DataOrigin? | `real` ou `simulated` selon les preuves utilisées ; null sans score. |
+| aiScoreEvidenceIds | str[] | Preuves utilisées. |
+| aiScoreJustification | str | Composantes et valeurs, en clair. |
+| aiFactor | float? | Bêta sur le panier Big Tech (sans unité). |
+| aiFactorOrigin | DataOrigin? | `simulated` en version 1. |
+| expectedReturnPct | float? | €STR + facteur × prime, en % par an ; null si une donnée manque. |
+| expectedReturnOrigin | DataOrigin? | `simulated` dès qu’une composante l’est. |
+| returnScenarios | ReturnScenario[] | premiumPct (float, %) et expectedReturnPct (float?, %) pour chaque variante de prime. |
+| quadrant | Quadrant? | `opportunity`, `pricedIn`, `bubbleRisk`, `outsideTheme` ; null si score ou facteur manquant. |
 
 ## Règles à vérifier à l’import et à l’évaluation
 

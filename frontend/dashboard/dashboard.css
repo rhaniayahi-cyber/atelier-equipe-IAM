@@ -59,6 +59,18 @@
   text-align: center;
 }
 [data-page="dashboard"] .alerts { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+/* "AI score vs AI factor": 2 × 2 table, one tinted cell per quadrant (text stays --text, contrast ≥ 12:1). */
+[data-page="dashboard"] .quadrant-table { table-layout: fixed; }
+[data-page="dashboard"] .quadrant-table th[scope="row"] { width: 140px; }
+[data-page="dashboard"] .quadrant { vertical-align: top; }
+[data-page="dashboard"] .quadrant > * { display: block; }
+[data-page="dashboard"] .quadrant small { margin-top: 4px; white-space: normal; }
+[data-page="dashboard"] .quadrant-figures { margin-top: 2px; font-variant-numeric: tabular-nums; }
+[data-page="dashboard"] .quadrant-opportunity { background: #e9f6ef; }
+[data-page="dashboard"] .quadrant-pricedIn { background: #eaf1fd; }
+[data-page="dashboard"] .quadrant-bubbleRisk { background: #fdecea; }
+[data-page="dashboard"] .quadrant-outsideTheme { background: var(--canvas); }
+
 /* Long alert lists scroll inside the panel; the region is reachable with the keyboard. */
 [data-page="dashboard"] .alerts-scroll { max-height: 420px; overflow-y: auto; padding-right: 4px; }
 [data-page="dashboard"] .alerts-scroll:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
