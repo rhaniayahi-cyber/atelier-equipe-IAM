@@ -1,5 +1,6 @@
 // Small shared building blocks for the DigitalLens pages. Changes are coordinated by the Tech Lead.
 import { escape } from "../format.ts"
+import { defaultSource } from "./api.ts"
 import type { Evidence, EvidenceOrigin, Pillar } from "./types.ts"
 import { originOf } from "./validate.ts"
 
@@ -16,10 +17,16 @@ export const pillarLabels: Record<Pillar, string> = {
 export const heading = (title: string, subtitle = "") =>
   `<div class="heading"><div><h1>${escape(title)}</h1>${subtitle ? `<p>${escape(subtitle)}</p>` : ""}</div></div>`
 
-// Required on screen whenever the data set is simulated (docs/data-contract.md).
-export const simulationBanner = (simulated: boolean) => simulated
-  ? '<p class="simulation-banner" role="note"><strong>Simulation</strong> — fictional demo data. These are not real companies, positions or backtest results.</p>'
-  : ""
+// Demo mode of the site: the 3 real holdings (loadDigitalLens with source "holdings").
+export const demoBanner = () =>
+  '<p class="simulation-banner demo-banner" role="note"><strong>Demo</strong> — 3 holdings analysed with real evidence from their annual reports. The AI factor is simulated.</p>'
+
+// Every page calls this banner. In Demo mode it shows the Demo banner; a simulated data set still carries
+// the simulation notice (docs/data-contract.md). The pages keep the same call, so none of them changes.
+export const simulationBanner = (simulated: boolean) => defaultSource() === "holdings" ? demoBanner()
+  : simulated
+    ? '<p class="simulation-banner" role="note"><strong>Simulation</strong> — fictional demo data. These are not real companies, positions or backtest results.</p>'
+    : ""
 
 export const underConstruction = (task: string, goal: string) => `
   <section class="construction" aria-label="Under construction">

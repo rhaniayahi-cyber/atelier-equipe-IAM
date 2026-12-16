@@ -2,18 +2,18 @@
   "agentId": "macro",
   "name": "Macro agent",
   "mode": "live",
-  "ranAt": "2026-12-16T12:50:53Z",
-  "status": "failed",
+  "ranAt": "2026-12-16T13:19:35Z",
+  "status": "ok",
   "sources": [
     "ECB Data Portal (European Central Bank)",
     "https://data-api.ecb.europa.eu/service/data/EST/B.EU000A2X2A25.WT?lastNObservations=1&format=csvdata",
     "https://data-api.ecb.europa.eu/service/data/FM/D.U2.EUR.4F.KR.DFR.LEV?lastNObservations=1&format=csvdata"
   ],
-  "results": 0,
-  "resultLabel": "No update",
+  "results": 2,
+  "resultLabel": "Euro short-term rate (€STR) 2.443% (2026-12-15) · ECB deposit facility rate 2.5% (2026-12-16)",
   "feeds": [
     "Expected return (risk-free rate)",
     "ECB rate banner (Dashboard)"
   ],
-  "message": "Taux BCE non mis à jour : no network. Le fichier précédent est conservé (2026-12-16T10:00:00Z)."
+  "message": "Saved with source and date; the site reads the saved file."
 }

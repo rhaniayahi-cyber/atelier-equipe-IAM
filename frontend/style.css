@@ -392,6 +392,8 @@ td { color: var(--muted); }
 @keyframes page-in { from { opacity: 0; transform: translateY(6px); } }
 @keyframes grow-x { from { transform: scaleX(0); } }
 @keyframes star-in { from { opacity: 0; transform: scale(.4); } }
+@keyframes dialog-in { from { opacity: 0; transform: translateY(10px) scale(.98); } }
+@keyframes fade-in { from { opacity: 0; } }
 .page-enter { animation: page-in .3s var(--ease) both; }
 .diverging-track i, .country-bars i, .meter-fill {
   transform-origin: left center;

@@ -90,10 +90,76 @@
 
 [data-page="dashboard"] .dashboard-source { color: var(--muted); font-size: 11px; }
 
+/* One panel alone takes the whole width. */
+[data-page="dashboard"] .dashboard-grid-single { grid-template-columns: minmax(0, 1fr); }
+
+/* "AI briefing" button, on the right of the page title. */
+[data-page="dashboard"] .dashboard-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px 24px; }
+[data-page="dashboard"] .dashboard-top .heading { flex: 1 1 auto; }
+[data-page="dashboard"] .briefing-open {
+  display: inline-flex; flex: none; align-items: center; gap: 8px;
+  padding-inline: 16px; border-color: var(--rule); color: var(--navy); box-shadow: var(--shadow);
+}
+
+/* "AI agents briefing" window (native <dialog>, opened with showModal). */
+[data-page="dashboard"] .briefing {
+  width: min(680px, calc(100vw - 32px));
+  max-height: calc(100vh - 32px);
+  padding: 0;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--lift);
+}
+[data-page="dashboard"] .briefing::backdrop { background: rgb(11 45 107 / .35); }
+[data-page="dashboard"] .briefing[open] { animation: dialog-in .24s var(--ease) both; }
+[data-page="dashboard"] .briefing[open]::backdrop { animation: fade-in .24s var(--ease) both; }
+/* The body fills the window: a click on the dialog itself is a click beside it. */
+[data-page="dashboard"] .briefing-body { position: relative; padding: 26px 28px 24px; }
+[data-page="dashboard"] .briefing-close {
+  position: absolute; top: 14px; right: 14px;
+  display: inline-grid; place-items: center; width: 36px; min-height: 36px; padding: 0;
+  border-color: transparent; border-radius: 999px; background: transparent; color: var(--muted); box-shadow: none;
+}
+[data-page="dashboard"] .briefing-close:hover { color: var(--navy); }
+[data-page="dashboard"] .briefing :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+[data-page="dashboard"] .briefing-eyebrow { color: var(--accent); font-size: 12px; font-weight: 650; letter-spacing: .06em; text-transform: uppercase; }
+[data-page="dashboard"] .briefing h2 { margin-top: 4px; padding-right: 40px; font-size: 22px; letter-spacing: -.02em; }
+[data-page="dashboard"] .briefing-date { margin-top: 2px; color: var(--muted); font-size: 13px; }
+[data-page="dashboard"] .briefing-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 18px 0 0; padding: 0; list-style: none; }
+[data-page="dashboard"] .briefing-card {
+  display: grid; align-content: start; gap: 4px;
+  padding: 14px; border: 1px solid var(--rule); border-radius: var(--radius-small); background: var(--canvas);
+}
+[data-page="dashboard"] .briefing-agent { color: var(--navy); font-size: 13px; font-weight: 650; }
+[data-page="dashboard"] .briefing-agent .agent-mention { display: block; font-weight: 400; }
+[data-page="dashboard"] .briefing-value { font-size: 22px; font-weight: 750; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+[data-page="dashboard"] .briefing-line { display: block; }
+[data-page="dashboard"] .briefing-value small { color: var(--muted); font-size: 12px; font-weight: 500; letter-spacing: 0; }
+[data-page="dashboard"] .briefing-detail { color: var(--muted); font-size: 12px; }
+[data-page="dashboard"] .briefing-subtitle { margin-top: 20px; font-size: 14px; font-weight: 700; }
+[data-page="dashboard"] .briefing-news { display: grid; gap: 10px; margin: 8px 0 0; padding: 0; list-style: none; }
+[data-page="dashboard"] .briefing-news-item { display: grid; gap: 2px; padding-bottom: 10px; border-bottom: 1px solid var(--rule); font-size: 14px; }
+[data-page="dashboard"] .briefing-news-item:last-child { padding-bottom: 0; border-bottom: 0; }
+[data-page="dashboard"] .briefing-news-item a { color: var(--accent); font-weight: 600; }
+[data-page="dashboard"] .briefing-news-meta { color: var(--muted); font-size: 12px; }
+[data-page="dashboard"] .briefing-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; margin-top: 22px; }
+[data-page="dashboard"] .briefing-actions .briefing-secondary { border-color: var(--rule); background: var(--surface); color: var(--navy); }
+[data-page="dashboard"] .briefing-actions .briefing-secondary:hover { background: var(--hover); color: var(--navy); }
+
+/* Reduce motion: the window appears without animation (style.css also stops every animation). */
+@media (prefers-reduced-motion: reduce) {
+  [data-page="dashboard"] .briefing[open], [data-page="dashboard"] .briefing[open]::backdrop { animation: none; }
+}
+
 /* Same breakpoints as style.css. */
 @media (max-width: 880px) {
   [data-page="dashboard"] .dashboard-grid { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 640px) {
   [data-page="dashboard"] .dashboard-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  [data-page="dashboard"] .dashboard-top { flex-wrap: wrap; }
+  [data-page="dashboard"] .briefing-cards { grid-template-columns: minmax(0, 1fr); }
+  [data-page="dashboard"] .briefing-body { padding: 22px 18px 18px; }
 }

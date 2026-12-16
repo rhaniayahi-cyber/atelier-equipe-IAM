@@ -2,6 +2,7 @@
 // Pure functions that return text or HTML: the Dashboard uses them, and the company sheet can reuse them.
 // Values are read as provided by api/digitallens-ai.json and api/digitallens-macro.json, never recalculated.
 import { date, escape, quantity } from "../format.ts"
+import { wholeScore } from "./display.ts"
 import type { AiProfile, DataOrigin, MacroRate, MacroSnapshot, Quadrant } from "./types.ts"
 
 // A rate older than this is flagged "Stale" (the €STR is published every business day).
@@ -29,23 +30,36 @@ export const originMarker = (origin: DataOrigin | null) => origin === "simulated
   ? '<span class="origin-marker" title="Simulated value, for demonstration only">sim</span>'
   : ""
 
-// AI score out of 100, with "partial" and the number of components used. A missing score is never 0.
+// AI score out of 100, rounded to a whole number like the global score: "77/100", "1/100 · partial 2/3".
+// A missing score is never 0: the cell shows "—" and aiScoreTitle gives the reason.
 export function aiScoreText(profile: AiProfile | null) {
-  if (!profile || profile.aiScore === null) return '<span class="status">Insufficient evidence</span>'
+  if (!profile || profile.aiScore === null) return "—"
   const partial = profile.aiScorePartial
-    ? ` <small class="ai-partial">partial · ${profile.aiScoreComponents}/3</small>` : ""
-  return `${quantity(profile.aiScore)}<span class="out-of">/100</span>${partial}${originMarker(profile.aiScoreOrigin)}`
+    ? ` <small class="ai-partial">· partial ${profile.aiScoreComponents}/3</small>` : ""
+  return `${wholeScore(profile.aiScore)}<span class="out-of">/100</span>${partial}${originMarker(profile.aiScoreOrigin)}`
 }
 
 // Who produced the evidence behind an AI score: the AI agent (simulation) or the analyst (annual report).
 export const aiScoreSource = (profile: AiProfile | null) => !profile || profile.aiScoreOrigin === null ? ""
   : profile.aiScoreOrigin === "simulated" ? "AI agent (simulation)" : "Analyst (annual report)"
 
+// Reason shown in the tooltip of a missing value: the justification of the AI profile.
+export const aiMissingReason = (profile: AiProfile | null) =>
+  profile?.aiScoreJustification.trim() || "No AI profile for this company."
+
 export const aiFactorText = (profile: AiProfile | null) => !profile || profile.aiFactor === null ? "—"
   : `${quantity(profile.aiFactor)}${originMarker(profile.aiFactorOrigin)}`
 
 export const expectedReturnText = (profile: AiProfile | null) => !profile || profile.expectedReturnPct === null ? "—"
   : `${quantity(profile.expectedReturnPct, "%")}${originMarker(profile.expectedReturnOrigin)}`
+
+// Tooltips of the three AI cells: what the value rests on, or why it is missing.
+export const aiScoreTitle = (profile: AiProfile | null) =>
+  profile && profile.aiScore !== null ? aiScoreSource(profile) : aiMissingReason(profile)
+export const aiFactorTitle = (profile: AiProfile | null) =>
+  profile && profile.aiFactor !== null ? "" : aiMissingReason(profile)
+export const expectedReturnTitle = (profile: AiProfile | null) =>
+  profile && profile.expectedReturnPct !== null ? returnRangeText(profile) : aiMissingReason(profile)
 
 // Range of the expected return over the premium variants (3 %, 5 %, 7 %), for a tooltip or a sheet.
 export function returnRangeText(profile: AiProfile | null) {
