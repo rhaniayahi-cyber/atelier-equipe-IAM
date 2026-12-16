@@ -1,0 +1,13 @@
+{
+  "aiScoreWeights": {"adoption": 50, "discourse": 30, "researchAndDevelopment": 20},
+  "discourseCapPer10kWords": 10,
+  "rdCapPct": 15,
+  "minAdoptionAnswers": 4,
+  "minComponents": 2,
+  "aiPremiumPct": 5,
+  "aiPremiumVariantsPct": [3, 5, 7],
+  "quadrantScore": 50,
+  "quadrantFactor": 1.0,
+  "basket": ["NVDA", "MSFT", "GOOGL", "AMZN", "META"],
+  "riskFreeSeries": "EST.B.EU000A2X2A25.WT"
+}

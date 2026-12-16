@@ -147,6 +147,78 @@ class DigitalLensSnapshot(TypedDict):
     scenarios: list[SensitivityScenario]
 
 
+# Agent Macro, score IA et rendement attendu (docs/ai-and-return.md). Fichiers séparés du snapshot.
+DataOrigin = Literal["real", "simulated"]
+Quadrant = Literal["opportunity", "pricedIn", "bubbleRisk", "outsideTheme"]
+
+
+class MacroRate(TypedDict):
+    seriesKey: str
+    name: str
+    valuePct: float
+    observedOn: str
+    url: str
+
+
+class MacroSnapshot(TypedDict):
+    """Taux de la BCE enregistrés par backend/macro.py. rates vide : taux indisponible, jamais 0."""
+    source: str
+    retrievedAt: Optional[str]
+    riskFreeSeries: str
+    rates: list[MacroRate]
+    simulated: bool
+
+
+class AiScoreWeights(TypedDict):
+    """Poids des trois composantes du score IA, somme 100."""
+    adoption: float
+    discourse: float
+    researchAndDevelopment: float
+
+
+class AiModel(TypedDict):
+    aiScoreWeights: AiScoreWeights
+    discourseCapPer10kWords: float
+    rdCapPct: float
+    minAdoptionAnswers: int
+    minComponents: int
+    aiPremiumPct: float
+    aiPremiumVariantsPct: list[float]
+    quadrantScore: float
+    quadrantFactor: float
+    basket: list[str]
+    riskFreeSeries: str
+
+
+class ReturnScenario(TypedDict):
+    premiumPct: float
+    expectedReturnPct: Optional[float]
+
+
+class AiProfile(TypedDict):
+    issuerId: str
+    aiScore: Optional[float]
+    aiScoreComponents: int
+    aiScorePartial: bool
+    aiScoreOrigin: Optional[DataOrigin]
+    aiScoreEvidenceIds: list[str]
+    aiScoreJustification: str
+    aiFactor: Optional[float]
+    aiFactorOrigin: Optional[DataOrigin]
+    expectedReturnPct: Optional[float]
+    expectedReturnOrigin: Optional[DataOrigin]
+    returnScenarios: list[ReturnScenario]
+    quadrant: Optional[Quadrant]
+
+
+class AiSnapshot(TypedDict):
+    """Jeu mixte : simulated = false, l'origine est portée par chaque valeur (aiScoreOrigin…)."""
+    simulated: bool
+    model: AiModel
+    riskFree: Optional[MacroRate]
+    profiles: list[AiProfile]
+
+
 def evidence_origin(evidence: Evidence) -> EvidenceOrigin:
     """Origine d'une preuve : simulée, valeur d'un jeu de données, ou document réel de l'entreprise."""
     if evidence["sourceType"] == SIMULATED_SOURCE:

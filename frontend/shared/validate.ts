@@ -1,4 +1,6 @@
-import type { DigitalLensSnapshot, Evidence, EvidenceOrigin, Pillar, PillarWeights } from "./types.ts"
+import type {
+  AiSnapshot, DigitalLensSnapshot, Evidence, EvidenceOrigin, MacroRate, MacroSnapshot, Pillar, PillarWeights,
+} from "./types.ts"
 
 const pillars: Pillar[] = ["thematicExposure", "digitalMaturity", "innovation", "financialStrength", "resilience"]
 const text = (x: unknown) => typeof x === "string" && x.trim().length > 0
@@ -155,6 +157,42 @@ export function validatePortfolio(value: unknown): DigitalLensSnapshot {
     check(companies.has(s.issuerId) && ["evaluated", "pending", "missingEvidence"].includes(s.status)
       && (s.status === "evaluated" ? pct(s.globalScore) : s.globalScore === null)
       && pillars.every(p => s.pillars?.[p] && stars(s.pillars[p].effectiveStars)), s.evaluationId)
+  }
+  return data
+}
+
+// ECB rates saved by the Macro agent (backend/macro.py). An empty list means unavailable, never 0.
+const isoDate = (x: unknown) => typeof x === "string" && /^\d{4}-\d{2}-\d{2}$/.test(x)
+const finite = (x: unknown): x is number => typeof x === "number" && Number.isFinite(x)
+const rate = (r: MacroRate) => text(r?.seriesKey) && text(r.name) && finite(r.valuePct) && r.valuePct >= -2
+  && r.valuePct <= 20 && isoDate(r.observedOn) && text(r.url)
+
+export function validateMacro(value: unknown): MacroSnapshot {
+  const data = value as MacroSnapshot
+  check(data && text(data.source) && text(data.riskFreeSeries) && data.simulated === false
+    && Array.isArray(data.rates) && data.rates.every(rate), "taux BCE")
+  check(data.rates.length === 0 || (text(data.retrievedAt)
+    && data.rates.some(r => r.seriesKey === data.riskFreeSeries)), "taux BCE : €STR ou date de collecte")
+  return data
+}
+
+const origins = [null, "real", "simulated"]
+const quadrants = [null, "opportunity", "pricedIn", "bubbleRisk", "outsideTheme"]
+
+// AI score, AI factor and expected return (backend/ai_profile.py). A missing value stays null, never 0.
+export function validateAi(value: unknown): AiSnapshot {
+  const data = value as AiSnapshot
+  check(data?.simulated === false && data.model && Array.isArray(data.profiles)
+    && (data.riskFree === null || rate(data.riskFree)), "profils IA")
+  index(data.profiles, p => p.issuerId, "profils IA")
+  for (const p of data.profiles) {
+    check((p.aiScore === null || (finite(p.aiScore) && p.aiScore >= 0 && p.aiScore <= 100))
+      && (p.aiScore === null) === (p.aiScoreOrigin === null) && origins.includes(p.aiScoreOrigin)
+      && (p.aiFactor === null || finite(p.aiFactor)) && origins.includes(p.aiFactorOrigin)
+      && (p.expectedReturnPct === null || (finite(p.expectedReturnPct) && data.riskFree !== null))
+      && (p.expectedReturnPct === null) === (p.expectedReturnOrigin === null) && origins.includes(p.expectedReturnOrigin)
+      && Number.isInteger(p.aiScoreComponents) && typeof p.aiScorePartial === "boolean"
+      && Array.isArray(p.returnScenarios) && quadrants.includes(p.quadrant), "profil IA " + p.issuerId)
   }
   return data
 }

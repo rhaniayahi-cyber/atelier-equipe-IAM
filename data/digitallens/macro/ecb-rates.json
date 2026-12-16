@@ -1,0 +1,22 @@
+{
+  "source": "ECB Data Portal (European Central Bank)",
+  "retrievedAt": "2026-12-16T10:33:28Z",
+  "riskFreeSeries": "EST.B.EU000A2X2A25.WT",
+  "rates": [
+    {
+      "seriesKey": "EST.B.EU000A2X2A25.WT",
+      "name": "Euro short-term rate (€STR)",
+      "valuePct": 2.443,
+      "observedOn": "2026-12-15",
+      "url": "https://data-api.ecb.europa.eu/service/data/EST/B.EU000A2X2A25.WT?lastNObservations=1&format=csvdata"
+    },
+    {
+      "seriesKey": "FM.D.U2.EUR.4F.KR.DFR.LEV",
+      "name": "ECB deposit facility rate",
+      "valuePct": 2.5,
+      "observedOn": "2026-12-16",
+      "url": "https://data-api.ecb.europa.eu/service/data/FM/D.U2.EUR.4F.KR.DFR.LEV?lastNObservations=1&format=csvdata"
+    }
+  ],
+  "simulated": false
+}

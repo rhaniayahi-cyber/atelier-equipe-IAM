@@ -15,6 +15,10 @@ FILES = {
     # Vrai portefeuille IAM, construit par backend/portfolio.py à partir de cette table
     # et des positions du backtest (lues seulement).
     "digitallens-portfolio.json": ROOT / "data/digitallens/portfolio/issuer-map.csv",
+    # Agent Macro : taux de la BCE enregistrés par backend/macro.py (jamais téléchargés ici).
+    "digitallens-macro.json": ROOT / "data/digitallens/macro/ecb-rates.json",
+    # Score IA, facteur IA et rendement attendu, calculés par backend/ai_profile.py avec ce modèle.
+    "digitallens-ai.json": ROOT / "config/ai-model.json",
 }
 
 
@@ -144,6 +148,13 @@ def load_public(name):
         if name == "digitallens-portfolio.json":
             from .portfolio import build_portfolio  # import tardif : portfolio importe ce module
             return build_portfolio()
+        if name == "digitallens-macro.json":
+            from .macro import load_macro  # import tardif, comme portfolio
+            return load_macro(FILES[name])
+        if name == "digitallens-ai.json":
+            from .ai_profile import build_ai
+            from .macro import load_macro
+            return build_ai(macro=load_macro(FILES["digitallens-macro.json"]))
         data = json.loads(FILES[name].read_text(encoding="utf-8"))
         if name == "pillar-weights.json":
             validate_weights(data)

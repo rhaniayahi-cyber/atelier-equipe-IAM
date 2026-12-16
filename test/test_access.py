@@ -35,7 +35,7 @@ class AccessTests(unittest.TestCase):
             export_demo(folder)
             self.assertEqual({p.name for p in folder.iterdir()},
                              {"digitallens.json", "digitallens-override.json", "pillar-weights.json",
-                              "digitallens-portfolio.json"})
+                              "digitallens-portfolio.json", "digitallens-macro.json", "digitallens-ai.json"})
             with serve(create_api_server(load_workshop(), 0)) as base:
                 for name in FILES:
                     url = base + "api/" + name
