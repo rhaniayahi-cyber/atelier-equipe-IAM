@@ -3,9 +3,17 @@ import {
   originOf, validateAi, validateDemo, validateJournal, validateMacro, validateNews, validatePortfolio, validateWeights,
 } from "./validate.ts"
 
-// portfolio: the real IAM portfolio (default on the site). demo: the 4 fictional companies. override: demo revision.
-type Source = "portfolio" | "demo" | "override"
-const files = { portfolio: "digitallens-portfolio.json", demo: "digitallens.json", override: "digitallens-override.json" }
+// portfolio: the real IAM portfolio (default on the site).
+// holdings: the real portfolio filtered on the 3 holdings analysed with real evidence (Demo mode of the site).
+// demo: the 4 fictional companies DEMO_A to DEMO_D, kept for the tests only. override: revision of that fictional set.
+export type Source = "portfolio" | "holdings" | "demo" | "override"
+const files = {
+  portfolio: "digitallens-portfolio.json", holdings: "digitallens-portfolio.json",
+  demo: "digitallens.json", override: "digitallens-override.json",
+}
+
+// Demo mode: Schneider Electric, Prysmian and Quanta Services, with their real scores, evidence and weights.
+export const DEMO_HOLDINGS = ["SU.PA", "PRY.MI", "PWR"] as const
 
 // Data set chosen with the "Portfolio | Demo" switch of the top bar, remembered by the browser.
 // Outside a browser (Node tests) there is no switch: the demo stays the default so tests keep a fixed data set.
@@ -22,6 +30,13 @@ export function getMode(): Mode {
   } catch {
     return "portfolio"
   }
+}
+
+// Data set loaded by default. In the browser, Demo shows the 3 real holdings; the fictional set is never
+// shown on the site. Outside a browser (Node tests) the default stays the fictional set, a fixed reference.
+export function defaultSource(): Source {
+  if (getMode() === "portfolio") return "portfolio"
+  return browser ? "holdings" : "demo"
 }
 
 export function setMode(mode: Mode) {
@@ -56,15 +71,35 @@ export function loadReferenceWeights(): Promise<PillarWeights> {
   return read("pillar-weights.json", async response => validateWeights(await response.json()))
 }
 
-export function loadSnapshot(source: Source = getMode()): Promise<DigitalLensSnapshot> {
-  return read(files[source], async response => {
+// Keeps only the records of the given companies. Nothing is recalculated and weights are not rescaled:
+// each position keeps its real weight in the fund.
+export function filterHoldings(data: DigitalLensSnapshot, ids: readonly string[]): DigitalLensSnapshot {
+  const keep = new Set(ids)
+  const mine = <T extends { issuerId: string }>(items: T[]) => items.filter(item => keep.has(item.issuerId))
+  const scores = mine(data.scores)
+  const evaluations = new Set(scores.map(score => score.evaluationId))
+  return {
+    simulated: data.simulated,
+    companies: mine(data.companies),
+    positions: mine(data.positions),
+    indicators: mine(data.indicators),
+    evidence: mine(data.evidence),
+    scores,
+    overrides: mine(data.overrides),
+    scenarios: data.scenarios.map(s => ({ ...s, results: s.results.filter(r => evaluations.has(r.evaluationId)) })),
+  }
+}
+
+export async function loadSnapshot(source: Source = defaultSource()): Promise<DigitalLensSnapshot> {
+  const data = await read(files[source], async response => {
     const value = await response.json()
-    return source === "portfolio" ? validatePortfolio(value) : validateDemo(value, source === "override")
+    return source === "portfolio" || source === "holdings" ? validatePortfolio(value) : validateDemo(value, source === "override")
   })
+  return source === "holdings" ? filterHoldings(data, DEMO_HOLDINGS) : data
 }
 
 // Chaque appel reçoit sa propre copie, sans nouvelle requête pour la même source.
-export async function loadDigitalLens(source: Source = getMode()) {
+export async function loadDigitalLens(source: Source = defaultSource()) {
   const data = await loadSnapshot(source)
   const history = (issuerId: string) => data.scores
     .filter(score => score.issuerId === issuerId)
@@ -72,6 +107,8 @@ export async function loadDigitalLens(source: Source = getMode()) {
 
   return {
     simulated: data.simulated,
+    // True in Demo mode: the 3 holdings with real evidence, filtered from the real portfolio.
+    demo: source === "holdings",
     getCompanies: () => data.companies,
     getCompany: (id: string) => data.companies.find(c => c.issuerId === id) ?? null,
     getPositions: () => data.positions,

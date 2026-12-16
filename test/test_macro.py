@@ -107,7 +107,8 @@ class MacroTests(unittest.TestCase):
         with mock.patch.object(macro, "MACRO", self.path), \
                 mock.patch.object(macro, "fetch", side_effect=URLError("no network")), \
                 contextlib.redirect_stderr(stderr):
-            self.assertEqual(macro.main(["--update"]), 1)
+            # The journal goes to the temporary folder, never to data/digitallens/agents.
+            self.assertEqual(macro.main(["--update"], agents=self.path.parent / "agents"), 1)
         self.assertIn("Le fichier précédent est conservé (2026-12-16T10:00:00Z)", stderr.getvalue())
         self.assertEqual(self.path.read_bytes(), before)
 

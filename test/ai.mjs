@@ -22,11 +22,12 @@ assert.equal(ai.getAiProfile("UNKNOWN"), null)
 
 // Shared helpers (Dashboard and company sheet).
 const su = ai.getAiProfile("SU.PA"), pry = ai.getAiProfile("PRY.MI")
-assert.ok(aiScoreText(su).startsWith("76.98<span class=\"out-of\">/100</span>"))
+// Rounded to a whole number like the global score; a missing score shows "—", never 0.
+assert.ok(aiScoreText(su).startsWith("77<span class=\"out-of\">/100</span>"))
 assert.ok(!aiScoreText(su).includes("partial") && !aiScoreText(su).includes("sim"))
-assert.ok(aiScoreText(pry).includes("partial · 2/3"))
-assert.equal(aiScoreText(null), '<span class="status">Insufficient evidence</span>')
-assert.equal(aiScoreText({ ...su, aiScore: null, aiScoreOrigin: null }), '<span class="status">Insufficient evidence</span>')
+assert.ok(aiScoreText(pry).includes("· partial 2/3"))
+assert.equal(aiScoreText(null), "—")
+assert.equal(aiScoreText({ ...su, aiScore: null, aiScoreOrigin: null }), "—")
 assert.ok(aiFactorText(su).includes(">sim</span>"))  // the AI factor is simulated
 assert.equal(originMarker("real"), "")
 assert.equal(expectedReturnText(null), "—")
