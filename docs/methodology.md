@@ -157,28 +157,31 @@ Ordre des notes : exposition, digital, innovation, finance, résilience.
 | Poids dont la somme ≠ 100 | — | calcul refusé |
 | Note hors de 1 à 5 | — | calcul refusé |
 
-Données de démonstration (Satellite, en partie synthétiques, voir `docs/scoring/DigitalLens donnees.xlsx`).
-L'exposition de Schneider (83 %) est la valeur réelle relevée par Émilie ; les réponses réelles de `data/digitallens/real/`
-remplacent ces données de démonstration dans l'application.
+Scores réels des trois entreprises de démonstration (données de `data/digitallens/real/`) ; le classeur
+`docs/scoring/DigitalLens donnees.xlsx` garde les hypothèses initiales de vérification.
 
 | Entreprise | Expo | Digital | Innov. | Finance | Rés. | Score |
 |---|---|---|---|---|---|---|
-| Schneider Electric | 5 | 5 | 4 | 5 | 4 | 93 |
-| Prysmian | 4 | 2 | 4 | 3 | 3 | 67 |
-| Siemens Energy | 3 | 4 | 3 | 4 | 5 | 74 |
+| Schneider Electric (SU.PA) | 5 | 5 | 5 | 5 | 4 | 96 |
+| Prysmian (PRY.MI) | 5 | 5 | 5 | 3 | 5 | 94 |
+| Quanta Services (PWR) | 5 | 1 | 5 | 3 | 3 | 74 |
 
 ## 8. Sensibilité aux poids (tâche C3)
 
 Les trois autres poids restent à 15.
 
-| Scénario | A | B | C | Schneider | Prysmian | Siemens Energy |
+| Scénario | DEMO_A | DEMO_B | DEMO_C | Schneider (SU.PA) | Prysmian (PRY.MI) | Quanta (PWR) |
 |---|---|---|---|---|---|---|
-| Référence (expo 35, rés. 20) | 80 | 80 | 73 | 93 | 67 | 74 |
-| Expo 40, rés. 15 | 82 | 80 | 72 | 94 | 68 | 72 |
-| Expo 30, rés. 25 | 78 | 80 | 74 | 92 | 66 | 76 |
+| Référence (expo 35, rés. 20) | 80 | 80 | 73 | 96 | 94 | 74 |
+| Thème (expo 40, rés. 15) | 82 | 80 | 72 | 97 | 94 | 76 |
+| Prudent (expo 30, rés. 25) | 78 | 80 | 74 | 95 | 94 | 72 |
 
 Sur les entreprises fictives, B passe devant A quand la résilience pèse plus : le classement dépend des poids,
-qui doivent donc être justifiés. Sur les trois entreprises de démonstration, l'ordre reste stable.
+qui doivent donc être justifiés.
+
+Sur les trois entreprises réelles, ni le rang ni le profil ne changent dans ces scénarios ; avec exposition 20 et
+résilience 35, Prysmian (94) passe devant Schneider (93). Sur les 175 entreprises simulées, 14 changent de profil dans
+le scénario Thème et 5 dans le scénario Prudent.
 
 ## 9. Limites
 
