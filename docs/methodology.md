@@ -167,14 +167,18 @@ remplacent ces données de démonstration dans l'application.
 
 Les trois autres poids restent à 15.
 
-| Scénario | A | B | C | Schneider | Prysmian | Siemens Energy |
+| Scénario | DEMO_A | DEMO_B | DEMO_C | Schneider (SU.PA) | Prysmian (PRY.MI) | Quanta (PWR) |
 |---|---|---|---|---|---|---|
-| Référence (expo 35, rés. 20) | 80 | 80 | 73 | 93 | 67 | 74 |
-| Expo 40, rés. 15 | 82 | 80 | 72 | 94 | 68 | 72 |
-| Expo 30, rés. 25 | 78 | 80 | 74 | 92 | 66 | 76 |
+| Référence (expo 35, rés. 20) | 80 | 80 | 73 | 96 | 94 | 74 |
+| Thème (expo 40, rés. 15) | 82 | 80 | 72 | 97 | 94 | 76 |
+| Prudent (expo 30, rés. 25) | 78 | 80 | 74 | 95 | 94 | 72 |
 
 Sur les entreprises fictives, B passe devant A quand la résilience pèse plus : le classement dépend des poids,
-qui doivent donc être justifiés. Sur les trois entreprises de démonstration, l'ordre reste stable.
+qui doivent donc être justifiés.
+
+Sur les trois entreprises réelles, ni le rang ni le profil ne changent dans ces scénarios ; avec exposition 20 et
+résilience 35, Prysmian (94) passe devant Schneider (93). Sur les 175 entreprises simulées, 14 changent de profil dans
+le scénario Thème et 5 dans le scénario Prudent.
 
 ## 9. Limites
 

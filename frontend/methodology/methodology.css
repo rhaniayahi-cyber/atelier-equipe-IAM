@@ -1,6 +1,55 @@
 /* Methodology page (tasks A1, C1, C3).
    Every rule starts with [data-page="methodology"] so it never applies to another page. */
 
-[data-page="methodology"] .weights { display: grid; gap: 4px; max-width: 360px; margin-top: 16px; }
-[data-page="methodology"] .weights div { display: flex; justify-content: space-between; gap: 16px; padding: 5px 0; border-top: 1px solid var(--rule); }
-[data-page="methodology"] .weights dt { color: var(--muted); }
+[data-page="methodology"] .methodology { display: grid; gap: 24px; }
+[data-page="methodology"] .methodology > * { min-width: 0; }
+[data-page="methodology"] .panel:hover { transform: none; box-shadow: var(--shadow); }
+[data-page="methodology"] .panel > p, [data-page="methodology"] .simulator form > p { max-width: 80ch; margin-block: 10px; }
+[data-page="methodology"] h3 { margin: 24px 0 8px; font-size: 14px; }
+[data-page="methodology"] h4 { margin: 0 0 8px; color: var(--navy); font-size: 13px; }
+[data-page="methodology"] .note { margin-top: 10px; color: var(--muted); font-size: 12px; }
+[data-page="methodology"] table { margin-top: 10px; }
+[data-page="methodology"] th, [data-page="methodology"] td { vertical-align: top; }
+[data-page="methodology"] tbody th:first-child { min-width: 180px; }
+[data-page="methodology"] th small { display: block; color: var(--muted); font-size: 12px; font-weight: 400; }
+[data-page="methodology"] td { font-variant-numeric: tabular-nums; }
+[data-page="methodology"] .weight { color: var(--navy); font-size: 18px; font-weight: 700; }
+[data-page="methodology"] .formula { color: var(--navy); font-size: 22px; font-weight: 700; }
+[data-page="methodology"] .total th, [data-page="methodology"] .total td { color: var(--navy); font-weight: 750; }
+[data-page="methodology"] .profiles { max-width: 420px; }
+[data-page="methodology"] .rules { max-width: 90ch; margin: 14px 0 0; padding-left: 18px; }
+[data-page="methodology"] .rules li + li { margin-top: 6px; }
+[data-page="methodology"] .checklists { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 12px; }
+[data-page="methodology"] .checklists ol { margin: 0; padding-left: 18px; }
+[data-page="methodology"] .checklists li + li { margin-top: 8px; }
+[data-page="methodology"] .checklists li strong { display: block; }
+[data-page="methodology"] .rule-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 32px; margin-top: 12px; }
+[data-page="methodology"] .rule-list dt { font-weight: 650; }
+[data-page="methodology"] .rule-list dd { margin-top: 2px; color: var(--muted); }
+
+/* Sensitivity simulator (task C3) */
+[data-page="methodology"] .presets { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; }
+[data-page="methodology"] .presets button { line-height: 1.3; }
+[data-page="methodology"] .presets small { display: block; color: var(--muted); font-size: 11px; font-weight: 400; }
+[data-page="methodology"] .presets [aria-pressed="true"] { border-color: var(--navy); background: #e8effc; color: var(--navy); }
+[data-page="methodology"] .sliders { display: grid; gap: 8px; max-width: 640px; }
+[data-page="methodology"] .slider { display: grid; grid-template-columns: 150px minmax(0, 1fr) 110px; align-items: center; gap: 14px; }
+[data-page="methodology"] .slider label { font-weight: 550; }
+[data-page="methodology"] .slider [type="range"] { width: 100%; padding: 0; border: 0; accent-color: var(--navy); }
+[data-page="methodology"] .slider [type="number"] { width: 80px; font-variant-numeric: tabular-nums; }
+[data-page="methodology"] .weights-message { font-weight: 600; }
+[data-page="methodology"] .weights-error { padding: 10px 14px; border: 1px solid #f3c6c1; border-left: 4px solid var(--down); border-radius: var(--radius-small); background: #fdecea; color: var(--down); }
+[data-page="methodology"] .new-score { color: var(--navy); font-weight: 750; }
+[data-page="methodology"] .changed { display: inline-block; padding: 1px 8px; border-radius: 999px; background: #fdecea; color: var(--down); font-size: 11px; font-weight: 650; }
+[data-page="methodology"] .changes { max-width: 640px; }
+[data-page="methodology"] details { margin-top: 12px; }
+[data-page="methodology"] summary { color: var(--accent); cursor: pointer; font-weight: 600; }
+[data-page="methodology"] details ul { margin: 8px 0 0; padding-left: 18px; }
+
+@media (max-width: 880px) {
+  [data-page="methodology"] .checklists, [data-page="methodology"] .rule-list { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 640px) {
+  [data-page="methodology"] .slider { grid-template-columns: minmax(0, 1fr) 110px; gap: 2px 14px; }
+  [data-page="methodology"] .slider label { grid-column: 1 / -1; }
+}
