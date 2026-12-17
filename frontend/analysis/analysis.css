@@ -2,18 +2,61 @@
    Every rule starts with [data-page="company"] or [data-page="compare"]
    so it never applies to another page, including the kit issuer sheet. */
 
-[data-page="compare"] .compare-form { display: flex; flex-wrap: wrap; align-items: end; gap: 12px; margin-bottom: 16px; }
-[data-page="compare"] .compare-form label { display: grid; gap: 4px; color: var(--muted); font-size: 12px; }
-[data-page="compare"] .compare-message { flex-basis: 100%; color: var(--down); }
-[data-page="compare"] .compare-message:empty { display: none; }
+/* Comparison page (task D2). The same colour and mark always follow the same company: A blue disc, B orange diamond. */
+[data-page="compare"] .compare-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 24px; margin-bottom: 20px; }
+[data-page="compare"] .compare-form label { display: grid; gap: 4px; color: var(--muted); font-size: 12px; font-weight: 550; }
+[data-page="compare"] .compare-form select { width: 100%; min-width: 0; }
+[data-page="compare"] .compare-message { color: var(--down); font-weight: 600; }
+[data-page="compare"] .compare-a { --series: var(--violet); }
+[data-page="compare"] .compare-b { --series: #e76624; }
+[data-page="compare"] .swatch { display: inline-block; flex: none; width: 11px; height: 11px; margin-right: 7px; background: var(--series); }
+[data-page="compare"] .compare-a .swatch { border-radius: 50%; }
+[data-page="compare"] .compare-b .swatch { border-radius: 1px; rotate: 45deg; }
+[data-page="compare"] .compare-heads { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-bottom: 24px; }
+[data-page="compare"] .compare-head { display: grid; align-content: start; gap: 6px; border-top: 4px solid var(--series); }
+[data-page="compare"] .compare-head h2 { font-size: 18px; }
+[data-page="compare"] .compare-head h2 .origin { margin-left: 4px; }
+[data-page="compare"] .compare-score strong { color: var(--navy); font-size: 44px; font-weight: 750; line-height: 1; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+[data-page="compare"] .compare-score span { color: var(--muted); font-size: 16px; }
+[data-page="compare"] .compare-missing { color: var(--status-missing); font-size: 22px; font-weight: 700; }
+[data-page="compare"] .compare-profile { font-weight: 650; }
+[data-page="compare"] .compare-summary { max-width: 90ch; margin-bottom: 24px; padding: 14px 18px; border: 1px solid #c9d8f5; border-left: 4px solid var(--navy); border-radius: var(--radius-small); background: #f1f5fd; font-size: 15px; font-weight: 550; }
+[data-page="compare"] .compare-radar { margin-bottom: 24px; }
+[data-page="compare"] .radar-legend { display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 10px 0 0; padding: 0; list-style: none; }
+[data-page="compare"] .radar-svg { display: block; width: 100%; max-width: 620px; margin: 0 auto; font: 12px var(--sans); }
+[data-page="compare"] .radar-grid { fill: none; stroke: var(--rule); stroke-width: 1; }
+[data-page="compare"] .radar-tick { fill: var(--muted); font-size: 10px; }
+[data-page="compare"] .radar-label { fill: var(--text); font-weight: 600; }
+[data-page="compare"] .radar-value { fill: var(--muted); font-weight: 400; }
+[data-page="compare"] .radar-missing { fill: var(--status-missing); font-weight: 600; }
+[data-page="compare"] .radar-area { fill: var(--series); fill-opacity: .1; stroke: none; }
+[data-page="compare"] .radar-line { fill: none; stroke: var(--series); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+[data-page="compare"] .compare-b .radar-line { stroke-dasharray: 6 4; }
+[data-page="compare"] .radar-dot { fill: var(--series); stroke: var(--surface); stroke-width: 1.5; }
+[data-page="compare"] .radar-hit { fill: transparent; }
+[data-page="compare"] .gap-table { margin-top: 10px; }
+[data-page="compare"] .gap-table td, [data-page="compare"] .gap-table th { vertical-align: top; }
+[data-page="compare"] .gap-table thead th { white-space: normal; text-transform: none; letter-spacing: 0; font-size: 12px; }
+[data-page="compare"] .gap-table .group { border-bottom: 1px solid var(--rule); color: var(--navy); }
+[data-page="compare"] .gap-table td small { display: block; color: var(--muted); font-size: 11px; white-space: nowrap; }
+[data-page="compare"] .gap-table .stars { font-size: 15px; letter-spacing: 1px; }
+[data-page="compare"] .gap-table .gap { color: var(--text); font-weight: 700; }
+[data-page="compare"] .gap-table .points-head { text-align: right; }
+[data-page="compare"] .gap-table .points-start { border-left: 1px solid var(--rule); }
+[data-page="compare"] .gap-table tfoot th, [data-page="compare"] .gap-table tfoot td { border-top: 2px solid var(--navy); color: var(--navy); font-weight: 750; }
+[data-page="compare"] .compare-note { margin-top: 10px; color: var(--muted); font-size: 12px; }
+@media (max-width: 640px) {
+  [data-page="compare"] .compare-form, [data-page="compare"] .compare-heads { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  [data-page="compare"] .radar-svg { overflow: visible; font-size: 15px; }
+}
 
 /* Company sheet (task D1) */
-[data-page="company"] .panel:hover { transform: none; box-shadow: var(--shadow); }
-[data-page="company"] .origin { display: inline-block; padding: 1px 9px; border-radius: 999px; font-size: 11px; font-weight: 650; line-height: 1.6; letter-spacing: 0; white-space: nowrap; vertical-align: 1px; }
+[data-page="company"] .panel:hover, [data-page="compare"] .panel:hover { transform: none; box-shadow: var(--shadow); }
+[data-page="company"] .origin, [data-page="compare"] .origin { display: inline-block; padding: 1px 9px; border-radius: 999px; font-size: 11px; font-weight: 650; line-height: 1.6; letter-spacing: 0; white-space: nowrap; vertical-align: 1px; }
 [data-page="company"] h1 .origin { font-size: 13px; padding: 2px 12px; vertical-align: middle; }
-[data-page="company"] .origin-real { background: #e6f4ee; color: var(--mint); }
-[data-page="company"] .origin-dataset { background: #e8effc; color: var(--navy); }
-[data-page="company"] .origin-simulated { background: #fff3e0; color: #8a4b00; }
+[data-page="company"] .origin-real, [data-page="compare"] .origin-real { background: #e6f4ee; color: var(--mint); }
+[data-page="company"] .origin-dataset, [data-page="compare"] .origin-dataset { background: #e8effc; color: var(--navy); }
+[data-page="company"] .origin-simulated, [data-page="compare"] .origin-simulated { background: #fff3e0; color: #8a4b00; }
 /* The sheet prints its own "Simulated" badge next to the same values. */
 [data-page="company"] .origin-marker { display: none; }
 
@@ -27,11 +70,11 @@
 [data-page="company"] .missing-list { display: grid; gap: 8px; margin: 0; padding-left: 18px; }
 [data-page="company"] .missing-list ul { margin: 4px 0 0; padding-left: 18px; }
 
-[data-page="company"] .stars { white-space: nowrap; font-size: 18px; line-height: 1; letter-spacing: 2px; }
-[data-page="company"] .star { color: var(--star); }
-[data-page="company"] .star-off { color: var(--star-empty); }
-[data-page="company"] .status-missing { color: var(--status-missing); }
-[data-page="company"] th small { display: block; color: var(--muted); font-size: 12px; font-weight: 400; }
+[data-page="company"] .stars, [data-page="compare"] .stars { white-space: nowrap; font-size: 18px; line-height: 1; letter-spacing: 2px; }
+[data-page="company"] .star, [data-page="compare"] .star { color: var(--star); }
+[data-page="company"] .star-off, [data-page="compare"] .star-off { color: var(--star-empty); }
+[data-page="company"] .status-missing, [data-page="compare"] .status-missing { color: var(--status-missing); }
+[data-page="company"] th small, [data-page="compare"] th small { display: block; color: var(--muted); font-size: 12px; font-weight: 400; }
 [data-page="company"] .pillar-table { margin-block: 8px; }
 [data-page="company"] .pillar-table td.number { color: var(--text); }
 
