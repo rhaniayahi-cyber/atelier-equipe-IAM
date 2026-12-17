@@ -6,7 +6,7 @@ Document de référence unique pour les quatre membres. Il complète, sans les r
 - le [guide d'accès aux données](data-access.md), qui explique comment les lire ;
 - le [jeu de démonstration](../data/digitallens/demo/README.md), qui donne les résultats attendus.
 
-> **Statut — bilan au 17/12/2026.** Ce document décrit l'organisation réellement suivie : les rôles de la [section 2](#2-organisation-de-léquipe) sont ceux que chacune a tenus, et les statuts des fichiers (section 4) et des tâches (section 9) indiquent ce qui a été fait, avec les PR correspondantes. Toutes les tâches sont terminées sauf D2 (comparaison, en cours) et D3 (révision par un expert, non réalisée, prochaine étape). Les fiches de mission (section 6) et le planning (section 8) gardent la répartition initiale, prévue avant le changement des rôles.
+> **Statut — bilan au 17/12/2026.** Ce document décrit l'organisation réellement suivie : les rôles de la [section 2](#2-organisation-de-léquipe) sont ceux que chacune a tenus, et les statuts des fichiers (section 4) et des tâches (section 9) indiquent ce qui a été fait, avec les PR correspondantes. Toutes les tâches sont terminées sauf D3 (révision par un expert, non réalisée, prochaine étape). Les fiches de mission (section 6) et le planning (section 8) gardent la répartition initiale, prévue avant le changement des rôles.
 
 ## Sommaire
 
@@ -245,10 +245,10 @@ Langue de l'interface : anglais, comme les pages du kit.
 | `frontend/research/research.css` | Styles de la page Companies | Émilie | Toutes | — | Créé en A1 | 🟢 |
 | `frontend/analysis/issuer.ts` | Fiche émetteur du kit | Clara | Toutes | Émilie (lien depuis Research) | Existant | 🟠 |
 | `frontend/analysis/company.ts` | Fiche entreprise DigitalLens | Clara | Toutes | — | Créé en A1, contenu en D1 (avec `sheet.ts`) | 🟢 |
-| `frontend/analysis/stars.ts` | Affichage des étoiles, **réutilisé par Rhania et Émilie** | Clara | Toutes | Rhania, Émilie (signature de la fonction) | Non créé : étoiles dans `sheet.ts` (D1) | 🟠 |
+| `frontend/analysis/stars.ts` | Affichage des étoiles, **réutilisé par Rhania et Émilie** | Clara | Toutes | Rhania, Émilie (signature de la fonction) | Créé en D2 (fiche et comparaison) | 🟠 |
 | `frontend/analysis/evidence.ts` | Consultation des preuves | Clara | Toutes | — | Non créé : preuves dans `sheet.ts` (D1) | 🟢 |
-| `frontend/analysis/radar.ts` | Radar à cinq branches (SVG, sans dépendance) | Clara | Toutes | — | En cours (D2) | 🟢 |
-| `frontend/analysis/compare.ts` | Choix et comparaison de deux entreprises | Clara | Toutes | — | Créé en A1 (choix et page vide), contenu en cours (D2) | 🟢 |
+| `frontend/analysis/radar.ts` | Radar à cinq branches (SVG, sans dépendance) | Clara | Toutes | — | Créé en D2 | 🟢 |
+| `frontend/analysis/compare.ts` | Choix et comparaison de deux entreprises | Clara | Toutes | — | Créé en A1 (choix et page vide), contenu en D2 (avec `comparison.ts`) | 🟢 |
 | `frontend/analysis/override.ts` | Formulaire Expert Override et historique | Clara | Toutes | — | Non réalisé (D3, prochaine étape) | 🟢 |
 | `frontend/analysis/analysis.css` | Styles de la fiche et de la comparaison | Clara | Toutes | — | Créé en A1 | 🟢 |
 | `frontend/methodology/methodology.ts` | Page Méthodologie | Clara | Toutes | — | Créé en A1, contenu en C3 | 🟢 |
@@ -718,7 +718,7 @@ Planning indicatif sur quatre semaines après la fusion du socle commun, avant l
 ### D2 — Radar et comparaison interactive
 
 - **Responsable** : Clara · **Branche** : `feature/analysis`
-- **Statut** : **En cours** — page Compare (Clara)
+- **Statut** : **Terminée** — PR #32 (Clara)
 - **Description** : Comparer deux profils à score égal. Exemple : A et B ont 80, mais A est plus thématique et B plus solide financièrement.
 - **Checklist**
   - [ ] Radar SVG à cinq branches, sans bibliothèque

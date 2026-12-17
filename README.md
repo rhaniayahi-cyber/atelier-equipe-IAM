@@ -70,7 +70,7 @@ The data contract is described in [docs/data-contract.md](docs/data-contract.md)
 | Dashboard | `#dashboard` | Key figures, positions, AI score vs AI factor, pockets vs targets, alerts, latest news, AI agents briefing |
 | Companies | `#companies` | Search and filters on the companies assessed |
 | Company sheet | `#company/ID` | Score, pillars, evidence and AI for one company |
-| Compare | `#compare` | Two companies side by side (in progress) |
+| Compare | `#compare` | Two companies side by side: radar of the five pillars and table of the gaps in stars and points |
 | Methodology | `#methodology` | Pillars, scales, control cases and the weight sensitivity simulator |
 | Backtest | `#backtest` | The fund's strategy and backtest results, read only |
 | AI Agents | `#agents` | What each agent does, its sources and its last run |
