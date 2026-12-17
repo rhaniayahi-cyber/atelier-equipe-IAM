@@ -153,15 +153,14 @@ Ordre des notes : exposition, digital, innovation, finance, résilience.
 | Poids dont la somme ≠ 100 | — | calcul refusé |
 | Note hors de 1 à 5 | — | calcul refusé |
 
-Données de démonstration (Satellite, en partie synthétiques, voir `docs/scoring/DigitalLens donnees.xlsx`).
-L'exposition de Schneider (83 %) est la valeur réelle relevée par Émilie ; les réponses réelles de `data/digitallens/real/`
-remplacent ces données de démonstration dans l'application.
+Scores réels des trois entreprises de démonstration (données de `data/digitallens/real/`) ; le classeur
+`docs/scoring/DigitalLens donnees.xlsx` garde les hypothèses initiales de vérification.
 
 | Entreprise | Expo | Digital | Innov. | Finance | Rés. | Score |
 |---|---|---|---|---|---|---|
-| Schneider Electric | 5 | 5 | 4 | 5 | 4 | 93 |
-| Prysmian | 4 | 2 | 4 | 3 | 3 | 67 |
-| Siemens Energy | 3 | 4 | 3 | 4 | 5 | 74 |
+| Schneider Electric (SU.PA) | 5 | 5 | 5 | 5 | 4 | 96 |
+| Prysmian (PRY.MI) | 5 | 5 | 5 | 3 | 5 | 94 |
+| Quanta Services (PWR) | 5 | 1 | 5 | 3 | 3 | 74 |
 
 ## 8. Sensibilité aux poids (tâche C3)
 
