@@ -1,15 +1,17 @@
 import type { Exposure, WorkshopSnapshot } from "../types.ts"
 import { countryName, escape, quantity } from "../format.ts"
 import { connectTable, issuerLink, metric } from "../view.ts"
+import { sectorGapsHtml, sectorSourceHtml } from "./sector-gaps.ts"
 
 const sectorName = (key: string | null) => key ?? "Unclassified"
 const delta = (value: number) => quantity(value, "pt", true).replace("-", "−")
 
-function sectorPanel(rows: Exposure[]) {
+function sectorPanel(rows: Exposure[], benchmark: WorkshopSnapshot["benchmark"]) {
   const scale = Math.max(1, ...rows.map((row) => Math.ceil(Math.abs(row.activeWeight))))
   return `
     <section class="panel" aria-labelledby="sector-title">
       <header class="panel-header panel-heading"><h2 id="sector-title">Sector weights vs benchmark</h2><span class="unit">points</span></header>
+      ${sectorGapsHtml(rows)}
       <ul class="exposure-list sectors">${rows.map((row) => {
         const name = escape(sectorName(row.key))
         const size = Math.abs(row.activeWeight) / scale * 50
@@ -21,6 +23,7 @@ function sectorPanel(rows: Exposure[]) {
         </li>`
       }).join("")}</ul>
       <div class="exposure-axis" aria-hidden="true"><span><b>−${scale}</b><b>0</b><b>+${scale}</b></span></div>
+      ${sectorSourceHtml(benchmark)}
     </section>`
 }
 
@@ -70,7 +73,7 @@ export function renderInvestment(content: HTMLElement, data: WorkshopSnapshot) {
         <div id="book-table"></div>
       </section>
       <div class="exposure-grid">
-        ${sectorPanel(portfolio.exposures.sectors)}
+        ${sectorPanel(portfolio.exposures.sectors, benchmark)}
         ${countryPanel(portfolio.exposures.countries)}
       </div>
     </div>`
