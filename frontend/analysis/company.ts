@@ -6,10 +6,11 @@ import {
 } from "../shared/ai.ts"
 import { loadAi, loadDigitalLens } from "../shared/api.ts"
 import { coverageText } from "../shared/display.ts"
-import type { AiProfile, CompanyScore, DataOrigin, Evidence, Indicator, Stars } from "../shared/types.ts"
+import type { AiProfile, CompanyScore, DataOrigin, Evidence, Indicator } from "../shared/types.ts"
 import { evidenceOrigin, heading, simulationBanner } from "../shared/ui.ts"
 import { originOf } from "../shared/validate.ts"
-import { examinedSection, missingProofs, originNames, pillarSheets, type PillarSheet, type SheetRow } from "./sheet.ts"
+import { examinedSection, missingProofs, pillarSheets, type PillarSheet, type SheetRow } from "./sheet.ts"
+import { companyBadge, originBadge, starsHtml } from "./stars.ts"
 
 // Company sheet (task D1): score, five pillars and the evidence behind each answer.
 // Every figure is read from the scoring engine and the AI profiles, never recalculated here.
@@ -19,14 +20,6 @@ const units: Record<string, string> = {
 }
 
 const capitalize = (text: string) => text.charAt(0).toUpperCase() + text.slice(1)
-
-const originBadge = (origin: keyof typeof originNames, title = "") =>
-  `<span class="origin origin-${origin}"${title ? ` title="${escape(title)}"` : ""}>${originNames[origin]}</span>`
-
-const starsHtml = (stars: Stars | null) => stars === null
-  ? '<span class="status status-missing">Missing evidence</span>'
-  : `<span class="stars" role="img" aria-label="${stars} out of 5 stars">${
-    [1, 2, 3, 4, 5].map((i) => `<span class="star${i > stars ? " star-off" : ""}" style="--i: ${i}">${i > stars ? "☆" : "★"}</span>`).join("")}</span>`
 
 function valueHtml(row: SheetRow) {
   const indicator: Indicator | null = row.indicator
@@ -167,9 +160,7 @@ export async function renderCompany(content: HTMLElement, issuerId: string) {
     <div>
       <a class="back" href="#companies">← Companies</a>
       <div class="heading"><div>
-        <h1>${escape(company.name)} ${simulated
-          ? originBadge("simulated", "At least one evidence record of this company is simulated")
-          : originBadge("real", "No simulated evidence: published documents and the fund data set")}</h1>
+        <h1>${escape(company.name)} ${companyBadge(simulated)}</h1>
         <p>${[
           company.ticker ? `Ticker ${escape(company.ticker)}` : `Ticker not provided${company.isin ? ` (ISIN ${escape(company.isin)})` : ""}`,
           pockets.length ? `${[...new Set(pockets)].join(" and ")} pocket` : "No pocket",
