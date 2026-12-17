@@ -6,7 +6,7 @@ Document de référence unique pour les quatre membres. Il complète, sans les r
 - le [guide d'accès aux données](data-access.md), qui explique comment les lire ;
 - le [jeu de démonstration](../data/digitallens/demo/README.md), qui donne les résultats attendus.
 
-> **Statut — proposition à valider collectivement.** Les attributions nominatives, les fichiers « à créer » et le planning sont des propositions de la Tech Lead. Les décisions encore ouvertes sont regroupées dans la [section 12](#12-décisions-à-valider-par-léquipe).
+> **Statut — bilan au 17/12/2026.** Ce document décrit l'organisation réellement suivie : les rôles de la [section 2](#2-organisation-de-léquipe) sont ceux que chacune a tenus, et les statuts des fichiers (section 4) et des tâches (section 9) indiquent ce qui a été fait, avec les PR correspondantes. Toutes les tâches sont terminées sauf D2 (comparaison, en cours) et D3 (révision par un expert, non réalisée, prochaine étape). Les fiches de mission (section 6) et le planning (section 8) gardent la répartition initiale, prévue avant le changement des rôles.
 
 ## Sommaire
 
@@ -84,20 +84,20 @@ Les poids officiels sont lus dans [config/pillar-weights.json](../config/pillar-
 
 | Membre | Rôle | Branche | Domaine du code |
 |---|---|---|---|
-| **Rhania** | Tech Lead · Dashboard | `feature/dashboard` | `frontend/dashboard/`, fichiers communs, intégration |
-| **Lena** | Data · Financial Research | `feature/data` | `frontend/research/`, import des données, preuves |
-| **Émilie** | Scoring · Methodology | `feature/scoring` | `backend/scoring.py`, `frontend/methodology/`, barèmes |
-| **Clara** | Visualisation · Expert Override | `feature/analysis` | `frontend/analysis/`, historique, persistance SQLite |
+| **Rhania Yahi** | Tech Lead · Dashboard · Agents | `feature/dashboard`, `feature/real-portfolio`, `feature/agents-page`… | Fichiers communs, `frontend/dashboard/`, `frontend/agents/`, `frontend/shared/`, API et agents dans `backend/` |
+| **Clara Hammadi** | Méthodologie · Scoring · Fiche entreprise | `feature/scoring`, `feature/scoring-engine`, `feature/company-sheet`, `feature/methodology-page` | `docs/methodology.md`, `backend/scoring.py`, `frontend/analysis/`, `frontend/methodology/` |
+| **Émilie Gabriel** | Données réelles · Companies | `feature/data`, `feature/companies`, `feature/checklists-complete` | `data/digitallens/real/`, `backend/importer.py`, `frontend/research/` |
+| **Lena Meira** | Stratégie du fonds · Backtest | `feature/backtest` | `data/backtest/`, `frontend/backtest/` |
 
-### Responsabilités proposées
+### Responsabilités tenues
 
-**Rhania — Tech Lead et Dashboard.** Architecture commune et coordination. Identité visuelle globale et navigation. Tableau de bord du portefeuille : répartition Core, Satellite et Startup, pondérations des positions, rang momentum, couverture des entreprises évaluées et alertes de cohérence thématique. Intégration des fonctionnalités, relecture des Pull Requests et déploiement.
+**Rhania Yahi — Tech Lead.** Architecture, contrat de données et API. Dashboard et mode Demo. Agents Macro, News et AI, score IA et rendement attendu. Identité visuelle, intégration des fonctionnalités, relecture des Pull Requests et déploiement.
 
-**Lena — Data et Financial Research.** Collecte des publications financières et des indicateurs des cinq piliers. Sources, pages, dates et justifications. Structuration et import des données, contrôle des données manquantes. Page Research avec recherche et filtres.
+**Clara Hammadi — Méthodologie et scoring.** Méthodologie des cinq piliers et moteur de notation Python. Fiche entreprise. Page Methodology et simulateur de sensibilité des poids. Page Compare.
 
-**Émilie — Scoring et Methodology.** Barèmes et indicateurs, justification des pondérations. Moteur Python de scoring : étoiles de 1 à 5, score global sur 100, suspension en cas de preuve manquante. Tests de sensibilité, page Méthodologie et tests automatiques des calculs.
+**Émilie Gabriel — Données réelles.** Collecte des données réelles de Schneider, Prysmian et Quanta Services : preuves et checklists. Import et validation des données. Page Companies.
 
-**Clara — Visualisation et Expert Override.** Fiche individuelle des entreprises, étoiles, radar à cinq branches, comparaison de deux entreprises, consultation des preuves. Formulaire Expert Override avec justification obligatoire, historique des évaluations et persistance locale avec SQLite.
+**Lena Meira — Stratégie et backtest.** Stratégie et backtest du fonds, export des résultats. Page Backtest.
 
 ---
 
@@ -111,7 +111,7 @@ Les poids officiels sont lus dans [config/pillar-weights.json](../config/pillar-
     │ index.html ─ main.ts ─ router.ts      (Tech Lead)   │
     │                     │                              │
     │   dashboard/   research/   analysis/   methodology/ │
-    │   (Rhania)     (Lena)      (Clara)     (Émilie)     │
+    │   (Rhania)     (Émilie)    (Clara)     (Clara)      │
     │                     │                              │
     │          shared/api.ts · validate.ts · types.ts     │
     └─────────────────────┬──────────────────────────────┘
@@ -175,13 +175,13 @@ Routes (fixées en A1) :
 | Route | Page | Responsable |
 |---|---|---|
 | `#dashboard` (et adresse vide) | Tableau de bord DigitalLens, page d'accueil | Rhania |
-| `#companies` | Companies : recherche et filtres DigitalLens | Lena |
+| `#companies` | Companies : recherche et filtres DigitalLens | Émilie |
 | `#company/DEMO_A` | Fiche entreprise | Clara |
 | `#compare` | Choix de deux entreprises à comparer | Clara |
 | `#compare/DEMO_A/DEMO_B` | Comparaison | Clara |
-| `#methodology` | Méthodologie et sensibilité | Émilie |
+| `#methodology` | Méthodologie et sensibilité | Clara |
 | `#investment` | Page du kit, conservée | Rhania |
-| `#research` | Page Research du kit, conservée | Lena |
+| `#research` | Page Research du kit, conservée | Émilie |
 | `#research/ID` | Fiche émetteur du kit, conservée | Clara |
 | toute autre adresse | Page « Page not found » | Rhania |
 
@@ -209,7 +209,7 @@ Langue de l'interface : anglais, comme les pages du kit.
 | `.claude/skills/`, `.agents/skills/` | Skills `git-commit` et `github-issues` | Rhania | Toutes | Toutes | Existant | 🟢 |
 | `package.json`, `package-lock.json` | Scripts npm et dépendances | Rhania | Toutes | Toutes · **aucune dépendance sans accord** | Existant | 🔴 |
 | `.gitignore` | Fichiers exclus de Git (`data/local/`, `.env`) | Rhania | Toutes | Toutes | Existant | 🟠 |
-| `config/pillar-weights.json` | Poids officiels des cinq piliers | Rhania (contenu proposé par Émilie) | Toutes | Toutes, surtout Émilie | Existant | 🔴 |
+| `config/pillar-weights.json` | Poids officiels des cinq piliers | Rhania (contenu proposé par Clara) | Toutes | Toutes, surtout Clara | Existant | 🔴 |
 | `docs/data-contract.md` | Contrat de données | Rhania | Toutes | Toutes | Existant | 🔴 |
 | `docs/data-access.md` | Guide d'accès aux données | Rhania | Toutes | Toutes | Existant | 🟠 |
 | `docs/team-workflow.md` | Ce document | Rhania | Toutes | Toutes | Créé en 5.5 | 🟠 |
@@ -236,37 +236,37 @@ Langue de l'interface : anglais, comme les pages du kit.
 | Chemin | Rôle | Responsable | Consultation | Coordination TL | Statut | Risque |
 |---|---|---|---|---|---|---|
 | `frontend/dashboard/investment.ts` | Page Investment du kit | Rhania | Toutes | — | Existant | 🟢 |
-| `frontend/dashboard/dashboard.ts` | Tableau de bord DigitalLens | Rhania | Toutes | — | Créé en A1 (vide), contenu en A2 | 🟢 |
-| `frontend/dashboard/metrics.ts` | Calculs du tableau de bord (poches, couverture, alertes) | Rhania | Toutes | — | À créer (A2) | 🟢 |
+| `frontend/dashboard/dashboard.ts` | Tableau de bord DigitalLens | Rhania | Toutes | — | Créé en A1, contenu en A2 | 🟢 |
+| `frontend/dashboard/metrics.ts` | Calculs du tableau de bord (poches, couverture, alertes) | Rhania | Toutes | — | Créé en A2 | 🟢 |
 | `frontend/dashboard/dashboard.css` | Styles du tableau de bord | Rhania | Toutes | — | Créé en A1 | 🟢 |
-| `frontend/research/research.ts` | Page Research du kit | Lena | Toutes | — | Existant | 🟢 |
-| `frontend/research/companies.ts` | Page Companies (Research DigitalLens) | Lena | Toutes | — | Créé en A1 (vide), contenu en B3 | 🟢 |
-| `frontend/research/filters.ts` | Recherche et filtres | Lena | Toutes | — | À créer (B3) | 🟢 |
-| `frontend/research/research.css` | Styles de la page Companies | Lena | Toutes | — | Créé en A1 | 🟢 |
-| `frontend/analysis/issuer.ts` | Fiche émetteur du kit | Clara | Toutes | Lena (lien depuis Research) | Existant | 🟠 |
-| `frontend/analysis/company.ts` | Fiche entreprise DigitalLens | Clara | Toutes | — | Créé en A1 (vide), contenu en D1 | 🟢 |
-| `frontend/analysis/stars.ts` | Affichage des étoiles, **réutilisé par Rhania et Lena** | Clara | Toutes | Rhania, Lena (signature de la fonction) | À créer (D1) | 🟠 |
-| `frontend/analysis/evidence.ts` | Consultation des preuves | Clara | Toutes | — | À créer (D1) | 🟢 |
-| `frontend/analysis/radar.ts` | Radar à cinq branches (SVG, sans dépendance) | Clara | Toutes | — | À créer (D2) | 🟢 |
-| `frontend/analysis/compare.ts` | Choix et comparaison de deux entreprises | Clara | Toutes | — | Créé en A1 (choix et page vide), contenu en D2 | 🟢 |
-| `frontend/analysis/override.ts` | Formulaire Expert Override et historique | Clara | Toutes | — | À créer (D3) | 🟢 |
+| `frontend/research/research.ts` | Page Research du kit | Émilie | Toutes | — | Existant | 🟢 |
+| `frontend/research/companies.ts` | Page Companies (Research DigitalLens) | Émilie | Toutes | — | Créé en A1, contenu en B3 | 🟢 |
+| `frontend/research/filters.ts` | Recherche et filtres | Émilie | Toutes | — | Créé en B3 | 🟢 |
+| `frontend/research/research.css` | Styles de la page Companies | Émilie | Toutes | — | Créé en A1 | 🟢 |
+| `frontend/analysis/issuer.ts` | Fiche émetteur du kit | Clara | Toutes | Émilie (lien depuis Research) | Existant | 🟠 |
+| `frontend/analysis/company.ts` | Fiche entreprise DigitalLens | Clara | Toutes | — | Créé en A1, contenu en D1 (avec `sheet.ts`) | 🟢 |
+| `frontend/analysis/stars.ts` | Affichage des étoiles, **réutilisé par Rhania et Émilie** | Clara | Toutes | Rhania, Émilie (signature de la fonction) | Non créé : étoiles dans `sheet.ts` (D1) | 🟠 |
+| `frontend/analysis/evidence.ts` | Consultation des preuves | Clara | Toutes | — | Non créé : preuves dans `sheet.ts` (D1) | 🟢 |
+| `frontend/analysis/radar.ts` | Radar à cinq branches (SVG, sans dépendance) | Clara | Toutes | — | En cours (D2) | 🟢 |
+| `frontend/analysis/compare.ts` | Choix et comparaison de deux entreprises | Clara | Toutes | — | Créé en A1 (choix et page vide), contenu en cours (D2) | 🟢 |
+| `frontend/analysis/override.ts` | Formulaire Expert Override et historique | Clara | Toutes | — | Non réalisé (D3, prochaine étape) | 🟢 |
 | `frontend/analysis/analysis.css` | Styles de la fiche et de la comparaison | Clara | Toutes | — | Créé en A1 | 🟢 |
-| `frontend/methodology/methodology.ts` | Page Méthodologie | Émilie | Toutes | — | Créé en A1 (vide), contenu en C3 | 🟢 |
-| `frontend/methodology/sensitivity.ts` | Curseurs de pondérations simulées | Émilie | Toutes | — | À créer (C3) | 🟢 |
-| `frontend/methodology/methodology.css` | Styles de la méthodologie | Émilie | Toutes | — | Créé en A1 | 🟢 |
+| `frontend/methodology/methodology.ts` | Page Méthodologie | Clara | Toutes | — | Créé en A1, contenu en C3 | 🟢 |
+| `frontend/methodology/sensitivity.ts` | Curseurs de pondérations simulées | Clara | Toutes | — | Créé en C3 | 🟢 |
+| `frontend/methodology/methodology.css` | Styles de la méthodologie | Clara | Toutes | — | Créé en A1 | 🟢 |
 
 ### 4.4 Backend Python
 
 | Chemin | Rôle | Responsable | Consultation | Coordination TL | Statut | Risque |
 |---|---|---|---|---|---|---|
 | `backend/workshop.py` | Données du kit du professeur | Rhania | Toutes | **Ne pas modifier** | Existant | 🟢 |
-| `backend/server.py` | Routes HTTP locales | Rhania | Toutes | Lena, Émilie, Clara (nouvelles routes) | Existant | 🔴 |
-| `backend/__main__.py` | Lancement et export du build | Rhania | Toutes | Lena, Émilie (nouveaux exports) | Existant | 🔴 |
+| `backend/server.py` | Routes HTTP locales | Rhania | Toutes | Émilie, Clara, Lena (nouvelles routes) | Existant | 🔴 |
+| `backend/__main__.py` | Lancement et export du build | Rhania | Toutes | Émilie, Clara (nouveaux exports) | Existant | 🔴 |
 | `backend/contracts.py` | Types DigitalLens (Python) | Rhania | Toutes | Toutes | Existant | 🔴 |
 | `backend/digitallens.py` | Lecture, validation et export du jeu fictif | Rhania | Toutes | Toutes | Existant | 🟠 |
-| `backend/importer.py` | Import et contrôle des données réelles | Lena | Toutes | Émilie (format attendu par le scoring) | À créer (B2) | 🟢 |
-| `backend/scoring.py` | Moteur de scoring | Émilie | Toutes | Lena, Clara (format des entrées et sorties) | À créer (C2) | 🟢 |
-| `backend/overrides.py` | Enregistrement des révisions dans SQLite (`sqlite3` de Python, sans dépendance) | Clara | Toutes | Émilie (recalcul du score), Rhania (route) | À créer (D3) | 🟢 |
+| `backend/importer.py` | Import et contrôle des données réelles | Émilie | Toutes | Clara (format attendu par le scoring) | Créé en B2 | 🟢 |
+| `backend/scoring.py` | Moteur de scoring | Clara | Toutes | Émilie, Rhania (format des entrées et sorties) | Créé en C2 | 🟢 |
+| `backend/overrides.py` | Enregistrement des révisions dans SQLite (`sqlite3` de Python, sans dépendance) | Clara | Toutes | Rhania (route) | Non réalisé (D3, prochaine étape) | 🟢 |
 
 ### 4.5 Données
 
@@ -274,22 +274,22 @@ Langue de l'interface : anglais, comme les pages du kit.
 |---|---|---|---|---|---|---|
 | `data/research/` | Données du professeur | Professeur | Toutes | **Interdit de modifier** (empreintes vérifiées par les tests) | Existant | 🟢 |
 | `data/digitallens/demo/` | Jeu fictif de référence | Rhania | Toutes | **Gelé**, modification seulement par décision collective | Existant | 🟢 |
-| `config/scoring-scales.json` | Barèmes : seuils de chaque indicateur pour 1 à 5 étoiles | Émilie | Toutes | Lena (indicateurs collectés) | À créer (C1) | 🟠 |
-| `data/digitallens/real/` | Données réelles **publiables** (sources publiques, droits vérifiés) et registre des sources `README.md` | Lena | Toutes | Toutes (décision de publication) | À créer (B1–B2) | 🟠 |
-| `data/local/` | Données privées et base SQLite `digitallens.sqlite`, **jamais versionnées** | Lena (données), Clara (base) | Sur chaque poste | — | Ignoré par Git | 🟢 |
+| `config/scoring-scales.json` | Barèmes : seuils de chaque indicateur pour 1 à 5 étoiles | Clara | Toutes | Émilie (indicateurs collectés) | Non créé : seuils dans `backend/scoring.py`, repris par `frontend/methodology/scales.ts` | 🟠 |
+| `data/digitallens/real/` | Données réelles **publiables** (sources publiques, droits vérifiés) et registre des sources `README.md` | Émilie | Toutes | Toutes (décision de publication) | Créé en B1–B2 | 🟠 |
+| `data/local/` | Données privées et base SQLite `digitallens.sqlite`, **jamais versionnées** | Émilie (données), Clara (base) | Sur chaque poste | — | Ignoré par Git | 🟢 |
 
 ### 4.6 Documentation et tests
 
 | Chemin | Rôle | Responsable | Consultation | Coordination TL | Statut | Risque |
 |---|---|---|---|---|---|---|
-| `docs/methodology.md` | Barèmes, indicateurs et justification des poids | Émilie | Toutes | Lena | À créer (C1) | 🟢 |
+| `docs/methodology.md` | Barèmes, indicateurs et justification des poids | Clara | Toutes | Émilie | Créé en C1 | 🟢 |
 | `test/test_workshop.py` | Tests du kit | Rhania | Toutes | Ne pas modifier | Existant | 🟢 |
 | `test/test_contract.py`, `test_demo.py`, `test_access.py`, `data-access.mjs` | Tests du socle commun | Rhania | Toutes | Toutes | Existant | 🟠 |
 | `test/test_routes.py` + `test/routes.mjs` | Tests des adresses, du menu et de la portée des CSS de domaine | Rhania | Toutes | Toutes | Créé en A1 | 🟠 |
-| `test/test_dashboard.py` + `test/dashboard.mjs` | Tests des calculs du tableau de bord | Rhania | Toutes | — | À créer (A2) | 🟢 |
-| `test/test_import.py` | Tests de l'import | Lena | Toutes | — | À créer (B2) | 🟢 |
-| `test/test_scoring.py` | Tests du scoring et de la sensibilité | Émilie | Toutes | — | À créer (C2) | 🟢 |
-| `test/test_overrides.py` | Tests des révisions et de SQLite | Clara | Toutes | — | À créer (D3) | 🟢 |
+| `test/test_dashboard.py` + `test/dashboard.mjs` | Tests des calculs du tableau de bord | Rhania | Toutes | — | Créé en A2 | 🟢 |
+| `test/test_import.py` | Tests de l'import | Émilie | Toutes | — | Créé en B2 | 🟢 |
+| `test/test_scoring.py` | Tests du scoring et de la sensibilité | Clara | Toutes | — | Créé en C2 | 🟢 |
+| `test/test_overrides.py` | Tests des révisions et de SQLite | Clara | Toutes | — | Non réalisé (D3, prochaine étape) | 🟢 |
 
 > `npm test` découvre automatiquement les fichiers `test/test_*.py`. Les calculs écrits en TypeScript peuvent être testés comme `test/data-access.mjs` : un petit script Node lancé par un test Python. Node 24 sait importer directement les fichiers `.ts`.
 
@@ -335,6 +335,8 @@ Langue de l'interface : anglais, comme les pages du kit.
 
 ## 6. Fiches de mission individuelles
 
+> **Répartition initiale.** Ces fiches datent du lancement. Les rôles ont ensuite changé : les rôles réellement tenus sont ceux de la [section 2](#2-organisation-de-léquipe), et les statuts des tâches sont dans la [section 9](#9-les-douze-fiches-de-tâches-futures-issues).
+>
 > Les charges sont **indicatives**, pour des débutantes en programmation qui travaillent avec Orca. Elles incluent lecture, tests et relecture.
 
 ### 6.1 Rhania — Tech Lead et Dashboard
@@ -562,6 +564,7 @@ Planning indicatif sur quatre semaines après la fusion du socle commun, avant l
 ### A1 — Architecture, navigation et identité visuelle
 
 - **Responsable** : Rhania · **Branche** : `feature/dashboard`
+- **Statut** : **Terminée** — PR #5 (et #13 pour l'identité visuelle)
 - **Description** : Toutes les membres ont besoin d'une page accessible par le menu pour travailler sans toucher au routeur. Résultat attendu : un menu Dashboard, Research, Méthodologie, une route de fiche et de comparaison, chacune avec une page vide « en construction » et sa feuille de style.
 - **Checklist**
   - [ ] Routes `#dashboard`, `#companies`, `#company/ID`, `#compare`, `#compare/ID/ID`, `#methodology`, avec `#investment` et `#research` du kit conservées
@@ -577,6 +580,7 @@ Planning indicatif sur quatre semaines après la fusion du socle commun, avant l
 ### A2 — Dashboard et indicateurs du portefeuille
 
 - **Responsable** : Rhania · **Branche** : `feature/dashboard`
+- **Statut** : **Terminée** — PR #15, puis #18, #22 et #26
 - **Description** : Le gérant veut voir d'un coup d'œil la composition du portefeuille et la qualité de sa couverture DigitalLens. Exemple : « Satellite 17 % (cible 45 %), 3 entreprises évaluées sur 4, 1 suspendue ».
 - **Checklist**
   - [ ] Tableau des positions : entreprise, poche, poids, rang momentum, score, statut
@@ -591,6 +595,7 @@ Planning indicatif sur quatre semaines après la fusion du socle commun, avant l
 ### A3 — Intégration générale et préparation du déploiement
 
 - **Responsable** : Rhania · **Branche** : `feature/dashboard`
+- **Statut** : **Terminée** — intégration au fil des PR, déploiement GitHub Pages, README réécrit (`docs/readme-and-cleanup`)
 - **Description** : L'équipe doit présenter une démo publique cohérente et un parcours local complet pour la soutenance.
 - **Checklist**
   - [ ] Fusion des PR dans l'ordre et mise à jour des branches
@@ -605,7 +610,8 @@ Planning indicatif sur quatre semaines après la fusion du socle commun, avant l
 
 ### B1 — Collecte et documentation des preuves financières
 
-- **Responsable** : Lena · **Branche** : `feature/data`
+- **Responsable** : Émilie (prévu : Lena) · **Branche** : `feature/data`
+- **Statut** : **Terminée** — PR #8, #10 et #23 (Émilie), complétée par #27
 - **Description** : Chaque note doit être justifiée par une source vérifiable. Exemple : « Rapport annuel 2025, p. 42, publié le 2026-03-15, collecté le 2026-12-20 : part du chiffre d'affaires liée aux réseaux ».
 - **Checklist**
   - [ ] Liste des entreprises du portefeuille réel et identifiants `issuerId` stables
@@ -619,7 +625,8 @@ Planning indicatif sur quatre semaines après la fusion du socle commun, avant l
 
 ### B2 — Importation et validation des données réelles
 
-- **Responsable** : Lena · **Branche** : `feature/data`
+- **Responsable** : Émilie (prévu : Lena) · **Branche** : `feature/data`
+- **Statut** : **Terminée** — PR #8 (Émilie), export ajouté en #18
 - **Description** : Transformer la collecte en un `DigitalLensSnapshot` conforme et contrôlé, que toutes les pages pourront lire par les mêmes fonctions.
 - **Checklist**
   - [ ] Format d'import décrit et validé avec Émilie et Rhania
@@ -633,7 +640,8 @@ Planning indicatif sur quatre semaines après la fusion du socle commun, avant l
 
 ### B3 — Research, recherche et filtres
 
-- **Responsable** : Lena · **Branche** : `feature/data`
+- **Responsable** : Émilie (prévu : Lena) · **Branche** : `feature/data`
+- **Statut** : **Terminée** — PR #12 (Émilie)
 - **Description** : Un analyste veut retrouver rapidement une entreprise et ses indicateurs. Exemple : filtrer « Satellite » et « score suspendu » renvoie DEMO_D.
 - **Checklist**
   - [ ] Liste des entreprises DigitalLens avec score et statut
@@ -647,7 +655,8 @@ Planning indicatif sur quatre semaines après la fusion du socle commun, avant l
 
 ### C1 — Barèmes et méthodologie des cinq piliers
 
-- **Responsable** : Émilie · **Branche** : `feature/scoring`
+- **Responsable** : Clara (prévu : Émilie) · **Branche** : `feature/scoring`
+- **Statut** : **Terminée** — PR #9 et #16 (Clara)
 - **Description** : L'équipe et le jury doivent comprendre comment une entreprise obtient 1 à 5 étoiles sur chaque pilier, et pourquoi l'exposition thématique pèse 35 %.
 - **Checklist**
   - [ ] Indicateurs par pilier avec unité et période
@@ -662,7 +671,8 @@ Planning indicatif sur quatre semaines après la fusion du socle commun, avant l
 
 ### C2 — Moteur de scoring Python et tests
 
-- **Responsable** : Émilie · **Branche** : `feature/scoring`
+- **Responsable** : Clara (prévu : Émilie) · **Branche** : `feature/scoring`
+- **Statut** : **Terminée** — PR #20 (Clara), branché sur le portefeuille en #22
 - **Description** : Calculer automatiquement et de façon reproductible les étoiles, contributions et scores à partir des indicateurs et des preuves.
 - **Checklist**
   - [ ] Contribution = poids × étoiles / 5, somme sans arrondi intermédiaire
@@ -677,7 +687,8 @@ Planning indicatif sur quatre semaines après la fusion du socle commun, avant l
 
 ### C3 — Sensibilité des pondérations et page Méthodologie
 
-- **Responsable** : Émilie · **Branche** : `feature/scoring`
+- **Responsable** : Clara (prévu : Émilie) · **Branche** : `feature/scoring`
+- **Statut** : **Terminée** — PR #29 (Clara)
 - **Description** : Montrer comment le classement évolue si l'on change les poids, sans jamais modifier la méthode officielle. Exemple : THEME fait passer A de 80 à 82.
 - **Checklist**
   - [ ] Calcul de scénarios conforme à `SensitivityScenario`
@@ -692,6 +703,7 @@ Planning indicatif sur quatre semaines après la fusion du socle commun, avant l
 ### D1 — Fiches entreprises et étoiles
 
 - **Responsable** : Clara · **Branche** : `feature/analysis`
+- **Statut** : **Terminée** — PR #28 (Clara)
 - **Description** : Un analyste ouvre une entreprise et comprend sa note et ses sources. Exemple : la fiche de DEMO_D affiche « score suspendu — preuve manquante : dette nette / EBITDA ».
 - **Checklist**
   - [ ] Fiche : identité, poche, score, statut, couverture
@@ -706,6 +718,7 @@ Planning indicatif sur quatre semaines après la fusion du socle commun, avant l
 ### D2 — Radar et comparaison interactive
 
 - **Responsable** : Clara · **Branche** : `feature/analysis`
+- **Statut** : **En cours** — page Compare (Clara)
 - **Description** : Comparer deux profils à score égal. Exemple : A et B ont 80, mais A est plus thématique et B plus solide financièrement.
 - **Checklist**
   - [ ] Radar SVG à cinq branches, sans bibliothèque
@@ -720,6 +733,7 @@ Planning indicatif sur quatre semaines après la fusion du socle commun, avant l
 ### D3 — Expert Override, historique et persistance
 
 - **Responsable** : Clara · **Branche** : `feature/analysis`
+- **Statut** : **Non réalisée, prochaine étape**
 - **Description** : Un analyste corrige une note avec une nouvelle preuve, et l'équipe peut retracer chaque décision. Exemple : résilience de A 3 → 4, score 80 → 84, ancienne version conservée.
 - **Checklist**
   - [ ] Historique des évaluations (variante `override`)
