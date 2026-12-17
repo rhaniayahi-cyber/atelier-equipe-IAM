@@ -164,6 +164,22 @@ class RealDataTests(unittest.TestCase):
         universe["SU.PA"]["netDebtToEbitda"] = ""
         self.assertIsNone(self.scores(universe=universe)["SU.PA"]["globalScore"])
 
+    def test_simulated_company_never_cites_an_annual_report(self):
+        data = copy.deepcopy(self.real)
+        for proof in data["evidence"]:
+            if proof["issuerId"] == "PWR":
+                proof["sourceType"] = "simulated"
+        source = lambda scores, issuer: scores[issuer]["pillars"]["financialStrength"]["justification"]
+        self.assertIn("Source : rapport annuel.", source(self.scores(), "PWR"))
+        self.assertIn("Source : données simulées.", source(self.scores(data), "PWR"))
+        self.assertIn("Source : universe.csv.", source(self.scores(data), "SU.PA"))
+        self.assertEqual(self.scores(data)["PWR"]["globalScore"], 74)  # seul le texte change
+        # Sans aucun chiffre financier, l'origine reste signalée.
+        for item in data["indicators"]:
+            if item["issuerId"] == "PWR" and item["pillar"] == "financialStrength":
+                item.update(value=None, availability="missing")
+        self.assertIn("Donnée absente (données simulées)", source(self.scores(data), "PWR"))
+
     def test_innovation_question_1_uses_research_only(self):
         # Quanta : rd_to_revenue est notApplicable, inn_q1 reste sans réponse (methodology 4.5),
         # et le capex (2,14 %) passé à 50 % ne répond pas à la question.

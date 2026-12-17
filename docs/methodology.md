@@ -70,6 +70,10 @@ Chaque question reçoit `oui`, `non` ou reste sans réponse si aucune preuve n'e
 Dans les données (`data/digitallens/real/`), les réponses s'écrivent `yes` / `no` ; une réponse dont
 `availability` vaut `missing` ou `notApplicable` est une question sans réponse et ne compte pas.
 
+Absence constatée : une réponse `no` est acceptée quand le document contient la section où l'information devrait figurer
+et qu'elle n'y est pas ; la justification commence alors par `[reported]` et nomme la section examinée.
+Sans section permettant de conclure, la question reste sans réponse (`missing`).
+
 - Étoiles = arrondi(5 × nombre de oui ÷ nombre de réponses), minimum 1
 - Au moins 4 réponses sur 5 sont nécessaires ; sinon le pilier passe en `missingEvidence` et le score global est vide
 
