@@ -139,7 +139,6 @@ nav a[aria-current] { background: rgb(255 255 255 / .14); color: #fff; font-weig
 }
 .topbar-title { color: var(--muted); font-size: 14px; font-weight: 600; }
 .topbar-tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 10px 14px; }
-.topbar-search { position: relative; width: min(320px, 100%); }
 /* "Portfolio | Demo" switch: the chosen data set is a white pill with deep blue text. */
 .mode-switch { display: inline-flex; gap: 2px; padding: 3px; border: 1px solid var(--rule); border-radius: 999px; background: var(--surface); box-shadow: var(--shadow); }
 .mode-switch button { min-height: 32px; padding: 4px 14px; border: 0; background: transparent; color: var(--muted); font-size: 13px; box-shadow: none; }
@@ -161,15 +160,6 @@ nav a[aria-current] { background: rgb(255 255 255 / .14); color: #fff; font-weig
 }
 .portfolio-notice[hidden] { display: none; }
 .portfolio-notice strong { display: inline-block; padding: 3px 12px; border-radius: 999px; background: #e8effc; color: var(--navy); font-size: 12px; font-weight: 650; }
-.topbar-search svg { position: absolute; top: 50%; left: 14px; width: 16px; height: 16px; translate: 0 -50%; fill: none; stroke: var(--muted); stroke-width: 1.8; stroke-linecap: round; }
-.topbar-search input {
-  width: 100%;
-  min-height: 40px;
-  padding-left: 38px;
-  border-color: var(--rule);
-  box-shadow: var(--shadow);
-}
-.topbar-search input:disabled { opacity: 1; cursor: not-allowed; }
 input::placeholder { color: var(--muted); opacity: 1; }
 .number, .metric dd:not(.metric-detail) { font-variant-numeric: tabular-nums; }
 .ticker { font-family: var(--mono); }
@@ -448,7 +438,6 @@ td { color: var(--muted); }
   nav a svg { display: none; }
   .topbar { flex-wrap: wrap; }
   .topbar-tools { width: 100%; justify-content: space-between; }
-  .topbar-search { width: 100%; }
   .heading { flex-wrap: wrap; gap: 9px; }
   .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-bottom: 18px; }
   .metrics .metric:nth-child(odd) { border-left: 0; }
