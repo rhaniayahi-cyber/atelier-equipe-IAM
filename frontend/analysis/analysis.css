@@ -6,3 +6,66 @@
 [data-page="compare"] .compare-form label { display: grid; gap: 4px; color: var(--muted); font-size: 12px; }
 [data-page="compare"] .compare-message { flex-basis: 100%; color: var(--down); }
 [data-page="compare"] .compare-message:empty { display: none; }
+
+/* Company sheet (task D1) */
+[data-page="company"] .panel:hover { transform: none; box-shadow: var(--shadow); }
+[data-page="company"] .origin { display: inline-block; padding: 1px 9px; border-radius: 999px; font-size: 11px; font-weight: 650; line-height: 1.6; letter-spacing: 0; white-space: nowrap; vertical-align: 1px; }
+[data-page="company"] h1 .origin { font-size: 13px; padding: 2px 12px; vertical-align: middle; }
+[data-page="company"] .origin-real { background: #e6f4ee; color: var(--mint); }
+[data-page="company"] .origin-dataset { background: #e8effc; color: var(--navy); }
+[data-page="company"] .origin-simulated { background: #fff3e0; color: #8a4b00; }
+/* The sheet prints its own "Simulated" badge next to the same values. */
+[data-page="company"] .origin-marker { display: none; }
+
+[data-page="company"] .sheet-top { display: grid; grid-template-columns: minmax(240px, 1fr) minmax(0, 2fr); align-items: start; gap: 24px; margin-bottom: 24px; }
+[data-page="company"] .score-panel { display: grid; gap: 8px; }
+[data-page="company"] .score-value { line-height: 1; }
+[data-page="company"] .score-value strong { color: var(--navy); font-size: 64px; font-weight: 750; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+[data-page="company"] .score-value span { color: var(--muted); font-size: 20px; }
+[data-page="company"] .score-profile { font-size: 18px; font-weight: 650; }
+[data-page="company"] .score-missing { color: var(--status-missing); font-size: 26px; font-weight: 700; line-height: 1.2; }
+[data-page="company"] .missing-list { display: grid; gap: 8px; margin: 0; padding-left: 18px; }
+[data-page="company"] .missing-list ul { margin: 4px 0 0; padding-left: 18px; }
+
+[data-page="company"] .stars { white-space: nowrap; font-size: 18px; line-height: 1; letter-spacing: 2px; }
+[data-page="company"] .star { color: var(--star); }
+[data-page="company"] .star-off { color: var(--star-empty); }
+[data-page="company"] .status-missing { color: var(--status-missing); }
+[data-page="company"] th small { display: block; color: var(--muted); font-size: 12px; font-weight: 400; }
+[data-page="company"] .pillar-table { margin-block: 8px; }
+[data-page="company"] .pillar-table td.number { color: var(--text); }
+
+[data-page="company"] .exposure-alert { margin-bottom: 24px; padding: 12px 16px; border: 1px solid #f3c6c1; border-left: 4px solid var(--down); border-radius: var(--radius-small); background: #fdecea; }
+[data-page="company"] .exposure-alert strong { margin-right: 6px; color: var(--down); }
+
+[data-page="company"] .details-list { display: grid; gap: 12px; margin-bottom: 24px; }
+[data-page="company"] .pillar-details { padding: 0; }
+[data-page="company"] .pillar-details summary { padding: 16px 24px; border-radius: var(--radius); cursor: pointer; }
+[data-page="company"] .pillar-name { display: inline-block; min-width: 200px; font-weight: 650; }
+[data-page="company"] .pillar-reason { padding: 0 24px 12px; }
+[data-page="company"] .pillar-details .table-scroll { padding: 0 10px 14px; }
+[data-page="company"] .proof-table { min-width: 640px; table-layout: fixed; }
+[data-page="company"] .proof-table caption { padding: 10px 14px 4px; color: var(--navy); font-weight: 650; text-align: left; }
+[data-page="company"] .proof-table th:first-child { width: 30%; }
+[data-page="company"] .proof-table th:nth-child(2) { width: 18%; }
+[data-page="company"] .proof-table th, [data-page="company"] .proof-table td { vertical-align: top; }
+[data-page="company"] .answer { font-weight: 600; }
+[data-page="company"] .answer-yes { color: var(--mint); }
+[data-page="company"] .answer-no { color: var(--down); }
+[data-page="company"] .proof + .proof { margin-top: 12px; }
+[data-page="company"] .proof-details { color: var(--text); font-size: 12px; }
+[data-page="company"] .proof-text { margin-top: 4px; font-size: 12px; }
+
+[data-page="company"] .ai-panel dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin: 14px 0; }
+[data-page="company"] .ai-panel dt { color: var(--muted); font-size: 12px; font-weight: 550; }
+[data-page="company"] .ai-panel dd { margin-top: 4px; font-size: 22px; font-weight: 700; }
+[data-page="company"] .ai-panel .ai-detail { color: var(--muted); font-size: 12px; font-weight: 400; }
+[data-page="company"] .ai-panel .out-of { color: var(--muted); font-size: 13px; font-weight: 500; }
+
+@media (max-width: 880px) {
+  [data-page="company"] .sheet-top, [data-page="company"] .ai-panel dl { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 640px) {
+  [data-page="company"] .pillar-table th, [data-page="company"] .pillar-table td { min-width: 0; padding-inline: 5px; }
+  [data-page="company"] .pillar-table .stars { font-size: 14px; letter-spacing: 0; }
+}

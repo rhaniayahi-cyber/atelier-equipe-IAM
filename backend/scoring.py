@@ -168,8 +168,11 @@ def universe_evidence(issuer_id, row):
     }
 
 
-def rate_finance(usable, universe_row, proof):
-    """universe.csv si l'entreprise y figure, sinon rapport annuel. Les deux sources ne sont pas mélangées."""
+def rate_finance(usable, universe_row, proof, simulated=frozenset()):
+    """universe.csv si l'entreprise y figure, sinon ses propres indicateurs. Les deux sources ne sont pas mélangées.
+
+    simulated : preuves de l'entreprise dont sourceType vaut « simulated ». Elles ne sont jamais citées comme rapport annuel.
+    """
     if universe_row is not None:
         source, evidence_ids = "universe.csv", [proof["evidenceId"]]
         margin, debt, enterprise = (
@@ -178,11 +181,13 @@ def rate_finance(usable, universe_row, proof):
         # L'EBITDA n'est pas publié : une VE / EBITDA négative révèle un EBITDA négatif.
         negative_ebitda = enterprise is not None and enterprise < 0
     else:
-        source = "rapport annuel"
         rows = [usable.get(("financialStrength", key)) for key in ("operating_margin", "net_debt_to_ebitda")]
         margin = number(rows[0], PERCENT) if rows[0] else None
         debt = number(rows[1], MULTIPLE) if rows[1] else None
         evidence_ids = [ref for row in rows if row for ref in row["evidenceIds"]]
+        # Sans aucun chiffre, l'origine est celle des autres preuves de l'entreprise.
+        is_simulated = simulated.intersection(evidence_ids) if evidence_ids else simulated
+        source = "données simulées" if is_simulated else "rapport annuel"
         negative_ebitda = False  # signe non fourni par les données : un ratio négatif est lu comme trésorerie nette
 
     found = (margin is not None) + (debt is not None)
@@ -243,7 +248,10 @@ def score_snapshot(snapshot, evaluated_at=None, universe=None, weights=None):
             proof = universe_evidence(issuer_id, row)
             validate_type(proof, Evidence, proof["evidenceId"])
             proofs.append(proof)
-        rated = {"thematicExposure": rate_exposure(usable), "financialStrength": rate_finance(usable, row, proof)}
+        simulated = {item["evidenceId"] for item in snapshot["evidence"]
+                     if item["issuerId"] == issuer_id and item["sourceType"] == "simulated"}
+        rated = {"thematicExposure": rate_exposure(usable),
+                 "financialStrength": rate_finance(usable, row, proof, simulated)}
         rated.update({pillar: rate_checklist(usable, pillar) for pillar in CHECKLISTS})
         # Convention proposée (section 5, à confirmer) : preuves disponibles ÷ preuves attendues.
         coverage = round(100 * sum(found for _, found in rated.values()) / EXPECTED_PROOFS, 2)
